@@ -1,0 +1,199 @@
+{
+  "schema": "btdf-behavioural/1",
+  "source": "SPEC-v13.md §12.3 — the closed register. CONF-37: an id in neither MANIFEST.vectors nor MANIFEST.behavioural is a suite defect.",
+  "count": 32,
+  "entries": [
+    {
+      "id": "CONF-7",
+      "why": "no byte vector can pin this: it is a write-side state machine, an API contract or a deployment constraint (§12.3)",
+      "asserted_by": "cross-container DEK reuse harness",
+      "register_row": "CONF-7 / ANG-18"
+    },
+    {
+      "id": "ANG-18",
+      "why": "no byte vector can pin this: it is a write-side state machine, an API contract or a deployment constraint (§12.3)",
+      "asserted_by": "cross-container DEK reuse harness",
+      "register_row": "CONF-7 / ANG-18"
+    },
+    {
+      "id": "CONF-8",
+      "why": "no byte vector can pin this: it is a write-side state machine, an API contract or a deployment constraint (§12.3)",
+      "asserted_by": "instrumented durable-store ordering harness",
+      "register_row": "CONF-8 / SN-30…SN-36 / ANG-17"
+    },
+    {
+      "id": "SN-30",
+      "why": "no byte vector can pin this: it is a write-side state machine, an API contract or a deployment constraint (§12.3)",
+      "asserted_by": "instrumented durable-store ordering harness",
+      "register_row": "CONF-8 / SN-30…SN-36 / ANG-17"
+    },
+    {
+      "id": "SN-36",
+      "why": "no byte vector can pin this: it is a write-side state machine, an API contract or a deployment constraint (§12.3)",
+      "asserted_by": "instrumented durable-store ordering harness",
+      "register_row": "CONF-8 / SN-30…SN-36 / ANG-17"
+    },
+    {
+      "id": "ANG-17",
+      "why": "no byte vector can pin this: it is a write-side state machine, an API contract or a deployment constraint (§12.3)",
+      "asserted_by": "instrumented durable-store ordering harness",
+      "register_row": "CONF-8 / SN-30…SN-36 / ANG-17"
+    },
+    {
+      "id": "CONF-9",
+      "why": "no byte vector can pin this: it is a write-side state machine, an API contract or a deployment constraint (§12.3)",
+      "asserted_by": "allocator range-growth harness",
+      "register_row": "CONF-9 / ANG-16"
+    },
+    {
+      "id": "ANG-16",
+      "why": "no byte vector can pin this: it is a write-side state machine, an API contract or a deployment constraint (§12.3)",
+      "asserted_by": "allocator range-growth harness",
+      "register_row": "CONF-9 / ANG-16"
+    },
+    {
+      "id": "KS-14",
+      "why": "no byte vector can pin this: it is a write-side state machine, an API contract or a deployment constraint (§12.3)",
+      "asserted_by": "API-surface review gate: no accessor returns the ephemeral scalar; Seal rejects a malformed recipient key",
+      "register_row": "KS-14, KS-16"
+    },
+    {
+      "id": "KS-16",
+      "why": "no byte vector can pin this: it is a write-side state machine, an API contract or a deployment constraint (§12.3)",
+      "asserted_by": "API-surface review gate: no accessor returns the ephemeral scalar; Seal rejects a malformed recipient key",
+      "register_row": "KS-14, KS-16"
+    },
+    {
+      "id": "KS-21",
+      "why": "no byte vector can pin this: it is a write-side state machine, an API contract or a deployment constraint (§12.3)",
+      "asserted_by": "static gate: the only Export call sites are the seven registered labels at L = 32, and the only second-stage expansions are rows 8 and 9",
+      "register_row": "KS-21"
+    },
+    {
+      "id": "KS-22",
+      "why": "no byte vector can pin this: it is a write-side state machine, an API contract or a deployment constraint (§12.3)",
+      "asserted_by": "documented API-contract review gate, one assertion per id",
+      "register_row": "KS-22, PB-28, PB-33, PB-34, OF-33, SN-16, SN-33, SN-40, SN-41, ANG-29b"
+    },
+    {
+      "id": "PB-28",
+      "why": "no byte vector can pin this: it is a write-side state machine, an API contract or a deployment constraint (§12.3)",
+      "asserted_by": "documented API-contract review gate, one assertion per id",
+      "register_row": "KS-22, PB-28, PB-33, PB-34, OF-33, SN-16, SN-33, SN-40, SN-41, ANG-29b"
+    },
+    {
+      "id": "PB-33",
+      "why": "no byte vector can pin this: it is a write-side state machine, an API contract or a deployment constraint (§12.3)",
+      "asserted_by": "documented API-contract review gate, one assertion per id",
+      "register_row": "KS-22, PB-28, PB-33, PB-34, OF-33, SN-16, SN-33, SN-40, SN-41, ANG-29b"
+    },
+    {
+      "id": "PB-34",
+      "why": "no byte vector can pin this: it is a write-side state machine, an API contract or a deployment constraint (§12.3)",
+      "asserted_by": "documented API-contract review gate, one assertion per id",
+      "register_row": "KS-22, PB-28, PB-33, PB-34, OF-33, SN-16, SN-33, SN-40, SN-41, ANG-29b"
+    },
+    {
+      "id": "OF-33",
+      "why": "no byte vector can pin this: it is a write-side state machine, an API contract or a deployment constraint (§12.3)",
+      "asserted_by": "documented API-contract review gate, one assertion per id",
+      "register_row": "KS-22, PB-28, PB-33, PB-34, OF-33, SN-16, SN-33, SN-40, SN-41, ANG-29b"
+    },
+    {
+      "id": "SN-16",
+      "why": "no byte vector can pin this: it is a write-side state machine, an API contract or a deployment constraint (§12.3)",
+      "asserted_by": "documented API-contract review gate, one assertion per id",
+      "register_row": "KS-22, PB-28, PB-33, PB-34, OF-33, SN-16, SN-33, SN-40, SN-41, ANG-29b"
+    },
+    {
+      "id": "SN-33",
+      "why": "no byte vector can pin this: it is a write-side state machine, an API contract or a deployment constraint (§12.3)",
+      "asserted_by": "documented API-contract review gate, one assertion per id",
+      "register_row": "KS-22, PB-28, PB-33, PB-34, OF-33, SN-16, SN-33, SN-40, SN-41, ANG-29b"
+    },
+    {
+      "id": "SN-40",
+      "why": "no byte vector can pin this: it is a write-side state machine, an API contract or a deployment constraint (§12.3)",
+      "asserted_by": "documented API-contract review gate, one assertion per id",
+      "register_row": "KS-22, PB-28, PB-33, PB-34, OF-33, SN-16, SN-33, SN-40, SN-41, ANG-29b"
+    },
+    {
+      "id": "SN-41",
+      "why": "no byte vector can pin this: it is a write-side state machine, an API contract or a deployment constraint (§12.3)",
+      "asserted_by": "documented API-contract review gate, one assertion per id",
+      "register_row": "KS-22, PB-28, PB-33, PB-34, OF-33, SN-16, SN-33, SN-40, SN-41, ANG-29b"
+    },
+    {
+      "id": "ANG-29b",
+      "why": "no byte vector can pin this: it is a write-side state machine, an API contract or a deployment constraint (§12.3)",
+      "asserted_by": "documented API-contract review gate, one assertion per id",
+      "register_row": "KS-22, PB-28, PB-33, PB-34, OF-33, SN-16, SN-33, SN-40, SN-41, ANG-29b"
+    },
+    {
+      "id": "SN-38",
+      "why": "no byte vector can pin this: it is a write-side state machine, an API contract or a deployment constraint (§12.3)",
+      "asserted_by": "instrumented block-counter harness: the running total advances per frame and rotation fires at the bound, with a scaled-down test ceiling",
+      "register_row": "SN-38"
+    },
+    {
+      "id": "PB-8",
+      "why": "no byte vector can pin this: it is a write-side state machine, an API contract or a deployment constraint (§12.3)",
+      "asserted_by": "timing-variance harness (dudect-style) over the comparison, plus a static gate forbidding early-exit compare. The residual JavaScript timing exposure is recorded here, not claimed away (PB-8)",
+      "register_row": "PB-8, PB-16, ANG-25 (comparison clauses)"
+    },
+    {
+      "id": "PB-16",
+      "why": "no byte vector can pin this: it is a write-side state machine, an API contract or a deployment constraint (§12.3)",
+      "asserted_by": "timing-variance harness (dudect-style) over the comparison, plus a static gate forbidding early-exit compare. The residual JavaScript timing exposure is recorded here, not claimed away (PB-8)",
+      "register_row": "PB-8, PB-16, ANG-25 (comparison clauses)"
+    },
+    {
+      "id": "ANG-25",
+      "why": "no byte vector can pin this: it is a write-side state machine, an API contract or a deployment constraint (§12.3)",
+      "asserted_by": "timing-variance harness (dudect-style) over the comparison, plus a static gate forbidding early-exit compare. The residual JavaScript timing exposure is recorded here, not claimed away (PB-8)",
+      "register_row": "PB-8, PB-16, ANG-25 (comparison clauses)"
+    },
+    {
+      "id": "ANG-27",
+      "why": "no byte vector can pin this: it is a write-side state machine, an API contract or a deployment constraint (§12.3)",
+      "asserted_by": "short-tag mediator-attestation gate: refusal is observed, and a configuration default is observed not to satisfy it",
+      "register_row": "ANG-27"
+    },
+    {
+      "id": "ANG-27b",
+      "why": "no byte vector can pin this: it is a write-side state machine, an API contract or a deployment constraint (§12.3)",
+      "asserted_by": "failed-verification budget harness, including the across-restart statement",
+      "register_row": "ANG-27b"
+    },
+    {
+      "id": "ANG-28b",
+      "why": "no byte vector can pin this: it is a write-side state machine, an API contract or a deployment constraint (§12.3)",
+      "asserted_by": "audit-output gate: preconditions 1 and 4 are reproduced verbatim and never reported as verified",
+      "register_row": "ANG-28b"
+    },
+    {
+      "id": "OF-28b",
+      "why": "no byte vector can pin this: it is a write-side state machine, an API contract or a deployment constraint (§12.3)",
+      "asserted_by": "API-naming gate: no verification result is exposed as Verified / Authentic / Trusted without the header-only qualification",
+      "register_row": "OF-28b"
+    },
+    {
+      "id": "KS-30",
+      "why": "no byte vector can pin this: it is a write-side state machine, an API contract or a deployment constraint (§12.3)",
+      "asserted_by": "out of scope for this suite (§12.10). Recorded so the ids are not silently unmapped; they are obligations on deliverable G27 and MUST appear in its suite",
+      "register_row": "KS-30, KS-31, KS-32"
+    },
+    {
+      "id": "KS-31",
+      "why": "no byte vector can pin this: it is a write-side state machine, an API contract or a deployment constraint (§12.3)",
+      "asserted_by": "out of scope for this suite (§12.10). Recorded so the ids are not silently unmapped; they are obligations on deliverable G27 and MUST appear in its suite",
+      "register_row": "KS-30, KS-31, KS-32"
+    },
+    {
+      "id": "KS-32",
+      "why": "no byte vector can pin this: it is a write-side state machine, an API contract or a deployment constraint (§12.3)",
+      "asserted_by": "out of scope for this suite (§12.10). Recorded so the ids are not silently unmapped; they are obligations on deliverable G27 and MUST appear in its suite",
+      "register_row": "KS-30, KS-31, KS-32"
+    }
+  ]
+}

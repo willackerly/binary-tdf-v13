@@ -1,0 +1,47 @@
+{
+  "schema": "btdf-vector/1",
+  "id": "cbor-det-empty-text-24",
+  "kind": "encode",
+  "description": "A map keyed by the empty text string and by 24 encodes under §4.2.1 bytewise ordering, with the length-first alternate refused.",
+  "classes": [
+    "core-r",
+    "core-w"
+  ],
+  "covers": [
+    "CONF-3",
+    "CONF-25",
+    "PB-26"
+  ],
+  "input": {
+    "model": {
+      "map": [
+        [
+          {
+            "text": ""
+          },
+          {
+            "text": "a"
+          }
+        ],
+        [
+          {
+            "int": 24
+          },
+          {
+            "text": "b"
+          }
+        ]
+      ]
+    }
+  },
+  "expect": {
+    "cbor_hex": "a218186162606161",
+    "reject_hex": [
+      {
+        "hex": "a260616118186162",
+        "why": "RFC 8949 §4.2.3 length-first ordering: the empty text key (1 byte, 0x60) sorted before key 24 (2 bytes, 0x1818)."
+      }
+    ]
+  },
+  "notes": "Catches an implementation that \"fixed\" the §4.2.1/§4.2.3 divergence by special-casing negative keys: no key here is negative, and the two rules still disagree."
+}

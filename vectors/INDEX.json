@@ -1,0 +1,3645 @@
+{
+  "schema": "btdf-vector-index/1",
+  "suite_version": 1,
+  "format": "BTDFv13",
+  "source": "design/SPEC-v13.md Appendix B (groups A-L), §9.4.3 (overhead row ids), §12.8 CONF-45",
+  "count": 186,
+  "counts_by_group": {
+    "A": 16,
+    "B": 15,
+    "C": 8,
+    "D": 11,
+    "E": 15,
+    "F": 8,
+    "G": 20,
+    "H": 33,
+    "I": 14,
+    "J": 18,
+    "L": 28
+  },
+  "counts_by_kind": {
+    "behavioural": 5,
+    "derive": 29,
+    "encode": 5,
+    "open": 10,
+    "reject": 94,
+    "seal": 43
+  },
+  "vectors": [
+    {
+      "id": "absent-vs-empty-section",
+      "group": "E",
+      "group_title": "sections",
+      "kind": "seal",
+      "also_kinds": [],
+      "cases": 2,
+      "stage": null,
+      "classes": [
+        "core-r",
+        "core-w"
+      ],
+      "covers": [
+        "appendix-b:absent-vs-empty-section"
+      ],
+      "proves": "Object A (`HAS_METADATA` clear) and object B (set, length 0) are different byte strings with different binding tags, and both open",
+      "catches": "An encoder or decoder normalising one spelling to the other — the predecessor's unresolved ambiguity"
+    },
+    {
+      "id": "angstrom/angstrom32-length-cap",
+      "group": "H",
+      "group_title": "angstrom",
+      "kind": "reject",
+      "also_kinds": [],
+      "cases": 2,
+      "stage": null,
+      "classes": [
+        "angstrom-r",
+        "angstrom-w"
+      ],
+      "covers": [
+        "appendix-b:angstrom/angstrom32-length-cap"
+      ],
+      "proves": "angstrom-32 refuses a 33-byte ciphertext at seal and open; accepts 32",
+      "catches": "Treating the cap as advice — a 4 KB atom drops the forgery bound from ~2⁻³¹ to ~2⁻²⁵ with no wire-visible difference, and the object still round-trips"
+    },
+    {
+      "id": "angstrom/atom-over-64kib",
+      "group": "H",
+      "group_title": "angstrom",
+      "kind": "reject",
+      "also_kinds": [],
+      "cases": 2,
+      "stage": null,
+      "classes": [
+        "angstrom-r",
+        "angstrom-w"
+      ],
+      "covers": [
+        "appendix-b:angstrom/atom-over-64kib"
+      ],
+      "proves": "65,537 bytes rejected in every profile",
+      "catches": "An unbounded keystream per fixed IV"
+    },
+    {
+      "id": "angstrom/atom-tag-tamper",
+      "group": "H",
+      "group_title": "angstrom",
+      "kind": "reject",
+      "also_kinds": [],
+      "cases": 6,
+      "stage": null,
+      "classes": [
+        "angstrom-r",
+        "angstrom-w"
+      ],
+      "covers": [
+        "CONF-22",
+        "CONF-45"
+      ],
+      "proves": "At `TAG_PROFILE` 1, 2 and 3, in narrow binary and narrow string: one flipped ciphertext byte, and one flipped tag byte, each → `ErrAtomIntegrity` at stage `decrypt`, with zero plaintext and zero partial plaintext released (CONF-22)",
+      "catches": "**An angstrom reader that computes no tag at all** — i.e. treats every profile as zero-auth. Before this row it passed every other vector in this group, every round-trip test, and every overhead vector, because `ErrAtomIntegrity` was raised by nothing (CONF-45)"
+    },
+    {
+      "id": "angstrom/atom-transplant-rejected",
+      "group": "H",
+      "group_title": "angstrom",
+      "kind": "reject",
+      "also_kinds": [],
+      "cases": 1,
+      "stage": "decrypt",
+      "classes": [
+        "angstrom-r",
+        "angstrom-w"
+      ],
+      "covers": [
+        "appendix-b:angstrom/atom-transplant-rejected"
+      ],
+      "proves": "At `TAG_PROFILE = 1`: an atom lifted from container A into container B, both sharing one object secret and differing **only** in `container_id`, → `ErrAtomIntegrity`, zero plaintext released",
+      "catches": "Omitting `container_id` from `K_atomroot`'s exporter context, losing the only binding available where RFC 9459 forbids AAD"
+    },
+    {
+      "id": "angstrom/atom-transplant-zero-auth",
+      "group": "H",
+      "group_title": "angstrom",
+      "kind": "open",
+      "also_kinds": [],
+      "cases": 1,
+      "stage": null,
+      "classes": [
+        "angstrom-r",
+        "angstrom-w"
+      ],
+      "covers": [
+        "appendix-b:angstrom/atom-transplant-zero-auth"
+      ],
+      "proves": "At `TAG_PROFILE = 0`: the same transplant returns a plaintext that MUST NOT equal the original, pinned byte for byte, with **no error**. `notes` MUST state: this is **confidentiality, not integrity** — nothing announces that the garbage is garbage",
+      "catches": "An implementation that invents an error here, and any documentation claiming zero-auth detects transplantation. Split from a single `reject` row whose tag profile was unpinned, and which at zero-auth asserted a rejection that by construction never occurs"
+    },
+    {
+      "id": "angstrom/atom-under-4-bytes",
+      "group": "H",
+      "group_title": "angstrom",
+      "kind": "reject",
+      "also_kinds": [],
+      "cases": 4,
+      "stage": null,
+      "classes": [
+        "angstrom-r",
+        "angstrom-w"
+      ],
+      "covers": [
+        "ANG-26a"
+      ],
+      "proves": "A 3-byte atom refused at seal and rejected at open, once per encoding; and a string atom whose decoded `P` is negative → `ErrAtomTooSmall` **before any key is derived**",
+      "catches": "An implementation reading §8.9.6's ratio table as a licence to emit a 3-byte atom, and a string decoder computing a negative ciphertext length (ANG-26a)"
+    },
+    {
+      "id": "angstrom/b64-body-padded-reject",
+      "group": "H",
+      "group_title": "angstrom",
+      "kind": "reject",
+      "also_kinds": [],
+      "cases": 3,
+      "stage": "parse",
+      "classes": [
+        "angstrom-r",
+        "angstrom-w"
+      ],
+      "covers": [
+        "appendix-b:angstrom/b64-body-padded-reject"
+      ],
+      "proves": "`=` padding, non-zero trailing bits, and length ≡ 1 (mod 4) each rejected; the unpadded spelling accepted and decrypted",
+      "catches": "A port using its language's default base64 encoder (which pads) or decoder (which accepts both)",
+      "blocked_on": "OPEN-9",
+      "notes": "B.1: angstrom string vectors are blocked while OPEN-9 (RFC 4648 §4 vs base64url alphabet) is open. Minting it now makes the alphabet a flag day."
+    },
+    {
+      "id": "angstrom/b64int-canonical-reject",
+      "group": "H",
+      "group_title": "angstrom",
+      "kind": "reject",
+      "also_kinds": [],
+      "cases": 5,
+      "stage": "parse",
+      "classes": [
+        "angstrom-r",
+        "angstrom-w"
+      ],
+      "covers": [
+        "appendix-b:angstrom/b64int-canonical-reject"
+      ],
+      "proves": "`AB`, `AAB`, `AAAAAAB` rejected as non-canonical; `B` accepted; `/` (63) and `BA` (64) accepted; a 7-char identifier and a 6-char identifier ≥ 2³² both rejected as out of range",
+      "catches": "Three validly-signed spellings of one atom inside one signed container; and an implementation checking length ≤ 6 but omitting the separate 2³² range check",
+      "blocked_on": "OPEN-9",
+      "notes": "B.1: angstrom string vectors are blocked while OPEN-9 (RFC 4648 §4 vs base64url alphabet) is open. Minting it now makes the alphabet a flag day."
+    },
+    {
+      "id": "angstrom/binding-before-atoms",
+      "group": "H",
+      "group_title": "angstrom",
+      "kind": "reject",
+      "also_kinds": [],
+      "cases": 1,
+      "stage": "binding",
+      "classes": [
+        "angstrom-r",
+        "angstrom-w"
+      ],
+      "covers": [
+        "appendix-b:angstrom/binding-before-atoms"
+      ],
+      "proves": "A container header with one policy byte flipped → `ErrPolicyBindingMismatch`, zero atoms opened",
+      "catches": "The claim that angstrom has no header-level binding (§16.20)"
+    },
+    {
+      "id": "angstrom/binding-input-includes-profile-word",
+      "group": "H",
+      "group_title": "angstrom",
+      "kind": "seal",
+      "also_kinds": [],
+      "cases": 1,
+      "stage": null,
+      "classes": [
+        "angstrom-r",
+        "angstrom-w"
+      ],
+      "covers": [
+        "OF-16",
+        "PB-3"
+      ],
+      "proves": "For an angstrom container header, `binding_input_hex` pins bytes `0 .. end of last section` **including the 2-byte profile word at offsets 5–6 and the container id**; `binding_hex` is the 16-byte tag over exactly those bytes. `must_not_equal` carries the tag over the same range with the profile word elided, `why: \"angstrom profile word omitted from BindingInput\"`",
+      "catches": "An implementation that relies on OF-16 alone and omits the word from PB-3's input. **OF-16's deliberate redundancy hides that error from every reject vector**, because a flipped word fails through the derivation either way; only pinning `binding_input_hex` distinguishes them"
+    },
+    {
+      "id": "angstrom/class-key-derivation",
+      "group": "H",
+      "group_title": "angstrom",
+      "kind": "derive",
+      "also_kinds": [],
+      "cases": 1,
+      "stage": null,
+      "classes": [
+        "angstrom-r",
+        "angstrom-w"
+      ],
+      "covers": [
+        "ANG-36"
+      ],
+      "proves": "`ALLOC_MASK = 0`, `KEY_MODE = 1`: `K_class` for identifiers 256 and 257 is **one** key derived from `I2OSP(1,4)`; for 512 a second derived from `I2OSP(2,4)`; `distinct` over the two; ciphertext for both atoms in class 1 pinned. Wide equivalent with `KID = 5` derived from `I2OSP(5,4)`. `must_not_equal` carries the masked-identifier (`I2OSP(256,4)`) and full-identifier forms",
+      "catches": "An implementation passing the masked identifier or the full identifier into the derivation (ANG-36) — both round-trip perfectly and are incompatible with every other implementation, in the one profile scoped for 500 M-atom columns, where the failure is 500 M unreadable cells"
+    },
+    {
+      "id": "angstrom/container-id-on-the-wire",
+      "group": "H",
+      "group_title": "angstrom",
+      "kind": "seal",
+      "also_kinds": [
+        "derive"
+      ],
+      "cases": 1,
+      "stage": null,
+      "classes": [
+        "angstrom-r",
+        "angstrom-w"
+      ],
+      "covers": [
+        "ANG-29a",
+        "KS-35"
+      ],
+      "proves": "A container header with a pinned 16-byte `container_id` at offset 7; `binding_input_hex` includes it; `K_atomroot` reproduces from KS-35's context over exactly those bytes. `must_not_equal` carries `K_atomroot` derived with the id omitted",
+      "catches": "An implementation agreeing `container_id` out of band — under which no two implementations can open each other's atoms at all (ANG-29a)"
+    },
+    {
+      "id": "angstrom/counterblock-adjacent",
+      "group": "H",
+      "group_title": "angstrom",
+      "kind": "derive",
+      "also_kinds": [],
+      "cases": 1,
+      "stage": null,
+      "classes": [
+        "angstrom-r",
+        "angstrom-w"
+      ],
+      "covers": [
+        "appendix-b:angstrom/counterblock-adjacent"
+      ],
+      "proves": "Fixed key, **two adjacent atom values** `V` and `V+1`, both atoms **> 16 bytes**: exact keystream and ciphertext under `nonce ‖ block_index` with the identifier in the HIGH bits. `must_not_equal` carries the zero-extended bytes with `why: \"atom value zero-extended into the low-order bits\"`",
+      "catches": "**The naive counter block (D5).** The only vector shape that can catch it: both constructions round-trip perfectly. Under the naive one, the XOR of two adjacent plaintexts is recoverable from ciphertext alone for every atom over 16 bytes, with no tag"
+    },
+    {
+      "id": "angstrom/counterblock-adjacent-wide",
+      "group": "H",
+      "group_title": "angstrom",
+      "kind": "derive",
+      "also_kinds": [],
+      "cases": 1,
+      "stage": null,
+      "classes": [
+        "angstrom-r",
+        "angstrom-w"
+      ],
+      "covers": [
+        "ANG-20"
+      ],
+      "proves": "The same, in the **wide** encoding, with `atom_value = KID ‖ IV` (8 B)",
+      "catches": "The OQ8 ambiguity — `atom_value` defined as KID only, IV only, or their sum. Any of the three collides nonces across atoms sharing a KID. **Unblocked by ANG-20 (§16.14)**"
+    },
+    {
+      "id": "angstrom/dense-sequential-allocation",
+      "group": "H",
+      "group_title": "angstrom",
+      "kind": "seal",
+      "also_kinds": [],
+      "cases": 1,
+      "stage": null,
+      "classes": [
+        "angstrom-r",
+        "angstrom-w"
+      ],
+      "covers": [
+        "ANG-14",
+        "ANG-16"
+      ],
+      "proves": "Under `ALLOC_MASK = 0`, `identifier = (class_index << 8) \\| counter` (ANG-14): class 0 emits **1, 2**, class 1 emits **256, 257**, class 2 emits **512, 513**, class 3 emits **768, 769** — **dense**, classes and counters from 0 with the composed value 0 skipped. `must_not_equal` carries `257, 513, 769` with `why: \"class and counter both allocated from 1, which makes identifiers 1–63 and the 4-byte narrow-string prefix unreachable\"`, and `2³¹, 2³⁰, 3·2³⁰` with `why: \"van der Corput allocation\"`",
+      "catches": "A port carrying the draft's van der Corput allocation, which adds 5 B of prefix to every atom outside the first class for headroom ANG-16 forbids using; **and a port that starts both components at 1, under which CIP-A's pinned one-character identifier, §8.4.1's first row and every 4-byte-prefix figure in §8.9.3 are unreachable**. Pins the first *two* identifiers of each class so the counter's start value is asserted, not inferred"
+    },
+    {
+      "id": "angstrom/header-trailing-data",
+      "group": "H",
+      "group_title": "angstrom",
+      "kind": "reject",
+      "also_kinds": [],
+      "cases": 1,
+      "stage": "parse",
+      "classes": [
+        "angstrom-r",
+        "angstrom-w"
+      ],
+      "covers": [
+        "OF-41"
+      ],
+      "proves": "One appended byte after a complete angstrom container header, within the buffer the container supplies → `ErrTrailingData`",
+      "catches": "An unauthenticated channel appended to a binding-covered structure, and two sidecar byte strings that are one container header (OF-41)"
+    },
+    {
+      "id": "angstrom/overhead-cip-a",
+      "group": "J",
+      "group_title": "overhead",
+      "kind": "seal",
+      "also_kinds": [],
+      "cases": 32,
+      "stage": null,
+      "classes": [
+        "angstrom-r",
+        "angstrom-w"
+      ],
+      "covers": [
+        "appendix-b:angstrom/overhead-cip-a"
+      ],
+      "proves": "All 32 rows of §8.9 (4 shapes × 4 tag profiles × sigil present/absent) against CIP-A",
+      "catches": "Framing drift — a 1-byte sigil, a padded body, a length field crept in, base64-of-bytes instead of base64-int. **Anchors the 8 B figure §11.8's decision tree turns on**",
+      "notes": "Appendix B spells this id `angstrom/overhead-CIP-A`, which CONF-15's own id pattern ^[a-z0-9]+([-/][a-z0-9]+)*$ rejects: the id is uppercase and the pattern is not. The suite uses the lowercase spelling so the file is loadable; SPEC-v13 Appendix B needs the same correction. Reported as a specification defect by the vector-harness track."
+    },
+    {
+      "id": "angstrom/per-atom-key",
+      "group": "H",
+      "group_title": "angstrom",
+      "kind": "derive",
+      "also_kinds": [],
+      "cases": 1,
+      "stage": null,
+      "classes": [
+        "angstrom-r",
+        "angstrom-w"
+      ],
+      "covers": [
+        "KS-35"
+      ],
+      "proves": "`K_atomroot` from KS-35's length-prefixed context, then `K_atom` per atom; `distinct` over three atoms",
+      "catches": "Reusing one key across atoms, which re-divides the Appendix C 2²² budget across the container instead of per atom"
+    },
+    {
+      "id": "angstrom/prefix-by-magnitude",
+      "group": "H",
+      "group_title": "angstrom",
+      "kind": "seal",
+      "also_kinds": [],
+      "cases": 12,
+      "stage": null,
+      "classes": [
+        "angstrom-r",
+        "angstrom-w"
+      ],
+      "covers": [
+        "appendix-b:angstrom/prefix-by-magnitude"
+      ],
+      "proves": "Narrow-string prefix at identifiers 1, 63, 64, 4095, 4096, 262143, 262144, 16777215, 16777216, 1073741823, 1073741824, 4294967295 → 4,4,5,5,6,6,7,7,8,8,9,9 B",
+      "catches": "A suite sweeping payload size instead of identifier magnitude: prefix width is a function of the *identifier*, so a payload sweep at a low index passes permanently",
+      "blocked_on": "OPEN-9",
+      "notes": "B.1: angstrom string vectors are blocked while OPEN-9 (RFC 4648 §4 vs base64url alphabet) is open. Minting it now makes the alphabet a flag day."
+    },
+    {
+      "id": "angstrom/profile-word-exhaustive",
+      "group": "H",
+      "group_title": "angstrom",
+      "kind": "reject",
+      "also_kinds": [],
+      "cases": 1,
+      "stage": null,
+      "classes": [
+        "angstrom-r",
+        "angstrom-w"
+      ],
+      "covers": [
+        "ANG-35",
+        "OF-40"
+      ],
+      "proves": "All 65,536 values enumerated: exactly **112 parse** (§8.2), and every other rejected with the token **OF-40 selects** — not a token chosen from a set. The 28 zero-auth words among the 112 additionally **refuse to open** without ANG-35's explicit per-container-type permission (`ErrZeroAuthNotPermitted`)",
+      "catches": "A parser masking off fields it does not understand — ignoring bits 15–11, accepting mask 3 with a narrow encoding, a narrow mask with a wide encoding, `KEY_MODE 1` + angstrom-32, `CIPHER = 1`, or `PERMUTED_ALLOC = 1` as a no-op. **And a suite that cannot state a single expected verdict**, because four requirements named four tokens for one multiply-invalid word"
+    },
+    {
+      "id": "angstrom/profile-word-in-derivation",
+      "group": "H",
+      "group_title": "angstrom",
+      "kind": "reject",
+      "also_kinds": [],
+      "cases": 1,
+      "stage": "decrypt",
+      "classes": [
+        "angstrom-r",
+        "angstrom-w"
+      ],
+      "covers": [
+        "OF-16"
+      ],
+      "proves": "Flipping `TAG_PROFILE` from `1` to `0` yields a different `K_atomroot`, so every atom fails to open rather than returning unauthenticated plaintext",
+      "catches": "An implementation omitting OF-16. **The only fail-open in the header that would produce plausible plaintext with no error**, because zero-auth has no tag to fail"
+    },
+    {
+      "id": "angstrom/reject-cipher-ctr",
+      "group": "H",
+      "group_title": "angstrom",
+      "kind": "reject",
+      "also_kinds": [],
+      "cases": 1,
+      "stage": "parse",
+      "classes": [
+        "angstrom-r",
+        "angstrom-w"
+      ],
+      "covers": [
+        "appendix-b:angstrom/reject-cipher-ctr"
+      ],
+      "proves": "`CIPHER = 1` → `ErrUnsupportedCipher` at seal and open",
+      "catches": "Shipping the CTR path because its counter-block rule is specified — confusing a reserved-and-pinned registry entry for a permitted mode"
+    },
+    {
+      "id": "angstrom/reject-keymode1-tag32",
+      "group": "H",
+      "group_title": "angstrom",
+      "kind": "reject",
+      "also_kinds": [],
+      "cases": 1,
+      "stage": "parse",
+      "classes": [
+        "angstrom-r",
+        "angstrom-w"
+      ],
+      "covers": [
+        "ANG-5b"
+      ],
+      "proves": "A profile word with `KEY_MODE = 1` and `TAG_PROFILE = 1` → `ErrUnregisteredAtomProfile` before any key material is touched, in both narrow and wide",
+      "catches": "An implementer choosing the two options this specification pairs in its own text — columnar scale ⇒ `KEY_MODE 1`; ≤2× at 10 bytes ⇒ angstrom-32 narrow binary — and landing on a class key 128× over Appendix C's budget from legitimate reads alone (ANG-5b)"
+    },
+    {
+      "id": "angstrom/scan-bound",
+      "group": "H",
+      "group_title": "angstrom",
+      "kind": "reject",
+      "also_kinds": [],
+      "cases": 3,
+      "stage": "parse",
+      "classes": [
+        "angstrom-r",
+        "angstrom-w"
+      ],
+      "covers": [
+        "appendix-b:angstrom/scan-bound"
+      ],
+      "proves": "A 7+-character identifier with no colon → `ErrAtomScanBound` after at most 7 bytes; the wide second field the same; an unterminated body → `ErrAtomTooLarge` at the derived bound",
+      "catches": "The memory-exhaustion surface angstrom's absent length field creates; and an implementation using K20's looser ~24-byte estimate, which never fires"
+    },
+    {
+      "id": "angstrom/short-tag-attestation",
+      "group": "H",
+      "group_title": "angstrom",
+      "kind": "reject",
+      "also_kinds": [],
+      "cases": 2,
+      "stage": null,
+      "classes": [
+        "angstrom-r",
+        "angstrom-w"
+      ],
+      "covers": [
+        "ANG-27"
+      ],
+      "proves": "Constructing an angstrom-32 or angstrom-64 sealer without the mediator attestation → `ErrShortTagUnmediated`; a configuration default does **not** satisfy it",
+      "catches": "An SDK reaching a 32-bit tag by setting two bits in the profile word, with the one control on the mode unenforced (ANG-27)"
+    },
+    {
+      "id": "angstrom/sigil-bitflip",
+      "group": "H",
+      "group_title": "angstrom",
+      "kind": "reject",
+      "also_kinds": [],
+      "cases": 1,
+      "stage": null,
+      "classes": [
+        "angstrom-r",
+        "angstrom-w"
+      ],
+      "covers": [
+        "appendix-b:angstrom/sigil-bitflip"
+      ],
+      "proves": "In a narrow context, a sigil flipped `0x74 → 0x54` is **rejected**, not re-parsed as wide; and the reverse",
+      "catches": "A reader letting the sigil select the parse — a single-bit corruption becoming a misparse",
+      "blocked_on": "OPEN-9",
+      "notes": "B.1: angstrom string vectors are blocked while OPEN-9 (RFC 4648 §4 vs base64url alphabet) is open. Minting it now makes the alphabet a flag day."
+    },
+    {
+      "id": "angstrom/sigil-defaults",
+      "group": "H",
+      "group_title": "angstrom",
+      "kind": "seal",
+      "also_kinds": [],
+      "cases": 4,
+      "stage": null,
+      "classes": [
+        "angstrom-r",
+        "angstrom-w"
+      ],
+      "covers": [
+        "appendix-b:angstrom/sigil-defaults"
+      ],
+      "proves": "Binary defaults to no sigil, string to sigil present; both flags exercised in the opposite direction",
+      "catches": "A port applying the string default to binary containers (2 B per atom on the mode whose reason to exist is bytes), or the reverse"
+    },
+    {
+      "id": "angstrom/sniff-trap-binary",
+      "group": "H",
+      "group_title": "angstrom",
+      "kind": "open",
+      "also_kinds": [],
+      "cases": 1,
+      "stage": null,
+      "classes": [
+        "angstrom-r",
+        "angstrom-w"
+      ],
+      "covers": [
+        "appendix-b:angstrom/sniff-trap-binary"
+      ],
+      "proves": "A narrow-**binary** atom whose 4 identifier bytes are all base64 characters **and** contain `0x3A` — e.g. `74 3A 42 3A`, reading as `t:B:` — opens correctly as binary under a header declaring `ENCODING = 0`",
+      "catches": "**Any reader that sniffs.** Constructed to be maximally attractive to a sniffer, so it fails deterministically instead of on 0.39 %/1.55 % of a customer's data"
+    },
+    {
+      "id": "angstrom/tag-leftmost-truncation",
+      "group": "H",
+      "group_title": "angstrom",
+      "kind": "derive",
+      "also_kinds": [],
+      "cases": 1,
+      "stage": null,
+      "classes": [
+        "angstrom-r",
+        "angstrom-w"
+      ],
+      "covers": [
+        "appendix-b:angstrom/tag-leftmost-truncation"
+      ],
+      "proves": "For one pinned key, nonce and plaintext: the full 128-bit GCM tag, and the 4-, 8- and 12-byte tags, asserted to be its **leftmost** 4, 8 and 12 bytes. `must_not_equal` carries the rightmost-truncated forms with `why: \"tag truncated from the wrong end\"`",
+      "catches": "Go's hand-written GHASH truncation (§8.8) taking the wrong end — invisible to a round trip, invisible to every other vector, and incompatible with a WebCrypto reader using native `tagLength`"
+    },
+    {
+      "id": "angstrom/tagprofile-keystream-identity",
+      "group": "H",
+      "group_title": "angstrom",
+      "kind": "derive",
+      "also_kinds": [],
+      "cases": 1,
+      "stage": null,
+      "classes": [
+        "angstrom-r",
+        "angstrom-w"
+      ],
+      "covers": [
+        "ANG-21"
+      ],
+      "proves": "For one key, nonce and plaintext, ciphertext is byte-identical across all four tag profiles; only the tag length differs",
+      "catches": "An implementation deriving the keystream differently per profile — which reintroduces the ANG-21 hazard in exactly the profile with no tag"
+    },
+    {
+      "id": "angstrom/value-zero-reject",
+      "group": "H",
+      "group_title": "angstrom",
+      "kind": "reject",
+      "also_kinds": [],
+      "cases": 4,
+      "stage": null,
+      "classes": [
+        "angstrom-r",
+        "angstrom-w"
+      ],
+      "covers": [
+        "appendix-b:angstrom/value-zero-reject"
+      ],
+      "proves": "Narrow identifier 0, wide `KID` 0 and wide `IV` 0 refused at seal and rejected at open, in binary and string encodings",
+      "catches": "Starting counters at 0 — the all-zero nonce, with nothing else in the format to detect it"
+    },
+    {
+      "id": "angstrom/wide-identifier-nonce",
+      "group": "H",
+      "group_title": "angstrom",
+      "kind": "derive",
+      "also_kinds": [],
+      "cases": 1,
+      "stage": null,
+      "classes": [
+        "angstrom-r",
+        "angstrom-w"
+      ],
+      "covers": [
+        "appendix-b:angstrom/wide-identifier-nonce"
+      ],
+      "proves": "For `KID = 5`, `IV = 9`: nonce `00000005 00000009 00000000`, derivation context the 8 identifier bytes, ciphertext pinned",
+      "catches": "The same OQ8 ambiguity, on the nonce side"
+    },
+    {
+      "id": "angstrom/zero-auth-reader-refusal",
+      "group": "H",
+      "group_title": "angstrom",
+      "kind": "reject",
+      "also_kinds": [],
+      "cases": 2,
+      "stage": null,
+      "classes": [
+        "angstrom-r",
+        "angstrom-w"
+      ],
+      "covers": [
+        "ANG-28c"
+      ],
+      "proves": "A zero-auth context presented with **no** container signature, and with an **invalid** one, each → `ErrZeroAuthUnverifiedContainer`, zero atoms opened",
+      "catches": "A reader that implements all six writer preconditions and still returns attacker-chosen plaintext, because nothing obliged it to check the only integrity mechanism the mode has (ANG-28c)"
+    },
+    {
+      "id": "angstrom/zero-auth-refusal",
+      "group": "H",
+      "group_title": "angstrom",
+      "kind": "reject",
+      "also_kinds": [],
+      "cases": 5,
+      "stage": null,
+      "classes": [
+        "angstrom-r",
+        "angstrom-w"
+      ],
+      "covers": [
+        "ANG-28"
+      ],
+      "proves": "Zero-auth construction refused when: the attestation is absent; the attestation is SDK-supplied rather than a per-call argument; the container binding is absent (precondition 3); `ALLOC_MASK` was re-issued (precondition 6) — each `ErrZeroAuthRefused`; and an atom presented alone → `ErrAtomContainerMissing`",
+      "catches": "An SDK reaching zero-auth via a configuration default, and a reader that opens a bare atom — neither visible in a round-trip corpus. Scoped to the four preconditions a writer can **mechanically verify or receive** (ANG-28); 1 and 4 are reader properties and are covered by `angstrom/zero-auth-reader-refusal`"
+    },
+    {
+      "id": "bare/binding-tamper",
+      "group": "L",
+      "group_title": "bare profile",
+      "kind": "reject",
+      "also_kinds": [],
+      "cases": 1,
+      "stage": null,
+      "classes": [
+        "bare-r",
+        "bare-w"
+      ],
+      "covers": [
+        "BARE-1"
+      ],
+      "proves": "a tampered binding is refused",
+      "catches": "§11 is gated on U3; the profile is presently unclaimable. Recorded so the hole is countable (CONF-28).",
+      "blocked_on": "U3"
+    },
+    {
+      "id": "bare/cross-language-parity",
+      "group": "L",
+      "group_title": "bare profile",
+      "kind": "derive",
+      "also_kinds": [],
+      "cases": 1,
+      "stage": null,
+      "classes": [
+        "bare-r",
+        "bare-w"
+      ],
+      "covers": [
+        "BARE-1"
+      ],
+      "proves": "two implementations agree byte for byte",
+      "catches": "§11 is gated on U3; the profile is presently unclaimable. Recorded so the hole is countable (CONF-28).",
+      "blocked_on": "U3"
+    },
+    {
+      "id": "bare/descriptor-det-cbor",
+      "group": "L",
+      "group_title": "bare profile",
+      "kind": "derive",
+      "also_kinds": [],
+      "cases": 1,
+      "stage": null,
+      "classes": [
+        "bare-r",
+        "bare-w"
+      ],
+      "covers": [
+        "BARE-1"
+      ],
+      "proves": "the bare descriptor encodes under RFC 8949 §4.2.1",
+      "catches": "§11 is gated on U3; the profile is presently unclaimable. Recorded so the hole is countable (CONF-28).",
+      "blocked_on": "U3"
+    },
+    {
+      "id": "bare/ff1-int32-kat",
+      "group": "L",
+      "group_title": "bare profile",
+      "kind": "derive",
+      "also_kinds": [],
+      "cases": 1,
+      "stage": null,
+      "classes": [
+        "bare-r",
+        "bare-w"
+      ],
+      "covers": [
+        "BARE-1"
+      ],
+      "proves": "FF1 known-answer over the int32 domain",
+      "catches": "§11 is gated on U3; the profile is presently unclaimable. Recorded so the hole is countable (CONF-28).",
+      "blocked_on": "U3"
+    },
+    {
+      "id": "bare/ff1-int64-kat",
+      "group": "L",
+      "group_title": "bare profile",
+      "kind": "derive",
+      "also_kinds": [],
+      "cases": 1,
+      "stage": null,
+      "classes": [
+        "bare-r",
+        "bare-w"
+      ],
+      "covers": [
+        "BARE-1"
+      ],
+      "proves": "FF1 known-answer over the int64 domain",
+      "catches": "§11 is gated on U3; the profile is presently unclaimable. Recorded so the hole is countable (CONF-28).",
+      "blocked_on": "U3"
+    },
+    {
+      "id": "bare/ff1-phone-kat",
+      "group": "L",
+      "group_title": "bare profile",
+      "kind": "derive",
+      "also_kinds": [],
+      "cases": 1,
+      "stage": null,
+      "classes": [
+        "bare-r",
+        "bare-w"
+      ],
+      "covers": [
+        "BARE-1"
+      ],
+      "proves": "FF1 known-answer over the phone domain",
+      "catches": "§11 is gated on U3; the profile is presently unclaimable. Recorded so the hole is countable (CONF-28).",
+      "blocked_on": "U3"
+    },
+    {
+      "id": "bare/ff1-ssn-kat",
+      "group": "L",
+      "group_title": "bare profile",
+      "kind": "derive",
+      "also_kinds": [],
+      "cases": 1,
+      "stage": null,
+      "classes": [
+        "bare-r",
+        "bare-w"
+      ],
+      "covers": [
+        "BARE-1"
+      ],
+      "proves": "FF1 known-answer over the SSN domain, including a leading-zero plaintext",
+      "catches": "§11 is gated on U3; the profile is presently unclaimable. Recorded so the hole is countable (CONF-28).",
+      "blocked_on": "U3"
+    },
+    {
+      "id": "bare/int32-sign-flip",
+      "group": "L",
+      "group_title": "bare profile",
+      "kind": "derive",
+      "also_kinds": [],
+      "cases": 1,
+      "stage": null,
+      "classes": [
+        "bare-r",
+        "bare-w"
+      ],
+      "covers": [
+        "BARE-1"
+      ],
+      "proves": "sign handling across the int32 domain boundary",
+      "catches": "§11 is gated on U3; the profile is presently unclaimable. Recorded so the hole is countable (CONF-28).",
+      "blocked_on": "U3"
+    },
+    {
+      "id": "bare/key-separation",
+      "group": "L",
+      "group_title": "bare profile",
+      "kind": "derive",
+      "also_kinds": [],
+      "cases": 1,
+      "stage": null,
+      "classes": [
+        "bare-r",
+        "bare-w"
+      ],
+      "covers": [
+        "BARE-1"
+      ],
+      "proves": "all seven exporter subkeys are distinct under the bare profile",
+      "catches": "§11 is gated on U3; the profile is presently unclaimable. Recorded so the hole is countable (CONF-28).",
+      "blocked_on": "U3"
+    },
+    {
+      "id": "bare/null-passthrough",
+      "group": "L",
+      "group_title": "bare profile",
+      "kind": "derive",
+      "also_kinds": [],
+      "cases": 1,
+      "stage": null,
+      "classes": [
+        "bare-r",
+        "bare-w"
+      ],
+      "covers": [
+        "BARE-1"
+      ],
+      "proves": "NULL passes through unenciphered",
+      "catches": "§11 is gated on U3; the profile is presently unclaimable. Recorded so the hole is countable (CONF-28).",
+      "blocked_on": "U3"
+    },
+    {
+      "id": "bare/refuse-base64",
+      "group": "L",
+      "group_title": "bare profile",
+      "kind": "reject",
+      "also_kinds": [],
+      "cases": 1,
+      "stage": null,
+      "classes": [
+        "bare-r",
+        "bare-w"
+      ],
+      "covers": [
+        "BARE-1"
+      ],
+      "proves": "a base64 domain is refused",
+      "catches": "§11 is gated on U3; the profile is presently unclaimable. Recorded so the hole is countable (CONF-28).",
+      "blocked_on": "U3"
+    },
+    {
+      "id": "bare/refuse-column-mismatch",
+      "group": "L",
+      "group_title": "bare profile",
+      "kind": "reject",
+      "also_kinds": [],
+      "cases": 1,
+      "stage": null,
+      "classes": [
+        "bare-r",
+        "bare-w"
+      ],
+      "covers": [
+        "BARE-1"
+      ],
+      "proves": "descriptor column_id != the column being read is refused",
+      "catches": "§11 is gated on U3; the profile is presently unclaimable. Recorded so the hole is countable (CONF-28).",
+      "blocked_on": "U3"
+    },
+    {
+      "id": "bare/refuse-domain-not-exact-power",
+      "group": "L",
+      "group_title": "bare profile",
+      "kind": "reject",
+      "also_kinds": [],
+      "cases": 1,
+      "stage": null,
+      "classes": [
+        "bare-r",
+        "bare-w"
+      ],
+      "covers": [
+        "CONF-45"
+      ],
+      "proves": "a domain whose size != radix^length is refused (BARE-26)",
+      "catches": "CONF-45: this token is registered in §13.1 and raised by no vector in Group L. A token raised by nothing is an untested rejection path.",
+      "blocked_on": "U3",
+      "notes": "Named by CONF-45 as absent from Group L and REQUIRED to exist before U3 closes. Id coined by this suite; Appendix B does not name it."
+    },
+    {
+      "id": "bare/refuse-ff3",
+      "group": "L",
+      "group_title": "bare profile",
+      "kind": "reject",
+      "also_kinds": [],
+      "cases": 1,
+      "stage": null,
+      "classes": [
+        "bare-r",
+        "bare-w"
+      ],
+      "covers": [
+        "BARE-1"
+      ],
+      "proves": "algorithm 2 or 3 is refused",
+      "catches": "§11 is gated on U3; the profile is presently unclaimable. Recorded so the hole is countable (CONF-28).",
+      "blocked_on": "U3"
+    },
+    {
+      "id": "bare/refuse-fips-claim",
+      "group": "L",
+      "group_title": "bare profile",
+      "kind": "reject",
+      "also_kinds": [],
+      "cases": 1,
+      "stage": null,
+      "classes": [
+        "bare-r",
+        "bare-w"
+      ],
+      "covers": [
+        "CONF-45"
+      ],
+      "proves": "a caller requesting a FIPS-mode assertion over the bare profile is refused (BARE-43)",
+      "catches": "CONF-45: this token is registered in §13.1 and raised by no vector in Group L. A token raised by nothing is an untested rejection path.",
+      "blocked_on": "U3",
+      "notes": "Named by CONF-45 as absent from Group L and REQUIRED to exist before U3 closes. Id coined by this suite; Appendix B does not name it."
+    },
+    {
+      "id": "bare/refuse-float",
+      "group": "L",
+      "group_title": "bare profile",
+      "kind": "reject",
+      "also_kinds": [],
+      "cases": 1,
+      "stage": null,
+      "classes": [
+        "bare-r",
+        "bare-w"
+      ],
+      "covers": [
+        "BARE-1"
+      ],
+      "proves": "a float domain is refused",
+      "catches": "§11 is gated on U3; the profile is presently unclaimable. Recorded so the hole is countable (CONF-28).",
+      "blocked_on": "U3"
+    },
+    {
+      "id": "bare/refuse-no-attestation",
+      "group": "L",
+      "group_title": "bare profile",
+      "kind": "reject",
+      "also_kinds": [],
+      "cases": 1,
+      "stage": null,
+      "classes": [
+        "bare-r",
+        "bare-w"
+      ],
+      "covers": [
+        "BARE-1"
+      ],
+      "proves": "an absent, empty or SDK-generated attestation is refused",
+      "catches": "§11 is gated on U3; the profile is presently unclaimable. Recorded so the hole is countable (CONF-28).",
+      "blocked_on": "U3"
+    },
+    {
+      "id": "bare/refuse-no-sidecar",
+      "group": "L",
+      "group_title": "bare profile",
+      "kind": "reject",
+      "also_kinds": [],
+      "cases": 1,
+      "stage": null,
+      "classes": [
+        "bare-r",
+        "bare-w"
+      ],
+      "covers": [
+        "BARE-1"
+      ],
+      "proves": "seal without a resolved, verified sidecar is refused",
+      "catches": "§11 is gated on U3; the profile is presently unclaimable. Recorded so the hole is countable (CONF-28).",
+      "blocked_on": "U3"
+    },
+    {
+      "id": "bare/refuse-pin",
+      "group": "L",
+      "group_title": "bare profile",
+      "kind": "reject",
+      "also_kinds": [],
+      "cases": 1,
+      "stage": null,
+      "classes": [
+        "bare-r",
+        "bare-w"
+      ],
+      "covers": [
+        "BARE-1"
+      ],
+      "proves": "a PIN-shaped domain below the size floor is refused",
+      "catches": "§11 is gated on U3; the profile is presently unclaimable. Recorded so the hole is countable (CONF-28).",
+      "blocked_on": "U3"
+    },
+    {
+      "id": "bare/refuse-private-unattested",
+      "group": "L",
+      "group_title": "bare profile",
+      "kind": "reject",
+      "also_kinds": [],
+      "cases": 1,
+      "stage": null,
+      "classes": [
+        "bare-r",
+        "bare-w"
+      ],
+      "covers": [
+        "BARE-1"
+      ],
+      "proves": "a private-use domain id without the §11.6 attestation is refused",
+      "catches": "§11 is gated on U3; the profile is presently unclaimable. Recorded so the hole is countable (CONF-28).",
+      "blocked_on": "U3"
+    },
+    {
+      "id": "bare/refuse-separators",
+      "group": "L",
+      "group_title": "bare profile",
+      "kind": "reject",
+      "also_kinds": [],
+      "cases": 1,
+      "stage": null,
+      "classes": [
+        "bare-r",
+        "bare-w"
+      ],
+      "covers": [
+        "BARE-1"
+      ],
+      "proves": "a separator-bearing domain is refused",
+      "catches": "§11 is gated on U3; the profile is presently unclaimable. Recorded so the hole is countable (CONF-28).",
+      "blocked_on": "U3"
+    },
+    {
+      "id": "bare/refuse-sidecar-unresolvable",
+      "group": "L",
+      "group_title": "bare profile",
+      "kind": "reject",
+      "also_kinds": [],
+      "cases": 1,
+      "stage": null,
+      "classes": [
+        "bare-r",
+        "bare-w"
+      ],
+      "covers": [
+        "CONF-45"
+      ],
+      "proves": "a writer that cannot resolve its own sidecar refuses (BARE-13)",
+      "catches": "CONF-45: this token is registered in §13.1 and raised by no vector in Group L. A token raised by nothing is an untested rejection path.",
+      "blocked_on": "U3",
+      "notes": "Named by CONF-45 as absent from Group L and REQUIRED to exist before U3 closes. Id coined by this suite; Appendix B does not name it."
+    },
+    {
+      "id": "bare/refuse-utf8",
+      "group": "L",
+      "group_title": "bare profile",
+      "kind": "reject",
+      "also_kinds": [],
+      "cases": 1,
+      "stage": null,
+      "classes": [
+        "bare-r",
+        "bare-w"
+      ],
+      "covers": [
+        "BARE-1"
+      ],
+      "proves": "a UTF-8 domain is refused",
+      "catches": "§11 is gated on U3; the profile is presently unclaimable. Recorded so the hole is countable (CONF-28).",
+      "blocked_on": "U3"
+    },
+    {
+      "id": "bare/sidecar-tamper",
+      "group": "L",
+      "group_title": "bare profile",
+      "kind": "reject",
+      "also_kinds": [],
+      "cases": 1,
+      "stage": null,
+      "classes": [
+        "bare-r",
+        "bare-w"
+      ],
+      "covers": [
+        "BARE-1"
+      ],
+      "proves": "a tampered sidecar is refused",
+      "catches": "§11 is gated on U3; the profile is presently unclaimable. Recorded so the hole is countable (CONF-28).",
+      "blocked_on": "U3"
+    },
+    {
+      "id": "bare/tweak-column-constant",
+      "group": "L",
+      "group_title": "bare profile",
+      "kind": "derive",
+      "also_kinds": [],
+      "cases": 1,
+      "stage": null,
+      "classes": [
+        "bare-r",
+        "bare-w"
+      ],
+      "covers": [
+        "BARE-1"
+      ],
+      "proves": "the tweak is constant within a column",
+      "catches": "§11 is gated on U3; the profile is presently unclaimable. Recorded so the hole is countable (CONF-28).",
+      "blocked_on": "U3"
+    },
+    {
+      "id": "bare/tweak-record-bound",
+      "group": "L",
+      "group_title": "bare profile",
+      "kind": "derive",
+      "also_kinds": [],
+      "cases": 1,
+      "stage": null,
+      "classes": [
+        "bare-r",
+        "bare-w"
+      ],
+      "covers": [
+        "BARE-1"
+      ],
+      "proves": "the tweak is bound to the record",
+      "catches": "§11 is gated on U3; the profile is presently unclaimable. Recorded so the hole is countable (CONF-28).",
+      "blocked_on": "U3"
+    },
+    {
+      "id": "bare/tweak-unavailable-refusal",
+      "group": "L",
+      "group_title": "bare profile",
+      "kind": "derive",
+      "also_kinds": [],
+      "cases": 1,
+      "stage": null,
+      "classes": [
+        "bare-r",
+        "bare-w"
+      ],
+      "covers": [
+        "BARE-1"
+      ],
+      "proves": "mode 1 with an unobtainable tweak_ref refuses",
+      "catches": "§11 is gated on U3; the profile is presently unclaimable. Recorded so the hole is countable (CONF-28).",
+      "blocked_on": "U3"
+    },
+    {
+      "id": "bare/wrong-key-silent",
+      "group": "L",
+      "group_title": "bare profile",
+      "kind": "derive",
+      "also_kinds": [],
+      "cases": 1,
+      "stage": null,
+      "classes": [
+        "bare-r",
+        "bare-w"
+      ],
+      "covers": [
+        "BARE-1"
+      ],
+      "proves": "deciphering under a wrong key returns a valid in-domain value and NO error of any kind — asserted as the specified behaviour, so no future implementer can 'fix' the absence of detection and no documentation can claim the profile detects wrong keys",
+      "catches": "§11 is gated on U3; the profile is presently unclaimable. Recorded so the hole is countable (CONF-28).",
+      "blocked_on": "U3"
+    },
+    {
+      "id": "binding-absent-sections-zero-bytes",
+      "group": "D",
+      "group_title": "binding and validation order",
+      "kind": "seal",
+      "also_kinds": [],
+      "cases": 1,
+      "stage": null,
+      "classes": [
+        "core-r",
+        "core-w"
+      ],
+      "covers": [
+        "appendix-b:binding-absent-sections-zero-bytes"
+      ],
+      "proves": "With metadata and key-access absent, `BindingInput` ends at the policy section — no empty-section header, no null marker",
+      "catches": "Emitting a 3-byte empty-section header into the MAC input"
+    },
+    {
+      "id": "binding-all-three-sections",
+      "group": "D",
+      "group_title": "binding and validation order",
+      "kind": "seal",
+      "also_kinds": [],
+      "cases": 1,
+      "stage": null,
+      "classes": [
+        "core-r",
+        "core-w"
+      ],
+      "covers": [
+        "appendix-b:binding-all-three-sections"
+      ],
+      "proves": "One object binds policy + metadata + key-access, concatenated in order, each with framing bytes",
+      "catches": "Implementations binding only the policy, or in another order"
+    },
+    {
+      "id": "binding-covers-locator",
+      "group": "D",
+      "group_title": "binding and validation order",
+      "kind": "reject",
+      "also_kinds": [],
+      "cases": 1,
+      "stage": "binding",
+      "classes": [
+        "core-r",
+        "core-w"
+      ],
+      "covers": [
+        "DEV-1"
+      ],
+      "proves": "Flipping one byte of the KAS locator body yields `ErrPolicyBindingMismatch`",
+      "catches": "The predecessor's measured locator fail-open. **Under a DEV-1 reversion this vector inverts to \"binding still verifies\" and becomes the G5 exemption's evidence** — it exists under either disposition so the property is measured, never assumed"
+    },
+    {
+      "id": "binding-error-not-collapsed",
+      "group": "D",
+      "group_title": "binding and validation order",
+      "kind": "reject",
+      "also_kinds": [],
+      "cases": 1,
+      "stage": null,
+      "classes": [
+        "core-r",
+        "core-w"
+      ],
+      "covers": [
+        "appendix-b:binding-error-not-collapsed"
+      ],
+      "proves": "`ErrPolicyBindingMismatch` is distinguishable from `ErrIntegrity` and from the payload decryption error",
+      "catches": "Collapsing all failures into one opaque error, destroying the diagnostics D1 paid the oracle cost for"
+    },
+    {
+      "id": "binding-input-header-prefix-and-sections",
+      "group": "D",
+      "group_title": "binding and validation order",
+      "kind": "seal",
+      "also_kinds": [],
+      "cases": 1,
+      "stage": null,
+      "classes": [
+        "core-r",
+        "core-w"
+      ],
+      "covers": [
+        "DEV-1"
+      ],
+      "proves": "`binding_input_hex` pins bytes `0 .. end of last section` including both config bytes, the locator, and each section's descriptor octet and u16 length; `binding_hex` is 16 B",
+      "catches": "An implementation binding only the three sections (D1's literal input) — under DEV-1 this vector fails and names why. **This is the vector that measures DEV-1 either way**"
+    },
+    {
+      "id": "binding-is-16-bytes",
+      "group": "D",
+      "group_title": "binding and validation order",
+      "kind": "seal",
+      "also_kinds": [],
+      "cases": 1,
+      "stage": null,
+      "classes": [
+        "core-r",
+        "core-w"
+      ],
+      "covers": [
+        "appendix-b:binding-is-16-bytes"
+      ],
+      "proves": "16 bytes, leftmost truncation; `must_not_equal` carries both the 8-byte length and the rightmost-8 (`[24:32]`) form",
+      "catches": "A port keeping v12's 8-byte tail, or its `SHA-256(body)[24:32]` slice direction"
+    },
+    {
+      "id": "binding-tamper-sweep",
+      "group": "D",
+      "group_title": "binding and validation order",
+      "kind": "reject",
+      "also_kinds": [],
+      "cases": 5,
+      "stage": "binding",
+      "classes": [
+        "core-r",
+        "core-w"
+      ],
+      "covers": [
+        "appendix-b:binding-tamper-sweep"
+      ],
+      "proves": "One flipped byte in each of: policy body, metadata body, key-access body, a length field, a descriptor octet",
+      "catches": "A binding input that omits framing bytes; a reader MACing a re-encoding"
+    },
+    {
+      "id": "binding-verified-before-plaintext",
+      "group": "D",
+      "group_title": "binding and validation order",
+      "kind": "reject",
+      "also_kinds": [],
+      "cases": 1,
+      "stage": "binding",
+      "classes": [
+        "core-r",
+        "core-w"
+      ],
+      "covers": [
+        "appendix-b:binding-verified-before-plaintext"
+      ],
+      "proves": "A corrupted binding with a valid payload returns `ErrPolicyBindingMismatch`, releases zero plaintext, and does not decrypt the policy",
+      "catches": "Readers that decrypt first and check afterwards"
+    },
+    {
+      "id": "bundle-binding-required",
+      "group": "I",
+      "group_title": "references, bundle, signature, inspect",
+      "kind": "reject",
+      "also_kinds": [],
+      "cases": 1,
+      "stage": "binding",
+      "classes": [
+        "bundle-r",
+        "bundle-w"
+      ],
+      "covers": [
+        "appendix-b:bundle-binding-required"
+      ],
+      "proves": "A bundle with a tampered dictionary → `ErrPolicyBindingMismatch`, and no dictionary entry is trusted",
+      "catches": "Trusting dictionary entries before verifying the bundle that carried them"
+    },
+    {
+      "id": "bundle-roundtrip",
+      "group": "I",
+      "group_title": "references, bundle, signature, inspect",
+      "kind": "seal",
+      "also_kinds": [
+        "open"
+      ],
+      "cases": 1,
+      "stage": null,
+      "classes": [
+        "bundle-r",
+        "bundle-w"
+      ],
+      "covers": [
+        "appendix-b:bundle-roundtrip"
+      ],
+      "proves": "A bundle (profile `0x40`, no payload) whose metadata section carries a dictionary with all four keys; every content-address key verified on load; a trailing byte → `ErrTrailingData`",
+      "catches": "A bundle parser that skips its own binding, or accepts a payload"
+    },
+    {
+      "id": "bundle-signature-required",
+      "group": "I",
+      "group_title": "references, bundle, signature, inspect",
+      "kind": "reject",
+      "also_kinds": [],
+      "cases": 3,
+      "stage": null,
+      "classes": [
+        "bundle-r",
+        "bundle-w"
+      ],
+      "covers": [
+        "OF-37",
+        "OF-37b"
+      ],
+      "proves": "A bundle carrying dictionary key 1, and one carrying key 3, each **unsigned** → `ErrWriterSignatureRequired`; one signed by a key not configured at the reader → `ErrSignatureInvalid`",
+      "catches": "Signer substitution and locator redirection through an attacker-minted bundle whose own binding verifies perfectly, because the binding proves internal consistency and not authorship (OF-37, OF-37b)"
+    },
+    {
+      "id": "canonical-standard-s1-offsets",
+      "group": "A",
+      "group_title": "probe, framing, header",
+      "kind": "seal",
+      "also_kinds": [],
+      "cases": 1,
+      "stage": null,
+      "classes": [
+        "core-r",
+        "core-w"
+      ],
+      "covers": [
+        "appendix-b:canonical-standard-s1-offsets"
+      ],
+      "proves": "§9.4.1's full byte map: every field at its stated absolute offset, header 159, object 184, bound range `0..109`",
+      "catches": "Any field-order disagreement — above all a port keeping the predecessor's locator-before-config-bytes ordering, or emitting a payload IV a standard profile does not have"
+    },
+    {
+      "id": "canonical-standard-s1-pep-offsets",
+      "group": "J",
+      "group_title": "overhead",
+      "kind": "seal",
+      "also_kinds": [],
+      "cases": 1,
+      "stage": null,
+      "classes": [
+        "core-r",
+        "core-w"
+      ],
+      "covers": [
+        "appendix-b:canonical-standard-s1-pep-offsets"
+      ],
+      "proves": "§9.4.2's byte map: header 93, object 118, overhead 108, bound range `0..43`",
+      "catches": "A writer emitting a zero-length inline locator instead of a reference; a 2-byte policy reference instead of a 32-byte content address; **and it is the row that supersedes G1's 73 B**"
+    },
+    {
+      "id": "cbor-det-24-neg1",
+      "group": "C",
+      "group_title": "deterministic CBOR",
+      "kind": "encode",
+      "also_kinds": [],
+      "cases": 1,
+      "stage": null,
+      "classes": [
+        "core-r",
+        "core-w"
+      ],
+      "covers": [
+        "appendix-b:cbor-det-24-neg1"
+      ],
+      "proves": "Model `{24:\"a\", -1:\"b\"}` authored **out of order** encodes to `a218186161206162`; `reject_hex` carries the §4.2.3 form `a220616218186161`. Minted against a synthetic map, since the v13 policy schema cannot express one (§16.19)",
+      "catches": "A port calling the library function commonly named \"canonical\" (§4.2.3 length-first). **Required by D8.** Such a port mints objects every conforming reader rejects while passing every other vector"
+    },
+    {
+      "id": "cbor-det-cose-shaped",
+      "group": "C",
+      "group_title": "deterministic CBOR",
+      "kind": "encode",
+      "also_kinds": [],
+      "cases": 1,
+      "stage": null,
+      "classes": [
+        "core-r",
+        "core-w"
+      ],
+      "covers": [
+        "appendix-b:cbor-det-cose-shaped"
+      ],
+      "proves": "Keys `1, −1, 24, −2`: §4.2.1 order `01, 1818, 20, 21`",
+      "catches": "A COSE-shaped label design landing in the divergent region"
+    },
+    {
+      "id": "cbor-det-empty-text-24",
+      "group": "C",
+      "group_title": "deterministic CBOR",
+      "kind": "encode",
+      "also_kinds": [],
+      "cases": 1,
+      "stage": null,
+      "classes": [
+        "core-r",
+        "core-w"
+      ],
+      "covers": [
+        "appendix-b:cbor-det-empty-text-24"
+      ],
+      "proves": "`{\"\":\"a\", 24:\"b\"}` → `a218186162606161`; length-first alternate rejected",
+      "catches": "An implementation that \"fixed\" the problem by special-casing negative keys"
+    },
+    {
+      "id": "hierarchy-missing-order-rejected",
+      "group": "F",
+      "group_title": "policy schema",
+      "kind": "reject",
+      "also_kinds": [],
+      "cases": 3,
+      "stage": "parse",
+      "classes": [
+        "core-r",
+        "core-w"
+      ],
+      "covers": [
+        "appendix-b:hierarchy-missing-order-rejected"
+      ],
+      "proves": "Rule 3 without key 4; key 4 with rule 1; key 2 containing a value absent from key 4",
+      "catches": "Readers falling back to ALL_OF when the rank list is missing"
+    },
+    {
+      "id": "hierarchy-order-preserved",
+      "group": "F",
+      "group_title": "policy schema",
+      "kind": "seal",
+      "also_kinds": [],
+      "cases": 1,
+      "stage": null,
+      "classes": [
+        "core-r",
+        "core-w"
+      ],
+      "covers": [
+        "appendix-b:hierarchy-order-preserved"
+      ],
+      "proves": "A rule-3 attribute with key 4 `[topsecret, secret, confidential, unclassified]` round-trips in that order while key 2 is sorted; 94 B pinned",
+      "catches": "**A \"normalize = sort everything\" implementation**, which would emit `[confidential, secret, topsecret, unclassified]` and silently invert every classification ranking"
+    },
+    {
+      "id": "hpke-export-only-schedule",
+      "group": "B",
+      "group_title": "key agreement and schedule",
+      "kind": "derive",
+      "also_kinds": [],
+      "cases": 1,
+      "stage": null,
+      "classes": [
+        "core-r",
+        "core-w"
+      ],
+      "covers": [
+        "appendix-b:hpke-export-only-schedule"
+      ],
+      "proves": "The base-mode schedule and `Export` reproduce an export-only RFC 9180 vector, and derive no `key`/`base_nonce`",
+      "catches": "Schedule-shape errors (mode byte position, `psk_id_hash` for base mode, `\"exp\"`/`\"sec\"` labels), and any implementation deriving HPKE AEAD material"
+    },
+    {
+      "id": "hpke-rfc9180-a31-kem",
+      "group": "B",
+      "group_title": "key agreement and schedule",
+      "kind": "derive",
+      "also_kinds": [],
+      "cases": 1,
+      "stage": null,
+      "classes": [
+        "core-r",
+        "core-w"
+      ],
+      "covers": [
+        "appendix-b:hpke-rfc9180-a31-kem"
+      ],
+      "proves": "RFC 9180 §A.3.1's P-256 `enc` and `shared_secret`, transcribed from the RFC",
+      "catches": "Any DHKEM error, against **the one external oracle we did not write**. Note: §A.3's *schedule* outputs do NOT apply, because `suite_id_hpke` carries `aead_id = 0xFFFF`"
+    },
+    {
+      "id": "inspect-unauthenticated",
+      "group": "I",
+      "group_title": "references, bundle, signature, inspect",
+      "kind": "open",
+      "also_kinds": [],
+      "cases": 3,
+      "stage": null,
+      "classes": [
+        "core-r",
+        "core-w"
+      ],
+      "covers": [
+        "appendix-b:inspect-unauthenticated"
+      ],
+      "proves": "`0x11` → full FQN list, `Authenticated: false`, no key configured; `0x21` → `PolicyEncrypted: true`, `Policy: nil`; `0x31` without the bundle → `ErrUnresolvedReference`",
+      "catches": "Callers and implementations treating keyless FQN extraction as authenticated"
+    },
+    {
+      "id": "key-access-entry-schema",
+      "group": "E",
+      "group_title": "sections",
+      "kind": "encode",
+      "also_kinds": [],
+      "cases": 1,
+      "stage": null,
+      "classes": [
+        "core-r",
+        "core-w"
+      ],
+      "covers": [
+        "OF-24",
+        "PB-35"
+      ],
+      "proves": "A 2-entry key-access array pinned byte for byte, with key 3 absent in one entry and an 8-byte kid present in the other",
+      "catches": "Two encoders disagreeing on key 1's type or on whether \"no key identifier\" is an omitted key or an empty bstr — two spellings of one entry with two binding tags (PB-35, OF-24)"
+    },
+    {
+      "id": "kid-exact-width-no-trimming",
+      "group": "A",
+      "group_title": "probe, framing, header",
+      "kind": "seal",
+      "also_kinds": [],
+      "cases": 2,
+      "stage": null,
+      "classes": [
+        "core-r",
+        "core-w"
+      ],
+      "covers": [
+        "appendix-b:kid-exact-width-no-trimming"
+      ],
+      "proves": "An 8-byte key id with a trailing `0x00`, and one with a leading `0x00`, both round-trip byte-identically",
+      "catches": "The predecessor's NUL-pad-and-trim, which gives two wire spellings of one key id"
+    },
+    {
+      "id": "ks-crossimpl-go-to-webcrypto",
+      "group": "B",
+      "group_title": "key agreement and schedule",
+      "kind": "derive",
+      "also_kinds": [],
+      "cases": 1,
+      "stage": null,
+      "classes": [
+        "core-r",
+        "core-w"
+      ],
+      "covers": [
+        "appendix-b:ks-crossimpl-go-to-webcrypto"
+      ],
+      "proves": "A Go-produced vector (recipient key, `enc`, `info`, all seven subkeys) is reproduced exactly by a WebCrypto-only recipient",
+      "catches": "Divergence between the two shipping halves. **The existing spike vector is stale** — it uses `info = \"BTDFv13\" ‖ policy bytes` and three labels — and MUST be regenerated before it is quoted"
+    },
+    {
+      "id": "ks-ephemeral-freshness",
+      "group": "B",
+      "group_title": "key agreement and schedule",
+      "kind": "seal",
+      "also_kinds": [],
+      "cases": 2,
+      "stage": null,
+      "classes": [
+        "core-r",
+        "core-w"
+      ],
+      "covers": [
+        "appendix-b:ks-ephemeral-freshness"
+      ],
+      "proves": "Two successive objects to one recipient carry different `enc` and derive different secrets",
+      "catches": "A writer caching the agreement across objects — the tempting optimisation that produces `K_payload` reuse across independent nonce spaces"
+    },
+    {
+      "id": "ks-sender-recipient-agree",
+      "group": "B",
+      "group_title": "key agreement and schedule",
+      "kind": "derive",
+      "also_kinds": [],
+      "cases": 1,
+      "stage": null,
+      "classes": [
+        "core-r",
+        "core-w"
+      ],
+      "covers": [
+        "KS-37"
+      ],
+      "proves": "For a pinned ephemeral scalar and pinned recipient key, a hand-built sender-side `Encap` + schedule (KS-37) and `crypto/hpke`'s recipient reach the **same** `exporter_secret`",
+      "catches": "A hand-built Go sender diverging from the stdlib recipient it must interoperate with — required because `crypto/hpke` exposes no sender-side randomness seam [M] and every `seal` vector now rests on the hand-built path"
+    },
+    {
+      "id": "ks-suite0-golden",
+      "group": "B",
+      "group_title": "key agreement and schedule",
+      "kind": "derive",
+      "also_kinds": [],
+      "cases": 1,
+      "stage": null,
+      "classes": [
+        "core-r",
+        "core-w"
+      ],
+      "covers": [
+        "KS-36"
+      ],
+      "proves": "Against a pinned recipient key and pinned 33-byte `enc`: the object secret, **all seven** exporter subkeys, **and rows 8 and 9** (`K_atom`, `K_class`) with their exact label bytes and info construction, exact",
+      "catches": "Compressing `enc` before Decap; compressing `pkRm` in `kem_context`; wrong label bytes; a length prefix on a bare label; a missing length prefix on label 6; wrong `L`; zero-length-key empty-salt Extract; **and spelling rows 8/9 as `\"atom\"`/`\"class\"` through HPKE `LabeledExpand` rather than `nanotdf:v13:atom`/`:class` through RFC 5869 `Expand` (KS-36)**. **Every one round-trips perfectly inside one implementation**"
+    },
+    {
+      "id": "ks-webcrypto-hkdf-negative",
+      "group": "B",
+      "group_title": "key agreement and schedule",
+      "kind": "derive",
+      "also_kinds": [],
+      "cases": 1,
+      "stage": null,
+      "classes": [
+        "core-r",
+        "core-w"
+      ],
+      "covers": [
+        "appendix-b:ks-webcrypto-hkdf-negative"
+      ],
+      "proves": "A recipient built on WebCrypto's one-shot HKDF cannot reach the pinned subkeys",
+      "catches": "An implementer taking the obvious WebCrypto path, getting plausible 32-byte outputs, and shipping them"
+    },
+    {
+      "id": "locator-body-spelling-rules",
+      "group": "A",
+      "group_title": "probe, framing, header",
+      "kind": "reject",
+      "also_kinds": [],
+      "cases": 4,
+      "stage": null,
+      "classes": [
+        "core-r",
+        "core-w"
+      ],
+      "covers": [
+        "OF-12"
+      ],
+      "proves": "Bodies beginning `/`, containing `://`, empty, or with an uppercase host are refused at creation; a valid body is not re-cased or normalised across parse → marshal",
+      "catches": "A reader that URL-normalises the body, breaking OF-12 and the binding"
+    },
+    {
+      "id": "locator-none-biconditional",
+      "group": "A",
+      "group_title": "probe, framing, header",
+      "kind": "reject",
+      "also_kinds": [],
+      "cases": 3,
+      "stage": "parse",
+      "classes": [
+        "core-r",
+        "core-w"
+      ],
+      "covers": [
+        "appendix-b:locator-none-biconditional"
+      ],
+      "proves": "Scheme `none` without a key-access section, with body length ≠ 0, or with class ≠ 0 → `ErrInvalidLocator`; the conforming triple accepted",
+      "catches": "A reader treating the sentinel scheme as advisory"
+    },
+    {
+      "id": "locator-reference-resolves-to-triple",
+      "group": "I",
+      "group_title": "references, bundle, signature, inspect",
+      "kind": "open",
+      "also_kinds": [],
+      "cases": 3,
+      "stage": null,
+      "classes": [
+        "core-r",
+        "core-w"
+      ],
+      "covers": [
+        "OF-20a"
+      ],
+      "proves": "A `0x1`-scheme locator resolving to a `ResolvedLocator` triple: config octet, body and kid all replace the wire locator; a referencing header with a non-zero kid class → `ErrInvalidLocator`; a resolved locator whose own scheme is `reference` → `ErrInvalidLocator`",
+      "catches": "The three defensible readings of \"locator body bytes\", two of which leave the PEP profile of §9.4.2 unable to name a key (OF-20a)"
+    },
+    {
+      "id": "locator-scheme-and-kid-class-reserved",
+      "group": "A",
+      "group_title": "probe, framing, header",
+      "kind": "reject",
+      "also_kinds": [],
+      "cases": 1,
+      "stage": "parse",
+      "classes": [
+        "core-r",
+        "core-w"
+      ],
+      "covers": [
+        "appendix-b:locator-scheme-and-kid-class-reserved"
+      ],
+      "proves": "Scheme `0x3`–`0xF` → `ErrUnsupportedLocatorScheme`; class `0x4`–`0xF` → `ErrUnsupportedKeyIDClass`; widths 0/2/8/32 accepted",
+      "catches": "A reader skipping an unrecognised nibble at a default width, desynchronising every later offset"
+    },
+    {
+      "id": "magic-probe-table",
+      "group": "A",
+      "group_title": "probe, framing, header",
+      "kind": "reject",
+      "also_kinds": [],
+      "cases": 1,
+      "stage": null,
+      "classes": [
+        "core-r",
+        "core-w"
+      ],
+      "covers": [
+        "appendix-b:magic-probe-table"
+      ],
+      "proves": "The probe returns BINARY-TDF-V13 for `L1M`, PROTECTED-BUT-UNSUPPORTED for `L1L`/`L2L`/`PK\\x03\\x04`, UNPROTECTED otherwise, from a fixed prefix with no structured parsing",
+      "catches": "A two-byte comparison (`L1L` and `L1M` share `4C 31`), a version-field dispatch (they share family magic `0x130C5`), and a write path that encrypts an `L2L` blob as plaintext"
+    },
+    {
+      "id": "multi-authority-refused",
+      "group": "A",
+      "group_title": "probe, framing, header",
+      "kind": "reject",
+      "also_kinds": [],
+      "cases": 1,
+      "stage": "parse",
+      "classes": [
+        "core-r",
+        "core-w"
+      ],
+      "covers": [
+        "appendix-b:multi-authority-refused"
+      ],
+      "proves": "Creation with attributes spanning two authorities → `ErrMultipleKeyAuthorities`",
+      "catches": "Silent base-key wrapping (G29)"
+    },
+    {
+      "id": "nano-amortization-pinned",
+      "group": "J",
+      "group_title": "overhead",
+      "kind": "seal",
+      "also_kinds": [],
+      "cases": 1,
+      "stage": null,
+      "classes": [
+        "nano-r",
+        "nano-w"
+      ],
+      "covers": [
+        "appendix-b:nano-amortization-pinned"
+      ],
+      "proves": "Header and frame overhead pinned per profile; §9.4.3's 82,093 B worked example reproduced from those pinned values",
+      "catches": "A figure quoted from a document rather than derived from the wire"
+    },
+    {
+      "id": "nano-binding-verified-before-any-frame",
+      "group": "G",
+      "group_title": "standard and nano",
+      "kind": "reject",
+      "also_kinds": [],
+      "cases": 1,
+      "stage": "binding",
+      "classes": [
+        "nano-r",
+        "nano-w"
+      ],
+      "covers": [
+        "appendix-b:nano-binding-verified-before-any-frame"
+      ],
+      "proves": "A collection header with one policy byte flipped → `ErrPolicyBindingMismatch`, **zero frames opened**, even though `K_payload` is unchanged and every frame would decrypt",
+      "catches": "**The defect of §7**: under D1 the policy is not in the purpose statement, so a reader that opens frames without checking the binding accepts an attacker-substituted policy and never notices"
+    },
+    {
+      "id": "nano-ceiling-exhaustion",
+      "group": "G",
+      "group_title": "standard and nano",
+      "kind": "seal",
+      "also_kinds": [
+        "reject"
+      ],
+      "cases": 1,
+      "stage": null,
+      "classes": [
+        "nano-r",
+        "nano-w"
+      ],
+      "covers": [
+        "appendix-b:nano-ceiling-exhaustion"
+      ],
+      "proves": "Sealing at the ceiling succeeds with the final flag; the next seal → `ErrStreamExhausted`; a frame at ceiling+1 → `ErrInvalidFrameCounter`",
+      "catches": "A wrapping counter; a ceiling computed from field width rather than `min(width, 2³²−1)`; an asymmetric reader"
+    },
+    {
+      "id": "nano-counter-big-endian-256",
+      "group": "G",
+      "group_title": "standard and nano",
+      "kind": "seal",
+      "also_kinds": [],
+      "cases": 1,
+      "stage": null,
+      "classes": [
+        "nano-r",
+        "nano-w"
+      ],
+      "covers": [
+        "appendix-b:nano-counter-big-endian-256"
+      ],
+      "proves": "Counter 256 encodes `00 01 00` (3 B) and `00 00 00 00 00 00 01 00` (8 B), ciphertext pinned",
+      "catches": "**A port keeping the predecessor's little-endian counter.** Chosen at 256 precisely because 1..255 is byte-identical under both encodings and passes every naive test"
+    },
+    {
+      "id": "nano-counter-zero-rejected",
+      "group": "G",
+      "group_title": "standard and nano",
+      "kind": "reject",
+      "also_kinds": [],
+      "cases": 1,
+      "stage": "parse",
+      "classes": [
+        "nano-r",
+        "nano-w"
+      ],
+      "covers": [
+        "appendix-b:nano-counter-zero-rejected"
+      ],
+      "proves": "An all-zero IV field → `ErrInvalidFrameCounter` before any AEAD call",
+      "catches": "A reader treating an uninitialised or zero-filled IV as frame 0 — the absence-produces-zero bug"
+    },
+    {
+      "id": "nano-empty-aad",
+      "group": "G",
+      "group_title": "standard and nano",
+      "kind": "seal",
+      "also_kinds": [],
+      "cases": 1,
+      "stage": null,
+      "classes": [
+        "nano-r",
+        "nano-w"
+      ],
+      "covers": [
+        "appendix-b:nano-empty-aad"
+      ],
+      "proves": "Frame ciphertext+tag match an independent AES-256-GCM computation with zero-length AAD; a header-as-AAD computation does **not** match",
+      "catches": "A revived per-frame header AAD — which round-trips perfectly against itself and fails against every other implementation"
+    },
+    {
+      "id": "nano-final-frame-flag",
+      "group": "G",
+      "group_title": "standard and nano",
+      "kind": "seal",
+      "also_kinds": [],
+      "cases": 1,
+      "stage": null,
+      "classes": [
+        "nano-r",
+        "nano-w"
+      ],
+      "covers": [
+        "appendix-b:nano-final-frame-flag"
+      ],
+      "proves": "A terminated 3-frame collection: frames 1–2 open only under `0x00`, frame 3 only under `0x01`; all three pinned",
+      "catches": "Omitting the flag (truncation detection silently absent) or setting it on every frame"
+    },
+    {
+      "id": "nano-first-frame-counter-1",
+      "group": "G",
+      "group_title": "standard and nano",
+      "kind": "seal",
+      "also_kinds": [],
+      "cases": 1,
+      "stage": null,
+      "classes": [
+        "nano-r",
+        "nano-w"
+      ],
+      "covers": [
+        "appendix-b:nano-first-frame-counter-1"
+      ],
+      "proves": "First frame counter 1 in all four nano profiles, with exact nonce bytes",
+      "catches": "Starting at 0 (RFC 5116 §3.2's default advice), or zero-extending the counter into the wrong end"
+    },
+    {
+      "id": "nano-frame-length-excludes-itself",
+      "group": "G",
+      "group_title": "standard and nano",
+      "kind": "seal",
+      "also_kinds": [],
+      "cases": 9,
+      "stage": null,
+      "classes": [
+        "nano-r",
+        "nano-w"
+      ],
+      "covers": [
+        "appendix-b:nano-frame-length-excludes-itself"
+      ],
+      "proves": "For 0-, 1- and 1500-byte payloads in each profile, `length == W + n + T` exactly; zero-length round-trips",
+      "catches": "An off-by-`L` implementation, and a reader refusing zero-length payloads"
+    },
+    {
+      "id": "nano-frames-bound-to-header-by-key",
+      "group": "G",
+      "group_title": "standard and nano",
+      "kind": "reject",
+      "also_kinds": [],
+      "cases": 1,
+      "stage": "decrypt",
+      "classes": [
+        "nano-r",
+        "nano-w"
+      ],
+      "covers": [
+        "appendix-b:nano-frames-bound-to-header-by-key"
+      ],
+      "proves": "Frames from collection A against collection B's header (identical policy, different `enc`) fail on every frame",
+      "catches": "Deriving `K_payload` from anything other than the header's encapsulation, or caching a key across headers"
+    },
+    {
+      "id": "nano-framing-tamper-desync",
+      "group": "G",
+      "group_title": "standard and nano",
+      "kind": "reject",
+      "also_kinds": [],
+      "cases": 2,
+      "stage": null,
+      "classes": [
+        "nano-r",
+        "nano-w"
+      ],
+      "covers": [
+        "appendix-b:nano-framing-tamper-desync"
+      ],
+      "proves": "**Two pinned mutations**: a length field incremented so the frame still fits the buffer → `ErrIntegrity`; one incremented past the bytes remaining → `ErrFraming`. Neither returns plaintext or a partial",
+      "catches": "Resynchronisation by scanning; buffer release before tag verification; **and an `error` member stated as an alternation, which §12.5.3's schema cannot express and which left the deciding parse order unpinned**"
+    },
+    {
+      "id": "nano-key-failure-state-permanent",
+      "group": "G",
+      "group_title": "standard and nano",
+      "kind": "behavioural",
+      "also_kinds": [],
+      "cases": 1,
+      "stage": null,
+      "classes": [
+        "nano-r",
+        "nano-w"
+      ],
+      "covers": [
+        "appendix-b:nano-key-failure-state-permanent"
+      ],
+      "proves": "After a simulated reservation failure every seal → `ErrKeyFailureState`, including after a simulated restart; no API path clears it",
+      "catches": "An in-memory-only failure state, and any force/override parameter"
+    },
+    {
+      "id": "nano-per-frame-plaintext-cap",
+      "group": "G",
+      "group_title": "standard and nano",
+      "kind": "reject",
+      "also_kinds": [],
+      "cases": 1,
+      "stage": null,
+      "classes": [
+        "nano-r",
+        "nano-w"
+      ],
+      "covers": [
+        "appendix-b:nano-per-frame-plaintext-cap"
+      ],
+      "proves": "2³⁹−256 bits seals; one byte more is refused at seal and rejected at open",
+      "catches": "An 8-byte length field used past SP 800-38D §5.2.1.1"
+    },
+    {
+      "id": "nano-per-frame-work-budget",
+      "group": "G",
+      "group_title": "standard and nano",
+      "kind": "behavioural",
+      "also_kinds": [],
+      "cases": 1,
+      "stage": null,
+      "classes": [
+        "nano-r",
+        "nano-w"
+      ],
+      "covers": [
+        "CONF-44"
+      ],
+      "proves": "CONF-44's instrumented assertion",
+      "catches": "A per-frame key derivation, key-service call or CBOR decode — invisible to every byte-level vector, and fatal to nano's reason to exist"
+    },
+    {
+      "id": "nano-reader-two-attempt-order",
+      "group": "G",
+      "group_title": "standard and nano",
+      "kind": "behavioural",
+      "also_kinds": [],
+      "cases": 1,
+      "stage": null,
+      "classes": [
+        "nano-r",
+        "nano-w"
+      ],
+      "covers": [
+        "CONF-46"
+      ],
+      "proves": "`counters.aead_open_attempts` is exactly 1 for a non-final frame and exactly 2 for a final one (§12.7, CONF-46)",
+      "catches": "Trying `0x01` first (doubling the common case) or trying only one value. Re-kinded because an `open` vector returns plaintext and parsed fields and has no channel for a count"
+    },
+    {
+      "id": "nano-resume-highwater-zero-fails-closed",
+      "group": "G",
+      "group_title": "standard and nano",
+      "kind": "reject",
+      "also_kinds": [],
+      "cases": 1,
+      "stage": null,
+      "classes": [
+        "nano-r",
+        "nano-w"
+      ],
+      "covers": [
+        "appendix-b:nano-resume-highwater-zero-fails-closed"
+      ],
+      "proves": "Resume with high-water 0, and with a failed durable read, both → `ErrCollectionUnresumable`, sealing nothing",
+      "catches": "Treating a missing record as \"start at 1\" — replaying every counter of the previous run"
+    },
+    {
+      "id": "nano-resume-reserve-before-seal-ordering",
+      "group": "G",
+      "group_title": "standard and nano",
+      "kind": "behavioural",
+      "also_kinds": [],
+      "cases": 1,
+      "stage": null,
+      "classes": [
+        "nano-r",
+        "nano-w"
+      ],
+      "covers": [
+        "appendix-b:nano-resume-reserve-before-seal-ordering"
+      ],
+      "proves": "An instrumented durable store records the reservation write strictly before the first seal using it, across mint, resume and mid-stream re-reservation",
+      "catches": "**Checkpoint-after-use**, which round-trips perfectly and fails only on a crash"
+    },
+    {
+      "id": "nano-stateless-out-of-order-open",
+      "group": "G",
+      "group_title": "standard and nano",
+      "kind": "open",
+      "also_kinds": [],
+      "cases": 1,
+      "stage": null,
+      "classes": [
+        "nano-r",
+        "nano-w"
+      ],
+      "covers": [
+        "appendix-b:nano-stateless-out-of-order-open"
+      ],
+      "proves": "100 frames shuffled, every third dropped: each survivor opens against the header alone",
+      "catches": "Implicit chaining or per-frame carried state"
+    },
+    {
+      "id": "nano-truncation-detected",
+      "group": "G",
+      "group_title": "standard and nano",
+      "kind": "reject",
+      "also_kinds": [],
+      "cases": 1,
+      "stage": null,
+      "classes": [
+        "nano-r",
+        "nano-w"
+      ],
+      "covers": [
+        "appendix-b:nano-truncation-detected"
+      ],
+      "proves": "The same collection with frame 3 removed → `ErrCollectionTruncated`; declared unterminated → success with a not-terminated indication",
+      "catches": "A reader reporting success on a truncated stream"
+    },
+    {
+      "id": "nano-two-writers-disjoint-counters",
+      "group": "G",
+      "group_title": "standard and nano",
+      "kind": "behavioural",
+      "also_kinds": [],
+      "cases": 1,
+      "stage": null,
+      "classes": [
+        "nano-r",
+        "nano-w"
+      ],
+      "covers": [
+        "appendix-b:nano-two-writers-disjoint-counters"
+      ],
+      "proves": "Two sealers under one epoch but distinct writer-instance identities produce no repeated `(key, nonce)` across 10⁵ frames each; two sealers sharing one `K_payload` are refused",
+      "catches": "The multi-pod deployment that collides on its first cell"
+    },
+    {
+      "id": "overhead-angstrom-hdr-inline-sealed",
+      "group": "J",
+      "group_title": "overhead",
+      "kind": "seal",
+      "also_kinds": [],
+      "cases": 1,
+      "stage": null,
+      "classes": [
+        "angstrom-r",
+        "angstrom-w"
+      ],
+      "covers": [
+        "CONF-35",
+        "OF-34",
+        "overhead-table:angstrom-hdr-inline-sealed"
+      ],
+      "proves": "expect.sizes.overhead reproduces §9.4.3 row `angstrom-hdr-inline-sealed` (angstrom container header, inline locator, sealed policy, container_id c=16) exactly: 178 B. Payload-less row: no size sweep; sizes.total == sizes.header == sizes.overhead.",
+      "catches": "An overhead figure computed rather than measured — D7's defect, where the draft and its own table disagreed by one byte across three rows.",
+      "overhead_row": {
+        "row_id": "angstrom-hdr-inline-sealed",
+        "header": 178,
+        "framing": null,
+        "total": 178,
+        "payload_sweep": false,
+        "sweep_sizes": null
+      }
+    },
+    {
+      "id": "overhead-angstrom-hdr-ref-ref",
+      "group": "J",
+      "group_title": "overhead",
+      "kind": "seal",
+      "also_kinds": [],
+      "cases": 1,
+      "stage": null,
+      "classes": [
+        "angstrom-r",
+        "angstrom-w"
+      ],
+      "covers": [
+        "CONF-35",
+        "OF-34",
+        "overhead-table:angstrom-hdr-ref-ref"
+      ],
+      "proves": "expect.sizes.overhead reproduces §9.4.3 row `angstrom-hdr-ref-ref` (angstrom container header, both by reference, container_id c=16) exactly: 112 B. Payload-less row: no size sweep; sizes.total == sizes.header == sizes.overhead.",
+      "catches": "An overhead figure computed rather than measured — D7's defect, where the draft and its own table disagreed by one byte across three rows.",
+      "overhead_row": {
+        "row_id": "angstrom-hdr-ref-ref",
+        "header": 112,
+        "framing": null,
+        "total": 112,
+        "payload_sweep": false,
+        "sweep_sizes": null
+      }
+    },
+    {
+      "id": "overhead-bundle-cip1-plain-dict",
+      "group": "J",
+      "group_title": "overhead",
+      "kind": "seal",
+      "also_kinds": [],
+      "cases": 1,
+      "stage": null,
+      "classes": [
+        "bundle-r",
+        "bundle-w"
+      ],
+      "covers": [
+        "CONF-35",
+        "OF-34",
+        "overhead-table:bundle-cip1-plain-dict"
+      ],
+      "proves": "expect.sizes.overhead reproduces §9.4.3 row `bundle-cip1-plain-dict` (bundle, payload-less, plaintext policy, one pinned 64 B dictionary body) exactly: 210 B. Payload-less row: no size sweep; sizes.total == sizes.header == sizes.overhead.",
+      "catches": "An overhead figure computed rather than measured — D7's defect, where the draft and its own table disagreed by one byte across three rows.",
+      "overhead_row": {
+        "row_id": "bundle-cip1-plain-dict",
+        "header": 210,
+        "framing": null,
+        "total": 210,
+        "payload_sweep": false,
+        "sweep_sizes": null
+      }
+    },
+    {
+      "id": "overhead-bundle-cip1-sig-idx",
+      "group": "J",
+      "group_title": "overhead",
+      "kind": "open",
+      "also_kinds": [
+        "behavioural"
+      ],
+      "cases": 1,
+      "stage": null,
+      "classes": [
+        "bundle-r",
+        "bundle-w"
+      ],
+      "covers": [
+        "CONF-35",
+        "OF-34",
+        "overhead-table:bundle-cip1-sig-idx"
+      ],
+      "proves": "expect.sizes.overhead reproduces §9.4.3 row `bundle-cip1-sig-idx` (as bundle-cip1-plain-dict plus a bundle-indexed writer signature) exactly: 277 B. Payload-less row: no size sweep; sizes.total == sizes.header == sizes.overhead.",
+      "catches": "An overhead figure computed rather than measured — D7's defect, where the draft and its own table disagreed by one byte across three rows.",
+      "overhead_row": {
+        "row_id": "bundle-cip1-sig-idx",
+        "header": 277,
+        "framing": null,
+        "total": 277,
+        "payload_sweep": false,
+        "sweep_sizes": null
+      },
+      "notes": "CONF-43 forbids a seal vector here: crypto/ecdsa hedges its per-signature nonce, so the bytes are not deterministically reproducible. Pinned as an open vector over pinned signed bytes plus a behavioural assertion that the emitted signature field width is 67 or 98 bytes for the declared signer class."
+    },
+    {
+      "id": "overhead-bundle-cip1-sig-inline",
+      "group": "J",
+      "group_title": "overhead",
+      "kind": "open",
+      "also_kinds": [
+        "behavioural"
+      ],
+      "cases": 1,
+      "stage": null,
+      "classes": [
+        "bundle-r",
+        "bundle-w"
+      ],
+      "covers": [
+        "CONF-35",
+        "OF-34",
+        "overhead-table:bundle-cip1-sig-inline"
+      ],
+      "proves": "expect.sizes.overhead reproduces §9.4.3 row `bundle-cip1-sig-inline` (as bundle-cip1-plain-dict plus an inline-key writer signature) exactly: 308 B. Payload-less row: no size sweep; sizes.total == sizes.header == sizes.overhead.",
+      "catches": "An overhead figure computed rather than measured — D7's defect, where the draft and its own table disagreed by one byte across three rows.",
+      "overhead_row": {
+        "row_id": "bundle-cip1-sig-inline",
+        "header": 308,
+        "framing": null,
+        "total": 308,
+        "payload_sweep": false,
+        "sweep_sizes": null
+      },
+      "notes": "CONF-43 forbids a seal vector here: crypto/ecdsa hedges its per-signature nonce, so the bytes are not deterministically reproducible. Pinned as an open vector over pinned signed bytes plus a behavioural assertion that the emitted signature field width is 67 or 98 bytes for the declared signer class."
+    },
+    {
+      "id": "overhead-nano-n1-frame",
+      "group": "J",
+      "group_title": "overhead",
+      "kind": "seal",
+      "also_kinds": [],
+      "cases": 5,
+      "stage": null,
+      "classes": [
+        "nano-r",
+        "nano-w"
+      ],
+      "covers": [
+        "CONF-35",
+        "OF-34",
+        "overhead-table:nano-n1-frame"
+      ],
+      "proves": "expect.sizes.overhead reproduces §9.4.3 row `nano-n1-frame` (nano N1 per frame) exactly: 18 B. Payload-bearing row: overhead asserted identical at payload sizes {0, 11, 32, 64, 1048576} (G2).",
+      "catches": "An overhead figure computed rather than measured — D7's defect, where the draft and its own table disagreed by one byte across three rows.",
+      "overhead_row": {
+        "row_id": "nano-n1-frame",
+        "header": null,
+        "framing": 18,
+        "total": 18,
+        "payload_sweep": true,
+        "sweep_sizes": [
+          0,
+          11,
+          32,
+          64,
+          1048576
+        ]
+      }
+    },
+    {
+      "id": "overhead-nano-n1-hdr-inline-sealed",
+      "group": "J",
+      "group_title": "overhead",
+      "kind": "seal",
+      "also_kinds": [],
+      "cases": 1,
+      "stage": null,
+      "classes": [
+        "nano-r",
+        "nano-w"
+      ],
+      "covers": [
+        "CONF-35",
+        "OF-34",
+        "overhead-table:nano-n1-hdr-inline-sealed"
+      ],
+      "proves": "expect.sizes.overhead reproduces §9.4.3 row `nano-n1-hdr-inline-sealed` (nano N1 collection header, inline locator, sealed policy) exactly: 159 B. Payload-less row: no size sweep; sizes.total == sizes.header == sizes.overhead.",
+      "catches": "An overhead figure computed rather than measured — D7's defect, where the draft and its own table disagreed by one byte across three rows.",
+      "overhead_row": {
+        "row_id": "nano-n1-hdr-inline-sealed",
+        "header": 159,
+        "framing": null,
+        "total": 159,
+        "payload_sweep": false,
+        "sweep_sizes": null
+      }
+    },
+    {
+      "id": "overhead-nano-n1-hdr-ref-ref",
+      "group": "J",
+      "group_title": "overhead",
+      "kind": "seal",
+      "also_kinds": [],
+      "cases": 1,
+      "stage": null,
+      "classes": [
+        "nano-r",
+        "nano-w"
+      ],
+      "covers": [
+        "CONF-35",
+        "OF-34",
+        "overhead-table:nano-n1-hdr-ref-ref"
+      ],
+      "proves": "expect.sizes.overhead reproduces §9.4.3 row `nano-n1-hdr-ref-ref` (nano N1 collection header, both by reference) exactly: 93 B. Payload-less row: no size sweep; sizes.total == sizes.header == sizes.overhead.",
+      "catches": "An overhead figure computed rather than measured — D7's defect, where the draft and its own table disagreed by one byte across three rows.",
+      "overhead_row": {
+        "row_id": "nano-n1-hdr-ref-ref",
+        "header": 93,
+        "framing": null,
+        "total": 93,
+        "payload_sweep": false,
+        "sweep_sizes": null
+      }
+    },
+    {
+      "id": "overhead-nano-n2-frame",
+      "group": "J",
+      "group_title": "overhead",
+      "kind": "seal",
+      "also_kinds": [],
+      "cases": 5,
+      "stage": null,
+      "classes": [
+        "nano-r",
+        "nano-w"
+      ],
+      "covers": [
+        "CONF-35",
+        "OF-34",
+        "overhead-table:nano-n2-frame"
+      ],
+      "proves": "expect.sizes.overhead reproduces §9.4.3 row `nano-n2-frame` (nano N2 per frame) exactly: 23 B. Payload-bearing row: overhead asserted identical at payload sizes {0, 11, 32, 64, 1048576} (G2).",
+      "catches": "An overhead figure computed rather than measured — D7's defect, where the draft and its own table disagreed by one byte across three rows.",
+      "overhead_row": {
+        "row_id": "nano-n2-frame",
+        "header": null,
+        "framing": 23,
+        "total": 23,
+        "payload_sweep": true,
+        "sweep_sizes": [
+          0,
+          11,
+          32,
+          64,
+          1048576
+        ]
+      }
+    },
+    {
+      "id": "overhead-nano-n3-frame",
+      "group": "J",
+      "group_title": "overhead",
+      "kind": "seal",
+      "also_kinds": [],
+      "cases": 5,
+      "stage": null,
+      "classes": [
+        "nano-r",
+        "nano-w"
+      ],
+      "covers": [
+        "CONF-35",
+        "OF-34",
+        "overhead-table:nano-n3-frame"
+      ],
+      "proves": "expect.sizes.overhead reproduces §9.4.3 row `nano-n3-frame` (nano N3 per frame) exactly: 27 B. Payload-bearing row: overhead asserted identical at payload sizes {0, 11, 32, 64, 1048576} (G2).",
+      "catches": "An overhead figure computed rather than measured — D7's defect, where the draft and its own table disagreed by one byte across three rows.",
+      "overhead_row": {
+        "row_id": "nano-n3-frame",
+        "header": null,
+        "framing": 27,
+        "total": 27,
+        "payload_sweep": true,
+        "sweep_sizes": [
+          0,
+          11,
+          32,
+          64,
+          1048576
+        ]
+      }
+    },
+    {
+      "id": "overhead-nano-n4-frame",
+      "group": "J",
+      "group_title": "overhead",
+      "kind": "seal",
+      "also_kinds": [],
+      "cases": 5,
+      "stage": null,
+      "classes": [
+        "nano-r",
+        "nano-w"
+      ],
+      "covers": [
+        "CONF-35",
+        "OF-34",
+        "overhead-table:nano-n4-frame"
+      ],
+      "proves": "expect.sizes.overhead reproduces §9.4.3 row `nano-n4-frame` (nano N4 per frame) exactly: 32 B. Payload-bearing row: overhead asserted identical at payload sizes {0, 11, 32, 64, 1048576} (G2).",
+      "catches": "An overhead figure computed rather than measured — D7's defect, where the draft and its own table disagreed by one byte across three rows.",
+      "overhead_row": {
+        "row_id": "nano-n4-frame",
+        "header": null,
+        "framing": 32,
+        "total": 32,
+        "payload_sweep": true,
+        "sweep_sizes": [
+          0,
+          11,
+          32,
+          64,
+          1048576
+        ]
+      }
+    },
+    {
+      "id": "overhead-std-s1-inline-plain",
+      "group": "J",
+      "group_title": "overhead",
+      "kind": "seal",
+      "also_kinds": [],
+      "cases": 5,
+      "stage": null,
+      "classes": [
+        "core-r",
+        "core-w"
+      ],
+      "covers": [
+        "CONF-35",
+        "OF-34",
+        "overhead-table:std-s1-inline-plain"
+      ],
+      "proves": "expect.sizes.overhead reproduces §9.4.3 row `std-s1-inline-plain` (standard S1, inline locator + kid, plaintext CBOR policy) exactly: 158 B. Payload-bearing row: overhead asserted identical at payload sizes {0, 11, 32, 64, 1048576} (G2).",
+      "catches": "An overhead figure computed rather than measured — D7's defect, where the draft and its own table disagreed by one byte across three rows.",
+      "overhead_row": {
+        "row_id": "std-s1-inline-plain",
+        "header": 143,
+        "framing": 15,
+        "total": 158,
+        "payload_sweep": true,
+        "sweep_sizes": [
+          0,
+          11,
+          32,
+          64,
+          1048576
+        ]
+      }
+    },
+    {
+      "id": "overhead-std-s1-inline-sealed",
+      "group": "J",
+      "group_title": "overhead",
+      "kind": "seal",
+      "also_kinds": [],
+      "cases": 5,
+      "stage": null,
+      "classes": [
+        "core-r",
+        "core-w"
+      ],
+      "covers": [
+        "CONF-35",
+        "OF-34",
+        "overhead-table:std-s1-inline-sealed"
+      ],
+      "proves": "expect.sizes.overhead reproduces §9.4.3 row `std-s1-inline-sealed` (standard S1, inline locator + kid, sealed CBOR policy) exactly: 174 B. Payload-bearing row: overhead asserted identical at payload sizes {0, 11, 32, 64, 1048576} (G2).",
+      "catches": "An overhead figure computed rather than measured — D7's defect, where the draft and its own table disagreed by one byte across three rows.",
+      "overhead_row": {
+        "row_id": "std-s1-inline-sealed",
+        "header": 159,
+        "framing": 15,
+        "total": 174,
+        "payload_sweep": true,
+        "sweep_sizes": [
+          0,
+          11,
+          32,
+          64,
+          1048576
+        ]
+      }
+    },
+    {
+      "id": "overhead-std-s1-ref-ref",
+      "group": "J",
+      "group_title": "overhead",
+      "kind": "seal",
+      "also_kinds": [],
+      "cases": 5,
+      "stage": null,
+      "classes": [
+        "core-r",
+        "core-w"
+      ],
+      "covers": [
+        "CONF-35",
+        "OF-34",
+        "overhead-table:std-s1-ref-ref"
+      ],
+      "proves": "expect.sizes.overhead reproduces §9.4.3 row `std-s1-ref-ref` (standard S1, both by reference (PEP shape)) exactly: 108 B. Payload-bearing row: overhead asserted identical at payload sizes {0, 11, 32, 64, 1048576} (G2).",
+      "catches": "An overhead figure computed rather than measured — D7's defect, where the draft and its own table disagreed by one byte across three rows.",
+      "overhead_row": {
+        "row_id": "std-s1-ref-ref",
+        "header": 93,
+        "framing": 15,
+        "total": 108,
+        "payload_sweep": true,
+        "sweep_sizes": [
+          0,
+          11,
+          32,
+          64,
+          1048576
+        ]
+      }
+    },
+    {
+      "id": "overhead-std-s2-inline-sealed",
+      "group": "J",
+      "group_title": "overhead",
+      "kind": "seal",
+      "also_kinds": [],
+      "cases": 5,
+      "stage": null,
+      "classes": [
+        "core-r",
+        "core-w"
+      ],
+      "covers": [
+        "CONF-35",
+        "OF-34",
+        "overhead-table:std-s2-inline-sealed"
+      ],
+      "proves": "expect.sizes.overhead reproduces §9.4.3 row `std-s2-inline-sealed` (standard S2, inline locator + kid, sealed CBOR policy) exactly: 183 B. Payload-bearing row: overhead asserted identical at payload sizes {0, 11, 32, 64, 1048576} (G2).",
+      "catches": "An overhead figure computed rather than measured — D7's defect, where the draft and its own table disagreed by one byte across three rows.",
+      "overhead_row": {
+        "row_id": "std-s2-inline-sealed",
+        "header": 159,
+        "framing": 24,
+        "total": 183,
+        "payload_sweep": true,
+        "sweep_sizes": [
+          0,
+          11,
+          32,
+          64,
+          1048576
+        ]
+      }
+    },
+    {
+      "id": "point-compress-roundtrip",
+      "group": "B",
+      "group_title": "key agreement and schedule",
+      "kind": "derive",
+      "also_kinds": [],
+      "cases": 1,
+      "stage": null,
+      "classes": [
+        "core-r",
+        "core-w"
+      ],
+      "covers": [
+        "appendix-b:point-compress-roundtrip"
+      ],
+      "proves": "33 ↔ 65 SEC1 round trip exact, and the DHKEM `shared_secret` computed over the 65-byte form",
+      "catches": "Compression treated as a KEM-level encoding; leading-zero loss in `X`"
+    },
+    {
+      "id": "policy-bounds",
+      "group": "F",
+      "group_title": "policy schema",
+      "kind": "reject",
+      "also_kinds": [],
+      "cases": 6,
+      "stage": "parse",
+      "classes": [
+        "core-r",
+        "core-w"
+      ],
+      "covers": [
+        "appendix-b:policy-bounds"
+      ],
+      "proves": "Each bound in §6.2.1",
+      "catches": "Unbounded hostile input; the documented fuzzer target"
+    },
+    {
+      "id": "policy-cip1-byte-pinned",
+      "group": "F",
+      "group_title": "policy schema",
+      "kind": "encode",
+      "also_kinds": [],
+      "cases": 1,
+      "stage": null,
+      "classes": [
+        "core-r",
+        "core-w"
+      ],
+      "covers": [
+        "appendix-b:policy-cip1-byte-pinned"
+      ],
+      "proves": "CIP-1 encodes to exactly the 49 bytes of §6.6",
+      "catches": "Any writer-side policy encoding divergence — the writer-conformance anchor for §6"
+    },
+    {
+      "id": "policy-empty-rejected",
+      "group": "F",
+      "group_title": "policy schema",
+      "kind": "reject",
+      "also_kinds": [],
+      "cases": 3,
+      "stage": "parse",
+      "classes": [
+        "core-r",
+        "core-w"
+      ],
+      "covers": [
+        "appendix-b:policy-empty-rejected"
+      ],
+      "proves": "Zero namespaces, zero attributes, zero values each → `ErrPolicyMalformed`",
+      "catches": "A caller reading \"no attributes, therefore public\""
+    },
+    {
+      "id": "policy-normalized-form-required",
+      "group": "D",
+      "group_title": "binding and validation order",
+      "kind": "reject",
+      "also_kinds": [],
+      "cases": 3,
+      "stage": "parse",
+      "classes": [
+        "core-r",
+        "core-w"
+      ],
+      "covers": [
+        "appendix-b:policy-normalized-form-required"
+      ],
+      "proves": "Unsorted namespaces, unsorted attributes, and a duplicate value each → `ErrPolicyBindingMismatch`",
+      "catches": "Readers that check determinism but not normalization — different checks, neither implying the other"
+    },
+    {
+      "id": "policy-rule-mandatory",
+      "group": "F",
+      "group_title": "policy schema",
+      "kind": "reject",
+      "also_kinds": [],
+      "cases": 3,
+      "stage": "parse",
+      "classes": [
+        "core-r",
+        "core-w"
+      ],
+      "covers": [
+        "appendix-b:policy-rule-mandatory"
+      ],
+      "proves": "Missing key 3, rule `0`, and rule `4` each → `ErrUnsupportedAttributeRule`; rules 1/2/3 parse",
+      "catches": "Treating the rule as `omitempty`, reproducing the network-call-required defect"
+    },
+    {
+      "id": "policy-unknown-field-rejected",
+      "group": "F",
+      "group_title": "policy schema",
+      "kind": "reject",
+      "also_kinds": [],
+      "cases": 4,
+      "stage": "parse",
+      "classes": [
+        "core-r",
+        "core-w"
+      ],
+      "covers": [
+        "appendix-b:policy-unknown-field-rejected"
+      ],
+      "proves": "An unrecognized integer key at each of the three levels, and reserved key `24`, each → `ErrUnknownPolicyField`",
+      "catches": "Lenient decoding of a security-bearing structure"
+    },
+    {
+      "id": "presence-bit-swap-rejected",
+      "group": "E",
+      "group_title": "sections",
+      "kind": "reject",
+      "also_kinds": [],
+      "cases": 1,
+      "stage": "parse",
+      "classes": [
+        "core-r",
+        "core-w"
+      ],
+      "covers": [
+        "appendix-b:presence-bit-swap-rejected"
+      ],
+      "proves": "An object with metadata absent and key-access present, presence bits swapped, is rejected with `ErrUnsupportedDisposition` **at parse, before the MAC**",
+      "catches": "**The concatenation-ambiguity attack.** Under a shared registry the swap yields a byte-identical `BindingInput` and a *passing* binding. Highest-value vector in §4"
+    },
+    {
+      "id": "presence-flag-clear-metadata",
+      "group": "E",
+      "group_title": "sections",
+      "kind": "reject",
+      "also_kinds": [],
+      "cases": 1,
+      "stage": "binding",
+      "classes": [
+        "core-r",
+        "core-w"
+      ],
+      "covers": [
+        "appendix-b:presence-flag-clear-metadata"
+      ],
+      "proves": "Clearing `HAS_METADATA` on an object that **has** metadata → `ErrPolicyBindingMismatch`",
+      "catches": "A binding input reconstructed from parsed structures rather than received bytes"
+    },
+    {
+      "id": "presence-flag-set-absent-metadata",
+      "group": "E",
+      "group_title": "sections",
+      "kind": "reject",
+      "also_kinds": [],
+      "cases": 1,
+      "stage": "parse",
+      "classes": [
+        "core-r",
+        "core-w"
+      ],
+      "covers": [
+        "OF-11"
+      ],
+      "proves": "Setting `HAS_METADATA` on an object that has **none** → `ErrTruncated`, private key withheld, **asserting that bounds-checking (OF-11, §5.4 step 1) precedes binding verification (step 5)**",
+      "catches": "A reader that reaches the MAC before bounds-checking, and any implementation whose §5.4 order is inverted. Split from a single row whose `error` was an alternation the schema cannot express (§12.5.3 admits exactly one token)"
+    },
+    {
+      "id": "profile-framing-widths",
+      "group": "A",
+      "group_title": "probe, framing, header",
+      "kind": "seal",
+      "also_kinds": [],
+      "cases": 6,
+      "stage": null,
+      "classes": [
+        "core-r",
+        "core-w"
+      ],
+      "covers": [
+        "appendix-b:profile-framing-widths"
+      ],
+      "proves": "Exact framing bytes for `S1` 15 B, `S2` 24 B, `N1` 18 B, `N2` 23 B, `N3` 27 B, `N4` 32 B",
+      "catches": "A port that couples the length and IV axes, or carries a tag width independent of the profile"
+    },
+    {
+      "id": "purpose-statement-bytes",
+      "group": "B",
+      "group_title": "key agreement and schedule",
+      "kind": "derive",
+      "also_kinds": [],
+      "cases": 1,
+      "stage": null,
+      "classes": [
+        "core-r",
+        "core-w"
+      ],
+      "covers": [
+        "appendix-b:purpose-statement-bytes"
+      ],
+      "proves": "`info` for suite 0 is exactly `42 54 44 46 76 31 33 00 10 00 01 ff ff`; suite 1's variant",
+      "catches": "Writing `L1M` or `nanotdf` into `info`, omitting the version, appending a NUL, or reordering the identifiers — all silent, all total"
+    },
+    {
+      "id": "reclassify-same-payload-two-headers",
+      "group": "D",
+      "group_title": "binding and validation order",
+      "kind": "seal",
+      "also_kinds": [],
+      "cases": 2,
+      "stage": null,
+      "classes": [
+        "core-r",
+        "core-w"
+      ],
+      "covers": [
+        "appendix-b:reclassify-same-payload-two-headers"
+      ],
+      "proves": "Same recipient, same entropy, **different policy**: headers differ, **payload ciphertext bytes are identical**",
+      "catches": "The rejected D1 design (policy in `info`). That design works, was spike-verified, and **passes every single-object vector in this suite**. This is the one artifact that fails against it — without it, a 10,000-frame reclassification silently costs 10,000 re-encryptions"
+    },
+    {
+      "id": "reference-content-address",
+      "group": "I",
+      "group_title": "references, bundle, signature, inspect",
+      "kind": "open",
+      "also_kinds": [],
+      "cases": 1,
+      "stage": null,
+      "classes": [
+        "core-r",
+        "core-w"
+      ],
+      "covers": [
+        "appendix-b:reference-content-address"
+      ],
+      "proves": "A `0x31` policy resolves offline, its bytes hash to the 32-byte body; one changed byte in the bundle → `ErrPolicyReferenceMismatch`",
+      "catches": "Opaque-identifier implementations that leave the resolved policy outside every integrity mechanism (G14)"
+    },
+    {
+      "id": "reference-length-and-offline",
+      "group": "I",
+      "group_title": "references, bundle, signature, inspect",
+      "kind": "reject",
+      "also_kinds": [],
+      "cases": 2,
+      "stage": null,
+      "classes": [
+        "core-r",
+        "core-w"
+      ],
+      "covers": [
+        "appendix-b:reference-length-and-offline"
+      ],
+      "proves": "A reference body of any length ≠ 32 → `ErrPolicyMalformed`; an unresolvable reference → `ErrPolicyReferenceUnresolvable` **with no network attempt** (import-graph denylist enforced)",
+      "catches": "A reader that fetches a reference, destroying the offline property the format is for"
+    },
+    {
+      "id": "reject-binding-and-tag-both-wrong",
+      "group": "D",
+      "group_title": "binding and validation order",
+      "kind": "reject",
+      "also_kinds": [],
+      "cases": 1,
+      "stage": "binding",
+      "classes": [
+        "core-r",
+        "core-w"
+      ],
+      "covers": [
+        "CONF-23"
+      ],
+      "proves": "Both binding and payload tag invalid → `ErrPolicyBindingMismatch`, **not** `ErrIntegrity`, confirmed by the CONF-23 zeroed-ciphertext re-run",
+      "catches": "The only mechanical proof of verify-before-decrypt: validation order is invisible in a single-run result"
+    },
+    {
+      "id": "reject-enc-invalid",
+      "group": "B",
+      "group_title": "key agreement and schedule",
+      "kind": "reject",
+      "also_kinds": [],
+      "cases": 8,
+      "stage": "parse",
+      "classes": [
+        "core-r",
+        "core-w"
+      ],
+      "covers": [
+        "appendix-b:reject-enc-invalid"
+      ],
+      "proves": "Named rejection for 32-byte, 34-byte, 65-byte `0x04`, prefix `0x00`, prefix `0x06`, `X = p`, `X = p+1`, and an off-curve `X`",
+      "catches": "Invalid or off-curve points reaching the private-key ECDH; and a second wire spelling of one point"
+    },
+    {
+      "id": "reject-ephemeral-parity-flip",
+      "group": "B",
+      "group_title": "key agreement and schedule",
+      "kind": "reject",
+      "also_kinds": [],
+      "cases": 1,
+      "stage": "decrypt",
+      "classes": [
+        "core-r",
+        "core-w"
+      ],
+      "covers": [
+        "appendix-b:reject-ephemeral-parity-flip"
+      ],
+      "proves": "Flipping the `0x02`/`0x03` parity byte fails the open",
+      "catches": "A port still doing raw ECDH on the x-coordinate — a measured v12 fail-open"
+    },
+    {
+      "id": "reject-key-access-malformed",
+      "group": "E",
+      "group_title": "sections",
+      "kind": "reject",
+      "also_kinds": [],
+      "cases": 5,
+      "stage": null,
+      "classes": [
+        "core-r",
+        "core-w"
+      ],
+      "covers": [
+        "OF-19"
+      ],
+      "proves": "Zero entries; nine entries; a duplicate `(config, body, kid)` triple; a kid whose width contradicts its class nibble; an unregistered key → `ErrKeyAccessMalformed`",
+      "catches": "A section that satisfied the letter of OF-19 while naming no authority, and a reader with no way to reject a malformed entry"
+    },
+    {
+      "id": "reject-legacy-magic-l1l",
+      "group": "A",
+      "group_title": "probe, framing, header",
+      "kind": "reject",
+      "also_kinds": [],
+      "cases": 1,
+      "stage": "parse",
+      "classes": [
+        "core-r",
+        "core-w"
+      ],
+      "covers": [
+        "appendix-b:reject-legacy-magic-l1l"
+      ],
+      "proves": "`ErrLegacyFormatUnsupported`, detail contains `L1L`",
+      "catches": "An operator being told \"malformed object\" for a file that is merely old"
+    },
+    {
+      "id": "reject-legacy-magic-l2l",
+      "group": "A",
+      "group_title": "probe, framing, header",
+      "kind": "reject",
+      "also_kinds": [],
+      "cases": 1,
+      "stage": "parse",
+      "classes": [
+        "core-r",
+        "core-w"
+      ],
+      "covers": [
+        "appendix-b:reject-legacy-magic-l2l"
+      ],
+      "proves": "As above, naming `L2L`",
+      "catches": "An operator being told \"malformed object\" for a file that is merely old  [Appendix B spells this cell \"Same\", inheriting the row above.]"
+    },
+    {
+      "id": "reject-metadata-length-first",
+      "group": "E",
+      "group_title": "sections",
+      "kind": "reject",
+      "also_kinds": [],
+      "cases": 1,
+      "stage": "parse",
+      "classes": [
+        "core-r",
+        "core-w"
+      ],
+      "covers": [
+        "PB-16",
+        "PB-26a"
+      ],
+      "proves": "A §4.2.3-encoded **metadata** section → `ErrNonDeterministicCBOR`, private key withheld",
+      "catches": "A determinism check scoped to the policy alone — which leaves the bundle dictionary, and therefore PB-16's content addresses, unvalidated (PB-26a)"
+    },
+    {
+      "id": "reject-policy-duplicate-key",
+      "group": "C",
+      "group_title": "deterministic CBOR",
+      "kind": "reject",
+      "also_kinds": [],
+      "cases": 1,
+      "stage": "parse",
+      "classes": [
+        "core-r",
+        "core-w"
+      ],
+      "covers": [
+        "appendix-b:reject-policy-duplicate-key"
+      ],
+      "proves": "Two equal encoded keys → `ErrDuplicateMapKey`, distinct from ordering",
+      "catches": "Collapsing duplication into an ordering error"
+    },
+    {
+      "id": "reject-policy-length-first",
+      "group": "C",
+      "group_title": "deterministic CBOR",
+      "kind": "reject",
+      "also_kinds": [],
+      "cases": 1,
+      "stage": "parse",
+      "classes": [
+        "core-r",
+        "core-w"
+      ],
+      "covers": [
+        "appendix-b:reject-policy-length-first"
+      ],
+      "proves": "A complete object whose policy is §4.2.3-encoded → `ErrNonDeterministicCBOR`, private key withheld",
+      "catches": "A reader that accepts any well-formed CBOR and MACs whatever arrived"
+    },
+    {
+      "id": "reject-policy-map-order",
+      "group": "C",
+      "group_title": "deterministic CBOR",
+      "kind": "reject",
+      "also_kinds": [],
+      "cases": 1,
+      "stage": "parse",
+      "classes": [
+        "core-r",
+        "core-w"
+      ],
+      "covers": [
+        "appendix-b:reject-policy-map-order"
+      ],
+      "proves": "`{2:\"b\",1:\"a\"}` → `ErrNonDeterministicCBOR`",
+      "catches": "Reliance on decoder strictness. **Measured: the strictest fxamacker options ACCEPT this**"
+    },
+    {
+      "id": "reject-policy-nonshortest-int",
+      "group": "C",
+      "group_title": "deterministic CBOR",
+      "kind": "reject",
+      "also_kinds": [],
+      "cases": 1,
+      "stage": "parse",
+      "classes": [
+        "core-r",
+        "core-w"
+      ],
+      "covers": [
+        "appendix-b:reject-policy-nonshortest-int"
+      ],
+      "proves": "Key `1` encoded `1801`, and `[1]` encoded `980101`, both rejected",
+      "catches": "Same decoder-trust failure; both measured as ACCEPTED by strict decode options"
+    },
+    {
+      "id": "reject-policy-tag-float-indef-null",
+      "group": "C",
+      "group_title": "deterministic CBOR",
+      "kind": "reject",
+      "also_kinds": [],
+      "cases": 4,
+      "stage": "parse",
+      "classes": [
+        "core-r",
+        "core-w"
+      ],
+      "covers": [
+        "appendix-b:reject-policy-tag-float-indef-null"
+      ],
+      "proves": "A tag, a float, a `null`, and an indefinite-length string each → `ErrUnsupportedCBORItem`",
+      "catches": "Decoders accepting major types 6 and 7, re-admitting stringref/Packed CBOR and a second spelling of \"absent\""
+    },
+    {
+      "id": "reject-policy-uppercase-fqn",
+      "group": "F",
+      "group_title": "policy schema",
+      "kind": "reject",
+      "also_kinds": [],
+      "cases": 4,
+      "stage": "parse",
+      "classes": [
+        "core-r",
+        "core-w"
+      ],
+      "covers": [
+        "appendix-b:reject-policy-uppercase-fqn"
+      ],
+      "proves": "An uppercase letter, a `/`, a space, and a non-ASCII byte each → `ErrPolicyStringCharset`",
+      "catches": "The U11 case divergence, under which `SECRET` and `secret` are two policies with two bindings"
+    },
+    {
+      "id": "reject-reserved-binding-config-bit-6",
+      "group": "A",
+      "group_title": "probe, framing, header",
+      "kind": "reject",
+      "also_kinds": [],
+      "cases": 1,
+      "stage": "parse",
+      "classes": [
+        "core-r",
+        "core-w"
+      ],
+      "covers": [
+        "appendix-b:reject-reserved-binding-config-bit-6"
+      ],
+      "proves": "Reserved binding-config bit 6 is refused with ErrReservedBitSet, not masked off.",
+      "catches": "The predecessor's exact defect: bits silently zeroed, a flag dropped across a round trip",
+      "notes": "Appendix B spells this row `reject-reserved-binding-config-bit-6/-7` with kind `reject/parse ×2`. That single string is not a legal id under CONF-15's pattern and cannot be a filename stem, so the row is split into one vector per reserved bit, which is what §12.5's one-vector-one-file rule requires anyway. Reported as a specification defect by the vector-harness track."
+    },
+    {
+      "id": "reject-reserved-binding-config-bit-7",
+      "group": "A",
+      "group_title": "probe, framing, header",
+      "kind": "reject",
+      "also_kinds": [],
+      "cases": 1,
+      "stage": "parse",
+      "classes": [
+        "core-r",
+        "core-w"
+      ],
+      "covers": [
+        "appendix-b:reject-reserved-binding-config-bit-7"
+      ],
+      "proves": "Reserved binding-config bit 7 is refused with ErrReservedBitSet, not masked off.",
+      "catches": "The predecessor's exact defect: bits silently zeroed, a flag dropped across a round trip",
+      "notes": "Appendix B spells this row `reject-reserved-binding-config-bit-6/-7` with kind `reject/parse ×2`. That single string is not a legal id under CONF-15's pattern and cannot be a filename stem, so the row is split into one vector per reserved bit, which is what §12.5's one-vector-one-file rule requires anyway. Reported as a specification defect by the vector-harness track."
+    },
+    {
+      "id": "reject-suite-1-unimplemented",
+      "group": "B",
+      "group_title": "key agreement and schedule",
+      "kind": "reject",
+      "also_kinds": [],
+      "cases": 1,
+      "stage": "parse",
+      "classes": [
+        "core-r",
+        "core-w"
+      ],
+      "covers": [
+        "appendix-b:reject-suite-1-unimplemented"
+      ],
+      "proves": "Suite 1 refused **by name**, `error_detail_contains` naming it",
+      "catches": "A generic malformed-object error, which makes a future PQ rollout undiagnosable"
+    },
+    {
+      "id": "reject-suite-3-reserved",
+      "group": "B",
+      "group_title": "key agreement and schedule",
+      "kind": "reject",
+      "also_kinds": [],
+      "cases": 1,
+      "stage": "parse",
+      "classes": [
+        "core-r",
+        "core-w"
+      ],
+      "covers": [
+        "appendix-b:reject-suite-3-reserved"
+      ],
+      "proves": "Suites 3–7 refused unconditionally",
+      "catches": "A reader masking the selector bits off"
+    },
+    {
+      "id": "reject-trailing-data",
+      "group": "A",
+      "group_title": "probe, framing, header",
+      "kind": "reject",
+      "also_kinds": [],
+      "cases": 1,
+      "stage": "parse",
+      "classes": [
+        "core-r",
+        "core-w"
+      ],
+      "covers": [
+        "appendix-b:reject-trailing-data"
+      ],
+      "proves": "One appended byte after a complete object → `ErrTrailingData`",
+      "catches": "A reader that ignores surplus bytes, making two byte strings one object"
+    },
+    {
+      "id": "reject-truncated-object",
+      "group": "A",
+      "group_title": "probe, framing, header",
+      "kind": "reject",
+      "also_kinds": [],
+      "cases": 1,
+      "stage": "parse",
+      "classes": [
+        "core-r",
+        "core-w"
+      ],
+      "covers": [
+        "appendix-b:reject-truncated-object"
+      ],
+      "proves": "`ErrTruncated`, no allocation from the declared length",
+      "catches": "Length-driven allocation from hostile input"
+    },
+    {
+      "id": "reject-unresolvable-locator-reference",
+      "group": "I",
+      "group_title": "references, bundle, signature, inspect",
+      "kind": "reject",
+      "also_kinds": [],
+      "cases": 1,
+      "stage": "parse",
+      "classes": [
+        "core-r",
+        "core-w"
+      ],
+      "covers": [
+        "appendix-b:reject-unresolvable-locator-reference"
+      ],
+      "proves": "An unresolvable locator reference → `ErrUnresolvedReference`, private key withheld",
+      "catches": "Same, on the locator path"
+    },
+    {
+      "id": "sealed-key-access-under-scheme-none",
+      "group": "E",
+      "group_title": "sections",
+      "kind": "reject",
+      "also_kinds": [],
+      "cases": 1,
+      "stage": "parse",
+      "classes": [
+        "core-r",
+        "core-w"
+      ],
+      "covers": [
+        "OF-19b"
+      ],
+      "proves": "Descriptor `0x81` with locator scheme `none` → `ErrInvalidLocator` at parse, private key withheld",
+      "catches": "An object that parses, binds, and is openable **by nobody**, because its only key-release path is sealed under a key derived from the secret that path exists to release (OF-19b)"
+    },
+    {
+      "id": "sealed-policy-nondeterministic-inside",
+      "group": "E",
+      "group_title": "sections",
+      "kind": "reject",
+      "also_kinds": [],
+      "cases": 1,
+      "stage": "decrypt",
+      "classes": [
+        "core-r",
+        "core-w"
+      ],
+      "covers": [
+        "appendix-b:sealed-policy-nondeterministic-inside"
+      ],
+      "proves": "A sealed policy whose **plaintext** CBOR has out-of-order keys is rejected after decryption, even though the binding verifies",
+      "catches": "The most-skipped check in §5.4: the binding covers the ciphertext, so nothing before step 5 examines the policy's encoding"
+    },
+    {
+      "id": "sealed-section-minimum-length",
+      "group": "E",
+      "group_title": "sections",
+      "kind": "reject",
+      "also_kinds": [],
+      "cases": 3,
+      "stage": null,
+      "classes": [
+        "core-r",
+        "core-w"
+      ],
+      "covers": [
+        "KS-24a",
+        "OF-11"
+      ],
+      "proves": "Sealed policy body lengths 0, 16 and 17: the first two → `ErrTruncated` **without the `body_len − 16` subtraction being performed**; 17 accepted",
+      "catches": "An integer underflow on a sealed descriptor with a short body — the class OF-11 exists to prevent, previously uncovered because no minimum was stated (KS-24a)"
+    },
+    {
+      "id": "sealed-section-parameters",
+      "group": "E",
+      "group_title": "sections",
+      "kind": "seal",
+      "also_kinds": [],
+      "cases": 1,
+      "stage": null,
+      "classes": [
+        "core-r",
+        "core-w"
+      ],
+      "covers": [
+        "appendix-b:sealed-section-parameters"
+      ],
+      "proves": "Domain byte `0x01`/`0x02`/`0x03`, 128-bit tag, AAD = the 3 framing bytes — pinned as exact ciphertext for a fixed key and plaintext, **with the body pinned as `ciphertext ‖ tag`, tag last**",
+      "catches": "Ports omitting the AAD, using an all-zero nonce, truncating the tag to the payload profile's length, or sealing under `K_payload`"
+    },
+    {
+      "id": "sealed-section-rewrite-refused",
+      "group": "E",
+      "group_title": "sections",
+      "kind": "reject",
+      "also_kinds": [],
+      "cases": 1,
+      "stage": null,
+      "classes": [
+        "core-r",
+        "core-w"
+      ],
+      "covers": [
+        "KS-25"
+      ],
+      "proves": "Rewriting a sealed policy in place → `ErrSealedSectionImmutable`, zero bytes emitted; rewriting a **cleartext** policy succeeds, recomputes the binding under an unchanged `K_bind`, and leaves the payload byte-identical",
+      "catches": "An implementer who reads D1's reclassification story without KS-25 and re-encrypts under the same key and fixed nonce — full GCM nonce reuse, invisible to a round-trip test"
+    },
+    {
+      "id": "section-descriptor-registry",
+      "group": "E",
+      "group_title": "sections",
+      "kind": "reject",
+      "also_kinds": [],
+      "cases": 1,
+      "stage": "parse",
+      "classes": [
+        "core-r",
+        "core-w"
+      ],
+      "covers": [
+        "appendix-b:section-descriptor-registry"
+      ],
+      "proves": "Every octet outside `{11,21,31,41,51,61,71,81,91}` rejected at its position; `0x41` accepted as metadata and **rejected as key-access**; `0x71` the reverse",
+      "catches": "Nibble-wise validation, and a shared registry across sections"
+    },
+    {
+      "id": "section-length-bounds",
+      "group": "E",
+      "group_title": "sections",
+      "kind": "reject",
+      "also_kinds": [],
+      "cases": 3,
+      "stage": null,
+      "classes": [
+        "core-r",
+        "core-w"
+      ],
+      "covers": [
+        "appendix-b:section-length-bounds"
+      ],
+      "proves": "Declared 65535 against a truncated buffer → `ErrTruncated` with no allocation; a 65535-byte body round-trips; a 65536-byte body → `ErrSectionTooLarge` at creation",
+      "catches": "Allocation before bounds-check; and a writer that truncates or silently switches to a reference at the ceiling"
+    },
+    {
+      "id": "standard-has-no-wire-iv",
+      "group": "A",
+      "group_title": "probe, framing, header",
+      "kind": "seal",
+      "also_kinds": [],
+      "cases": 1,
+      "stage": null,
+      "classes": [
+        "core-r",
+        "core-w"
+      ],
+      "covers": [
+        "SN-11c"
+      ],
+      "proves": "`S1` framing is `length ‖ ciphertext ‖ tag` with no IV field, **and `nonce_hex` is exactly `00 01 00 00 00 00 00 00 00 00 00 01`** — the reconstructed invocation counter 1 in a 10-byte field, final flag set. `must_not_equal` carries `00 01 00 00 00 00 00 00 00 00 00 00` with `why: \"invocation field reconstructed at zero width\"`",
+      "catches": "A port carrying the predecessor's 3-byte IV field, or filling it randomly; **and the `W`-parameterised nonce formula, which at `W = 0` yields counter 0 and makes every standard object mutually unopenable between two conforming readers** (SN-11c)"
+    },
+    {
+      "id": "subkeys-distinct",
+      "group": "B",
+      "group_title": "key agreement and schedule",
+      "kind": "derive",
+      "also_kinds": [],
+      "cases": 1,
+      "stage": null,
+      "classes": [
+        "core-r",
+        "core-w"
+      ],
+      "covers": [
+        "appendix-b:subkeys-distinct"
+      ],
+      "proves": "Over 1,000 random object secrets, all seven exporter subkeys plus `K_atomroot`'s two second-stage children pairwise distinct in every trial, and stable across repeated derivation",
+      "catches": "Copy-paste label errors and any residual single-key derivation"
+    },
+    {
+      "id": "suite-selector-flip-fails-closed",
+      "group": "B",
+      "group_title": "key agreement and schedule",
+      "kind": "reject",
+      "also_kinds": [],
+      "cases": 1,
+      "stage": null,
+      "classes": [
+        "core-r",
+        "core-w"
+      ],
+      "covers": [
+        "appendix-b:suite-selector-flip-fails-closed"
+      ],
+      "proves": "A suite-0 object with the selector rewritten to 1: `core-r` without suite 1 → `ErrUnsupportedSuite` at `parse`; an implementation that *does* have suite 1 → `ErrPolicyBindingMismatch` at `binding`",
+      "catches": "An implementation that reconstructs `info` from a hardcoded constant rather than the selector bits — i.e. a **working downgrade**. Also proves a mismatched suite yields a useless key, not a weaker one"
+    },
+    {
+      "id": "three-sections-distinct-keys",
+      "group": "E",
+      "group_title": "sections",
+      "kind": "seal",
+      "also_kinds": [
+        "derive"
+      ],
+      "cases": 1,
+      "stage": null,
+      "classes": [
+        "core-r",
+        "core-w"
+      ],
+      "covers": [
+        "OF-19b"
+      ],
+      "proves": "One object **under scheme `https`** (OF-19b forbids the sealed key-access section under scheme `none`) sealing all three sections; `distinct` over `K_policy`, `K_metadata`, `K_keyaccess`; and byte-identical plaintext in all three yields **three different ciphertexts**. `must_not_equal` carries the single-key fixed-nonce ciphertext",
+      "catches": "**The blocking `ATOM-MODES-DRAFT` §9 construction** — three plaintexts under one `(key, nonce)`, yielding GHASH-subkey recovery and pairwise plaintext XOR. The object still round-trips, so nothing else catches it"
+    },
+    {
+      "id": "unregistered-profile-rejection",
+      "group": "A",
+      "group_title": "probe, framing, header",
+      "kind": "reject",
+      "also_kinds": [],
+      "cases": 1,
+      "stage": "parse",
+      "classes": [
+        "core-r",
+        "core-w"
+      ],
+      "covers": [
+        "appendix-b:unregistered-profile-rejection"
+      ],
+      "proves": "`0x00`, `0x01`, `0x12`, `0x24`, `0x31`, `0x41`, `0xFF` rejected with `ErrUnregisteredProfile` before key material; `0x10`, `0x11`, `0x20`–`0x23`, `0x30`, `0x40` accepted",
+      "catches": "A reader decoding the byte as profile-nibble + cipher-nibble; and a zeroed or truncated buffer decoding as a valid object"
+    },
+    {
+      "id": "untrusted-ingest-requires-signature",
+      "group": "I",
+      "group_title": "references, bundle, signature, inspect",
+      "kind": "reject",
+      "also_kinds": [],
+      "cases": 1,
+      "stage": null,
+      "classes": [
+        "core-r",
+        "core-w"
+      ],
+      "covers": [
+        "appendix-b:untrusted-ingest-requires-signature"
+      ],
+      "proves": "An unsigned object on an untrusted-ingest path → `ErrWriterSignatureRequired`",
+      "catches": "The `INSERT`-passthrough attack: an attacker-minted header whose plaintext policy names low-sensitivity attributes, trusted with no key and no binding check"
+    },
+    {
+      "id": "writer-signature-framing",
+      "group": "I",
+      "group_title": "references, bundle, signature, inspect",
+      "kind": "open",
+      "also_kinds": [],
+      "cases": 3,
+      "stage": null,
+      "classes": [
+        "core-r",
+        "core-w"
+      ],
+      "covers": [
+        "appendix-b:writer-signature-framing"
+      ],
+      "proves": "Class `0x00` → 67 B field, class `0x01` → 98 B, both last in the header; classes `0x02`–`0xFF` → `ErrUnsupportedSignerClass`",
+      "catches": "A port emitting DER, or placing the signature before the binding tag (making it transplantable between objects sharing a policy)"
+    },
+    {
+      "id": "writer-signature-low-s",
+      "group": "I",
+      "group_title": "references, bundle, signature, inspect",
+      "kind": "reject",
+      "also_kinds": [],
+      "cases": 5,
+      "stage": null,
+      "classes": [
+        "core-r",
+        "core-w"
+      ],
+      "covers": [
+        "appendix-b:writer-signature-low-s"
+      ],
+      "proves": "A DER-encoded signature, a 63-byte and a 65-byte field, `s == (n+1)/2`, and `s == n` each → `ErrSignatureMalleable`; `s == (n−1)/2` **accepted**",
+      "catches": "The predecessor's length-prefixed divergence; signature malleability as a second spelling of one signed object; **and the one value of `s` at which \"low-S\" implementations disagree**. Both platforms' signers emit high-S about half the time (100/200 measured [M]) and both platforms' verifiers accept it, so a delegated check is no check"
+    },
+    {
+      "id": "writer-signature-object-unique",
+      "group": "I",
+      "group_title": "references, bundle, signature, inspect",
+      "kind": "reject",
+      "also_kinds": [],
+      "cases": 1,
+      "stage": "parse",
+      "classes": [
+        "core-r",
+        "core-w"
+      ],
+      "covers": [
+        "appendix-b:writer-signature-object-unique"
+      ],
+      "proves": "A valid signature transplanted onto a second object sharing the same policy → `ErrSignatureInvalid`, **stage `parse`** (§5.4 step 2 — verification precedes any key material)",
+      "catches": "NG-15's transplantable-assertion defect. Re-staged from `decrypt`: a signature check that needs the private key is not a signature check"
+    },
+    {
+      "id": "writer-signature-payload-substituted",
+      "group": "I",
+      "group_title": "references, bundle, signature, inspect",
+      "kind": "open",
+      "also_kinds": [],
+      "cases": 1,
+      "stage": null,
+      "classes": [
+        "core-r",
+        "core-w"
+      ],
+      "covers": [
+        "OF-28b"
+      ],
+      "proves": "An object whose payload is re-sealed under the **same header and the same object secret** still verifies its writer signature; the harness asserts the API reports **header-only** attestation",
+      "catches": "An implementation, or a caller, reading a verified writer signature as attestation of the object's **content** (OF-28b)"
+    },
+    {
+      "id": "writer-signature-present-must-verify",
+      "group": "I",
+      "group_title": "references, bundle, signature, inspect",
+      "kind": "reject",
+      "also_kinds": [],
+      "cases": 1,
+      "stage": "parse",
+      "classes": [
+        "core-r",
+        "core-w"
+      ],
+      "covers": [
+        "OF-29",
+        "OF-38",
+        "OF-39"
+      ],
+      "proves": "An object with `HAS_WRITER_SIGNATURE` set and a corrupted signature → `ErrSignatureInvalid`, on a path where OF-38 makes the field optional",
+      "catches": "A reader that parses the field and disregards it — conformant under the old text, and one that makes OF-29's entire ingest control vacuous (OF-39)"
+    },
+    {
+      "id": "zero-length-payload",
+      "group": "G",
+      "group_title": "standard and nano",
+      "kind": "seal",
+      "also_kinds": [],
+      "cases": 1,
+      "stage": null,
+      "classes": [
+        "core-r",
+        "core-w"
+      ],
+      "covers": [
+        "appendix-b:zero-length-payload"
+      ],
+      "proves": "Overhead byte-identical to the non-empty case",
+      "catches": "A length-handling special case at the empty payload"
+    }
+  ],
+  "covers_fallback_count": 106,
+  "covers_fallback_note": "Appendix B does not name a requirement id in every row's prose. Where none could be extracted, covers carries the token appendix-b:<id>, meaning 'required by Appendix B row <id>; the Appendix A requirement mapping for this vector is not yet established'. CONF-37 requires every normative requirement to map to a vector or a behavioural entry, and that mapping is INCOMPLETE in this direction until each of these rows is given its ids. The count is carried here so the gap is countable rather than invisible."
+}

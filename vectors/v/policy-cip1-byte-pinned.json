@@ -1,0 +1,88 @@
+{
+  "schema": "btdf-vector/1",
+  "id": "policy-cip1-byte-pinned",
+  "kind": "encode",
+  "description": "The CIP-1 policy — namespace defense.local, attribute classification, value secret, rule ALL_OF — encodes to exactly the 49 bytes of SPEC-v13 §6.6.",
+  "classes": [
+    "core-r",
+    "core-w"
+  ],
+  "covers": [
+    "PB-17",
+    "PB-20",
+    "PB-26",
+    "CONF-25"
+  ],
+  "input": {
+    "model": {
+      "map": [
+        [
+          {
+            "int": 1
+          },
+          {
+            "array": [
+              {
+                "map": [
+                  [
+                    {
+                      "int": 2
+                    },
+                    {
+                      "array": [
+                        {
+                          "map": [
+                            [
+                              {
+                                "int": 3
+                              },
+                              {
+                                "int": 1
+                              }
+                            ],
+                            [
+                              {
+                                "int": 1
+                              },
+                              {
+                                "text": "classification"
+                              }
+                            ],
+                            [
+                              {
+                                "int": 2
+                              },
+                              {
+                                "array": [
+                                  {
+                                    "text": "secret"
+                                  }
+                                ]
+                              }
+                            ]
+                          ]
+                        }
+                      ]
+                    }
+                  ],
+                  [
+                    {
+                      "int": 1
+                    },
+                    {
+                      "text": "defense.local"
+                    }
+                  ]
+                ]
+              }
+            ]
+          }
+        ]
+      ]
+    }
+  },
+  "expect": {
+    "cbor_hex": "a10181a2016d646566656e73652e6c6f63616c0281a3016e636c617373696669636174696f6e0281667365637265740301"
+  },
+  "notes": "The writer-conformance anchor for §6. Rule key 3 is mandatory (PB-17): omitting it yields 47 bytes and is not a legal v13 policy, which is why this vector pins 49 and `policy-rule-mandatory` rejects its absence."
+}

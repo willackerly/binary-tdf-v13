@@ -1,0 +1,63 @@
+{
+  "schema": "btdf-vector/1",
+  "id": "cbor-det-cose-shaped",
+  "kind": "encode",
+  "description": "A COSE-shaped label set (1, -1, 24, -2) encodes in §4.2.1 order 01, 1818, 20, 21.",
+  "classes": [
+    "core-r",
+    "core-w"
+  ],
+  "covers": [
+    "CONF-3",
+    "CONF-25",
+    "PB-26"
+  ],
+  "input": {
+    "model": {
+      "map": [
+        [
+          {
+            "int": -2
+          },
+          {
+            "text": "d"
+          }
+        ],
+        [
+          {
+            "int": 24
+          },
+          {
+            "text": "c"
+          }
+        ],
+        [
+          {
+            "int": -1
+          },
+          {
+            "text": "b"
+          }
+        ],
+        [
+          {
+            "int": 1
+          },
+          {
+            "text": "a"
+          }
+        ]
+      ]
+    }
+  },
+  "expect": {
+    "cbor_hex": "a401616118186163206162216164",
+    "reject_hex": [
+      {
+        "hex": "a401616120616221616418186163",
+        "why": "RFC 8949 §4.2.3 length-first ordering over a COSE-shaped label set."
+      }
+    ]
+  },
+  "notes": "Catches a COSE-shaped label design landing in the divergent region: the positive small key sorts first, then the two-byte 24, then the negatives."
+}

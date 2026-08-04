@@ -1,0 +1,1850 @@
+{
+  "schema": "btdf-manifest/1",
+  "suite_version": 1,
+  "format": "BTDFv13",
+  "suite_sha256": "a76e622fed1474d73e6ce7af8d608121a230c995a9dcda4559ac009533ada40f",
+  "vectors": [
+    {
+      "id": "cbor-det-24-neg1",
+      "file": "v/cbor-det-24-neg1.json",
+      "kind": "encode",
+      "classes": [
+        "core-r",
+        "core-w"
+      ],
+      "sha256": "c870a8ad3121ddbab3b39c0549a8ce600eaa4e208de5ba066a3d60ab5d9a83d4"
+    },
+    {
+      "id": "cbor-det-cose-shaped",
+      "file": "v/cbor-det-cose-shaped.json",
+      "kind": "encode",
+      "classes": [
+        "core-r",
+        "core-w"
+      ],
+      "sha256": "8c605821efe615d482ff932d6c6793aaa399e35e6b33a3a12e164af35875845c"
+    },
+    {
+      "id": "cbor-det-empty-text-24",
+      "file": "v/cbor-det-empty-text-24.json",
+      "kind": "encode",
+      "classes": [
+        "core-r",
+        "core-w"
+      ],
+      "sha256": "a840f1940d083795b324d315613e33d0cf1d814c23a66e29d52c3e4691b3e604"
+    },
+    {
+      "id": "policy-cip1-byte-pinned",
+      "file": "v/policy-cip1-byte-pinned.json",
+      "kind": "encode",
+      "classes": [
+        "core-r",
+        "core-w"
+      ],
+      "sha256": "5559e268fc46d1f3590b04756d8d16c5c7d62737f3c52826079b8abbccda45dd"
+    }
+  ],
+  "missing": [
+    {
+      "id": "absent-vs-empty-section",
+      "blocks": [
+        "core-r",
+        "core-w"
+      ],
+      "blocked_on": "IMPL-CORE-NOT-YET-BUILT",
+      "why": "no recipe yet: the v13 core that produces these bytes is under construction"
+    },
+    {
+      "id": "angstrom/angstrom32-length-cap",
+      "blocks": [
+        "angstrom-r",
+        "angstrom-w"
+      ],
+      "blocked_on": "IMPL-CORE-NOT-YET-BUILT",
+      "why": "no recipe yet: the v13 core that produces these bytes is under construction"
+    },
+    {
+      "id": "angstrom/atom-over-64kib",
+      "blocks": [
+        "angstrom-r",
+        "angstrom-w"
+      ],
+      "blocked_on": "IMPL-CORE-NOT-YET-BUILT",
+      "why": "no recipe yet: the v13 core that produces these bytes is under construction"
+    },
+    {
+      "id": "angstrom/atom-tag-tamper",
+      "blocks": [
+        "angstrom-r",
+        "angstrom-w"
+      ],
+      "blocked_on": "IMPL-CORE-NOT-YET-BUILT",
+      "why": "no recipe yet: the v13 core that produces these bytes is under construction"
+    },
+    {
+      "id": "angstrom/atom-transplant-rejected",
+      "blocks": [
+        "angstrom-r",
+        "angstrom-w"
+      ],
+      "blocked_on": "IMPL-CORE-NOT-YET-BUILT",
+      "why": "no recipe yet: the v13 core that produces these bytes is under construction"
+    },
+    {
+      "id": "angstrom/atom-transplant-zero-auth",
+      "blocks": [
+        "angstrom-r",
+        "angstrom-w"
+      ],
+      "blocked_on": "IMPL-CORE-NOT-YET-BUILT",
+      "why": "no recipe yet: the v13 core that produces these bytes is under construction"
+    },
+    {
+      "id": "angstrom/atom-under-4-bytes",
+      "blocks": [
+        "angstrom-r",
+        "angstrom-w"
+      ],
+      "blocked_on": "IMPL-CORE-NOT-YET-BUILT",
+      "why": "no recipe yet: the v13 core that produces these bytes is under construction"
+    },
+    {
+      "id": "angstrom/b64-body-padded-reject",
+      "blocks": [
+        "angstrom-r",
+        "angstrom-w"
+      ],
+      "blocked_on": "OPEN-9",
+      "why": "angstrom's base64 alphabet is undecided (RFC 4648 §4 versus base64url); minting a string vector now makes the alphabet a flag day"
+    },
+    {
+      "id": "angstrom/b64int-canonical-reject",
+      "blocks": [
+        "angstrom-r",
+        "angstrom-w"
+      ],
+      "blocked_on": "OPEN-9",
+      "why": "angstrom's base64 alphabet is undecided (RFC 4648 §4 versus base64url); minting a string vector now makes the alphabet a flag day"
+    },
+    {
+      "id": "angstrom/binding-before-atoms",
+      "blocks": [
+        "angstrom-r",
+        "angstrom-w"
+      ],
+      "blocked_on": "IMPL-CORE-NOT-YET-BUILT",
+      "why": "no recipe yet: the v13 core that produces these bytes is under construction"
+    },
+    {
+      "id": "angstrom/binding-input-includes-profile-word",
+      "blocks": [
+        "angstrom-r",
+        "angstrom-w"
+      ],
+      "blocked_on": "IMPL-CORE-NOT-YET-BUILT",
+      "why": "no recipe yet: the v13 core that produces these bytes is under construction"
+    },
+    {
+      "id": "angstrom/class-key-derivation",
+      "blocks": [
+        "angstrom-r",
+        "angstrom-w"
+      ],
+      "blocked_on": "IMPL-CORE-NOT-YET-BUILT",
+      "why": "no recipe yet: the v13 core that produces these bytes is under construction"
+    },
+    {
+      "id": "angstrom/container-id-on-the-wire",
+      "blocks": [
+        "angstrom-r",
+        "angstrom-w"
+      ],
+      "blocked_on": "IMPL-CORE-NOT-YET-BUILT",
+      "why": "no recipe yet: the v13 core that produces these bytes is under construction"
+    },
+    {
+      "id": "angstrom/counterblock-adjacent",
+      "blocks": [
+        "angstrom-r",
+        "angstrom-w"
+      ],
+      "blocked_on": "IMPL-CORE-NOT-YET-BUILT",
+      "why": "no recipe yet: the v13 core that produces these bytes is under construction"
+    },
+    {
+      "id": "angstrom/counterblock-adjacent-wide",
+      "blocks": [
+        "angstrom-r",
+        "angstrom-w"
+      ],
+      "blocked_on": "IMPL-CORE-NOT-YET-BUILT",
+      "why": "no recipe yet: the v13 core that produces these bytes is under construction"
+    },
+    {
+      "id": "angstrom/dense-sequential-allocation",
+      "blocks": [
+        "angstrom-r",
+        "angstrom-w"
+      ],
+      "blocked_on": "IMPL-CORE-NOT-YET-BUILT",
+      "why": "no recipe yet: the v13 core that produces these bytes is under construction"
+    },
+    {
+      "id": "angstrom/header-trailing-data",
+      "blocks": [
+        "angstrom-r",
+        "angstrom-w"
+      ],
+      "blocked_on": "IMPL-CORE-NOT-YET-BUILT",
+      "why": "no recipe yet: the v13 core that produces these bytes is under construction"
+    },
+    {
+      "id": "angstrom/overhead-cip-a",
+      "blocks": [
+        "angstrom-r",
+        "angstrom-w"
+      ],
+      "blocked_on": "IMPL-CORE-NOT-YET-BUILT",
+      "why": "no recipe yet: the v13 core that produces these bytes is under construction"
+    },
+    {
+      "id": "angstrom/per-atom-key",
+      "blocks": [
+        "angstrom-r",
+        "angstrom-w"
+      ],
+      "blocked_on": "IMPL-CORE-NOT-YET-BUILT",
+      "why": "no recipe yet: the v13 core that produces these bytes is under construction"
+    },
+    {
+      "id": "angstrom/prefix-by-magnitude",
+      "blocks": [
+        "angstrom-r",
+        "angstrom-w"
+      ],
+      "blocked_on": "OPEN-9",
+      "why": "angstrom's base64 alphabet is undecided (RFC 4648 §4 versus base64url); minting a string vector now makes the alphabet a flag day"
+    },
+    {
+      "id": "angstrom/profile-word-exhaustive",
+      "blocks": [
+        "angstrom-r",
+        "angstrom-w"
+      ],
+      "blocked_on": "IMPL-CORE-NOT-YET-BUILT",
+      "why": "no recipe yet: the v13 core that produces these bytes is under construction"
+    },
+    {
+      "id": "angstrom/profile-word-in-derivation",
+      "blocks": [
+        "angstrom-r",
+        "angstrom-w"
+      ],
+      "blocked_on": "IMPL-CORE-NOT-YET-BUILT",
+      "why": "no recipe yet: the v13 core that produces these bytes is under construction"
+    },
+    {
+      "id": "angstrom/reject-cipher-ctr",
+      "blocks": [
+        "angstrom-r",
+        "angstrom-w"
+      ],
+      "blocked_on": "IMPL-CORE-NOT-YET-BUILT",
+      "why": "no recipe yet: the v13 core that produces these bytes is under construction"
+    },
+    {
+      "id": "angstrom/reject-keymode1-tag32",
+      "blocks": [
+        "angstrom-r",
+        "angstrom-w"
+      ],
+      "blocked_on": "IMPL-CORE-NOT-YET-BUILT",
+      "why": "no recipe yet: the v13 core that produces these bytes is under construction"
+    },
+    {
+      "id": "angstrom/scan-bound",
+      "blocks": [
+        "angstrom-r",
+        "angstrom-w"
+      ],
+      "blocked_on": "IMPL-CORE-NOT-YET-BUILT",
+      "why": "no recipe yet: the v13 core that produces these bytes is under construction"
+    },
+    {
+      "id": "angstrom/short-tag-attestation",
+      "blocks": [
+        "angstrom-r",
+        "angstrom-w"
+      ],
+      "blocked_on": "IMPL-CORE-NOT-YET-BUILT",
+      "why": "no recipe yet: the v13 core that produces these bytes is under construction"
+    },
+    {
+      "id": "angstrom/sigil-bitflip",
+      "blocks": [
+        "angstrom-r",
+        "angstrom-w"
+      ],
+      "blocked_on": "OPEN-9",
+      "why": "angstrom's base64 alphabet is undecided (RFC 4648 §4 versus base64url); minting a string vector now makes the alphabet a flag day"
+    },
+    {
+      "id": "angstrom/sigil-defaults",
+      "blocks": [
+        "angstrom-r",
+        "angstrom-w"
+      ],
+      "blocked_on": "IMPL-CORE-NOT-YET-BUILT",
+      "why": "no recipe yet: the v13 core that produces these bytes is under construction"
+    },
+    {
+      "id": "angstrom/sniff-trap-binary",
+      "blocks": [
+        "angstrom-r",
+        "angstrom-w"
+      ],
+      "blocked_on": "IMPL-CORE-NOT-YET-BUILT",
+      "why": "no recipe yet: the v13 core that produces these bytes is under construction"
+    },
+    {
+      "id": "angstrom/tag-leftmost-truncation",
+      "blocks": [
+        "angstrom-r",
+        "angstrom-w"
+      ],
+      "blocked_on": "IMPL-CORE-NOT-YET-BUILT",
+      "why": "no recipe yet: the v13 core that produces these bytes is under construction"
+    },
+    {
+      "id": "angstrom/tagprofile-keystream-identity",
+      "blocks": [
+        "angstrom-r",
+        "angstrom-w"
+      ],
+      "blocked_on": "IMPL-CORE-NOT-YET-BUILT",
+      "why": "no recipe yet: the v13 core that produces these bytes is under construction"
+    },
+    {
+      "id": "angstrom/value-zero-reject",
+      "blocks": [
+        "angstrom-r",
+        "angstrom-w"
+      ],
+      "blocked_on": "IMPL-CORE-NOT-YET-BUILT",
+      "why": "no recipe yet: the v13 core that produces these bytes is under construction"
+    },
+    {
+      "id": "angstrom/wide-identifier-nonce",
+      "blocks": [
+        "angstrom-r",
+        "angstrom-w"
+      ],
+      "blocked_on": "IMPL-CORE-NOT-YET-BUILT",
+      "why": "no recipe yet: the v13 core that produces these bytes is under construction"
+    },
+    {
+      "id": "angstrom/zero-auth-reader-refusal",
+      "blocks": [
+        "angstrom-r",
+        "angstrom-w"
+      ],
+      "blocked_on": "IMPL-CORE-NOT-YET-BUILT",
+      "why": "no recipe yet: the v13 core that produces these bytes is under construction"
+    },
+    {
+      "id": "angstrom/zero-auth-refusal",
+      "blocks": [
+        "angstrom-r",
+        "angstrom-w"
+      ],
+      "blocked_on": "IMPL-CORE-NOT-YET-BUILT",
+      "why": "no recipe yet: the v13 core that produces these bytes is under construction"
+    },
+    {
+      "id": "bare/binding-tamper",
+      "blocks": [
+        "bare-r",
+        "bare-w"
+      ],
+      "blocked_on": "U3",
+      "why": "§11's bare profile is gated on register entry U3 (SP 800-38G Rev 1 finalisation unconfirmed); the class is presently unclaimable"
+    },
+    {
+      "id": "bare/cross-language-parity",
+      "blocks": [
+        "bare-r",
+        "bare-w"
+      ],
+      "blocked_on": "U3",
+      "why": "§11's bare profile is gated on register entry U3 (SP 800-38G Rev 1 finalisation unconfirmed); the class is presently unclaimable"
+    },
+    {
+      "id": "bare/descriptor-det-cbor",
+      "blocks": [
+        "bare-r",
+        "bare-w"
+      ],
+      "blocked_on": "U3",
+      "why": "§11's bare profile is gated on register entry U3 (SP 800-38G Rev 1 finalisation unconfirmed); the class is presently unclaimable"
+    },
+    {
+      "id": "bare/ff1-int32-kat",
+      "blocks": [
+        "bare-r",
+        "bare-w"
+      ],
+      "blocked_on": "U3",
+      "why": "§11's bare profile is gated on register entry U3 (SP 800-38G Rev 1 finalisation unconfirmed); the class is presently unclaimable"
+    },
+    {
+      "id": "bare/ff1-int64-kat",
+      "blocks": [
+        "bare-r",
+        "bare-w"
+      ],
+      "blocked_on": "U3",
+      "why": "§11's bare profile is gated on register entry U3 (SP 800-38G Rev 1 finalisation unconfirmed); the class is presently unclaimable"
+    },
+    {
+      "id": "bare/ff1-phone-kat",
+      "blocks": [
+        "bare-r",
+        "bare-w"
+      ],
+      "blocked_on": "U3",
+      "why": "§11's bare profile is gated on register entry U3 (SP 800-38G Rev 1 finalisation unconfirmed); the class is presently unclaimable"
+    },
+    {
+      "id": "bare/ff1-ssn-kat",
+      "blocks": [
+        "bare-r",
+        "bare-w"
+      ],
+      "blocked_on": "U3",
+      "why": "§11's bare profile is gated on register entry U3 (SP 800-38G Rev 1 finalisation unconfirmed); the class is presently unclaimable"
+    },
+    {
+      "id": "bare/int32-sign-flip",
+      "blocks": [
+        "bare-r",
+        "bare-w"
+      ],
+      "blocked_on": "U3",
+      "why": "§11's bare profile is gated on register entry U3 (SP 800-38G Rev 1 finalisation unconfirmed); the class is presently unclaimable"
+    },
+    {
+      "id": "bare/key-separation",
+      "blocks": [
+        "bare-r",
+        "bare-w"
+      ],
+      "blocked_on": "U3",
+      "why": "§11's bare profile is gated on register entry U3 (SP 800-38G Rev 1 finalisation unconfirmed); the class is presently unclaimable"
+    },
+    {
+      "id": "bare/null-passthrough",
+      "blocks": [
+        "bare-r",
+        "bare-w"
+      ],
+      "blocked_on": "U3",
+      "why": "§11's bare profile is gated on register entry U3 (SP 800-38G Rev 1 finalisation unconfirmed); the class is presently unclaimable"
+    },
+    {
+      "id": "bare/refuse-base64",
+      "blocks": [
+        "bare-r",
+        "bare-w"
+      ],
+      "blocked_on": "U3",
+      "why": "§11's bare profile is gated on register entry U3 (SP 800-38G Rev 1 finalisation unconfirmed); the class is presently unclaimable"
+    },
+    {
+      "id": "bare/refuse-column-mismatch",
+      "blocks": [
+        "bare-r",
+        "bare-w"
+      ],
+      "blocked_on": "U3",
+      "why": "§11's bare profile is gated on register entry U3 (SP 800-38G Rev 1 finalisation unconfirmed); the class is presently unclaimable"
+    },
+    {
+      "id": "bare/refuse-domain-not-exact-power",
+      "blocks": [
+        "bare-r",
+        "bare-w"
+      ],
+      "blocked_on": "U3",
+      "why": "§11's bare profile is gated on register entry U3 (SP 800-38G Rev 1 finalisation unconfirmed); the class is presently unclaimable"
+    },
+    {
+      "id": "bare/refuse-ff3",
+      "blocks": [
+        "bare-r",
+        "bare-w"
+      ],
+      "blocked_on": "U3",
+      "why": "§11's bare profile is gated on register entry U3 (SP 800-38G Rev 1 finalisation unconfirmed); the class is presently unclaimable"
+    },
+    {
+      "id": "bare/refuse-fips-claim",
+      "blocks": [
+        "bare-r",
+        "bare-w"
+      ],
+      "blocked_on": "U3",
+      "why": "§11's bare profile is gated on register entry U3 (SP 800-38G Rev 1 finalisation unconfirmed); the class is presently unclaimable"
+    },
+    {
+      "id": "bare/refuse-float",
+      "blocks": [
+        "bare-r",
+        "bare-w"
+      ],
+      "blocked_on": "U3",
+      "why": "§11's bare profile is gated on register entry U3 (SP 800-38G Rev 1 finalisation unconfirmed); the class is presently unclaimable"
+    },
+    {
+      "id": "bare/refuse-no-attestation",
+      "blocks": [
+        "bare-r",
+        "bare-w"
+      ],
+      "blocked_on": "U3",
+      "why": "§11's bare profile is gated on register entry U3 (SP 800-38G Rev 1 finalisation unconfirmed); the class is presently unclaimable"
+    },
+    {
+      "id": "bare/refuse-no-sidecar",
+      "blocks": [
+        "bare-r",
+        "bare-w"
+      ],
+      "blocked_on": "U3",
+      "why": "§11's bare profile is gated on register entry U3 (SP 800-38G Rev 1 finalisation unconfirmed); the class is presently unclaimable"
+    },
+    {
+      "id": "bare/refuse-pin",
+      "blocks": [
+        "bare-r",
+        "bare-w"
+      ],
+      "blocked_on": "U3",
+      "why": "§11's bare profile is gated on register entry U3 (SP 800-38G Rev 1 finalisation unconfirmed); the class is presently unclaimable"
+    },
+    {
+      "id": "bare/refuse-private-unattested",
+      "blocks": [
+        "bare-r",
+        "bare-w"
+      ],
+      "blocked_on": "U3",
+      "why": "§11's bare profile is gated on register entry U3 (SP 800-38G Rev 1 finalisation unconfirmed); the class is presently unclaimable"
+    },
+    {
+      "id": "bare/refuse-separators",
+      "blocks": [
+        "bare-r",
+        "bare-w"
+      ],
+      "blocked_on": "U3",
+      "why": "§11's bare profile is gated on register entry U3 (SP 800-38G Rev 1 finalisation unconfirmed); the class is presently unclaimable"
+    },
+    {
+      "id": "bare/refuse-sidecar-unresolvable",
+      "blocks": [
+        "bare-r",
+        "bare-w"
+      ],
+      "blocked_on": "U3",
+      "why": "§11's bare profile is gated on register entry U3 (SP 800-38G Rev 1 finalisation unconfirmed); the class is presently unclaimable"
+    },
+    {
+      "id": "bare/refuse-utf8",
+      "blocks": [
+        "bare-r",
+        "bare-w"
+      ],
+      "blocked_on": "U3",
+      "why": "§11's bare profile is gated on register entry U3 (SP 800-38G Rev 1 finalisation unconfirmed); the class is presently unclaimable"
+    },
+    {
+      "id": "bare/sidecar-tamper",
+      "blocks": [
+        "bare-r",
+        "bare-w"
+      ],
+      "blocked_on": "U3",
+      "why": "§11's bare profile is gated on register entry U3 (SP 800-38G Rev 1 finalisation unconfirmed); the class is presently unclaimable"
+    },
+    {
+      "id": "bare/tweak-column-constant",
+      "blocks": [
+        "bare-r",
+        "bare-w"
+      ],
+      "blocked_on": "U3",
+      "why": "§11's bare profile is gated on register entry U3 (SP 800-38G Rev 1 finalisation unconfirmed); the class is presently unclaimable"
+    },
+    {
+      "id": "bare/tweak-record-bound",
+      "blocks": [
+        "bare-r",
+        "bare-w"
+      ],
+      "blocked_on": "U3",
+      "why": "§11's bare profile is gated on register entry U3 (SP 800-38G Rev 1 finalisation unconfirmed); the class is presently unclaimable"
+    },
+    {
+      "id": "bare/tweak-unavailable-refusal",
+      "blocks": [
+        "bare-r",
+        "bare-w"
+      ],
+      "blocked_on": "U3",
+      "why": "§11's bare profile is gated on register entry U3 (SP 800-38G Rev 1 finalisation unconfirmed); the class is presently unclaimable"
+    },
+    {
+      "id": "bare/wrong-key-silent",
+      "blocks": [
+        "bare-r",
+        "bare-w"
+      ],
+      "blocked_on": "U3",
+      "why": "§11's bare profile is gated on register entry U3 (SP 800-38G Rev 1 finalisation unconfirmed); the class is presently unclaimable"
+    },
+    {
+      "id": "binding-absent-sections-zero-bytes",
+      "blocks": [
+        "core-r",
+        "core-w"
+      ],
+      "blocked_on": "IMPL-CORE-NOT-YET-BUILT",
+      "why": "no recipe yet: the v13 core that produces these bytes is under construction"
+    },
+    {
+      "id": "binding-all-three-sections",
+      "blocks": [
+        "core-r",
+        "core-w"
+      ],
+      "blocked_on": "IMPL-CORE-NOT-YET-BUILT",
+      "why": "no recipe yet: the v13 core that produces these bytes is under construction"
+    },
+    {
+      "id": "binding-covers-locator",
+      "blocks": [
+        "core-r",
+        "core-w"
+      ],
+      "blocked_on": "IMPL-CORE-NOT-YET-BUILT",
+      "why": "no recipe yet: the v13 core that produces these bytes is under construction"
+    },
+    {
+      "id": "binding-error-not-collapsed",
+      "blocks": [
+        "core-r",
+        "core-w"
+      ],
+      "blocked_on": "IMPL-CORE-NOT-YET-BUILT",
+      "why": "no recipe yet: the v13 core that produces these bytes is under construction"
+    },
+    {
+      "id": "binding-input-header-prefix-and-sections",
+      "blocks": [
+        "core-r",
+        "core-w"
+      ],
+      "blocked_on": "IMPL-CORE-NOT-YET-BUILT",
+      "why": "no recipe yet: the v13 core that produces these bytes is under construction"
+    },
+    {
+      "id": "binding-is-16-bytes",
+      "blocks": [
+        "core-r",
+        "core-w"
+      ],
+      "blocked_on": "IMPL-CORE-NOT-YET-BUILT",
+      "why": "no recipe yet: the v13 core that produces these bytes is under construction"
+    },
+    {
+      "id": "binding-tamper-sweep",
+      "blocks": [
+        "core-r",
+        "core-w"
+      ],
+      "blocked_on": "IMPL-CORE-NOT-YET-BUILT",
+      "why": "no recipe yet: the v13 core that produces these bytes is under construction"
+    },
+    {
+      "id": "binding-verified-before-plaintext",
+      "blocks": [
+        "core-r",
+        "core-w"
+      ],
+      "blocked_on": "IMPL-CORE-NOT-YET-BUILT",
+      "why": "no recipe yet: the v13 core that produces these bytes is under construction"
+    },
+    {
+      "id": "bundle-binding-required",
+      "blocks": [
+        "bundle-r",
+        "bundle-w"
+      ],
+      "blocked_on": "IMPL-CORE-NOT-YET-BUILT",
+      "why": "no recipe yet: the v13 core that produces these bytes is under construction"
+    },
+    {
+      "id": "bundle-roundtrip",
+      "blocks": [
+        "bundle-r",
+        "bundle-w"
+      ],
+      "blocked_on": "IMPL-CORE-NOT-YET-BUILT",
+      "why": "no recipe yet: the v13 core that produces these bytes is under construction"
+    },
+    {
+      "id": "bundle-signature-required",
+      "blocks": [
+        "bundle-r",
+        "bundle-w"
+      ],
+      "blocked_on": "IMPL-CORE-NOT-YET-BUILT",
+      "why": "no recipe yet: the v13 core that produces these bytes is under construction"
+    },
+    {
+      "id": "canonical-standard-s1-offsets",
+      "blocks": [
+        "core-r",
+        "core-w"
+      ],
+      "blocked_on": "IMPL-CORE-NOT-YET-BUILT",
+      "why": "no recipe yet: the v13 core that produces these bytes is under construction"
+    },
+    {
+      "id": "canonical-standard-s1-pep-offsets",
+      "blocks": [
+        "core-r",
+        "core-w"
+      ],
+      "blocked_on": "IMPL-CORE-NOT-YET-BUILT",
+      "why": "no recipe yet: the v13 core that produces these bytes is under construction"
+    },
+    {
+      "id": "hierarchy-missing-order-rejected",
+      "blocks": [
+        "core-r",
+        "core-w"
+      ],
+      "blocked_on": "IMPL-CORE-NOT-YET-BUILT",
+      "why": "no recipe yet: the v13 core that produces these bytes is under construction"
+    },
+    {
+      "id": "hierarchy-order-preserved",
+      "blocks": [
+        "core-r",
+        "core-w"
+      ],
+      "blocked_on": "IMPL-CORE-NOT-YET-BUILT",
+      "why": "no recipe yet: the v13 core that produces these bytes is under construction"
+    },
+    {
+      "id": "hpke-export-only-schedule",
+      "blocks": [
+        "core-r",
+        "core-w"
+      ],
+      "blocked_on": "IMPL-CORE-NOT-YET-BUILT",
+      "why": "no recipe yet: the v13 core that produces these bytes is under construction"
+    },
+    {
+      "id": "hpke-rfc9180-a31-kem",
+      "blocks": [
+        "core-r",
+        "core-w"
+      ],
+      "blocked_on": "IMPL-CORE-NOT-YET-BUILT",
+      "why": "no recipe yet: the v13 core that produces these bytes is under construction"
+    },
+    {
+      "id": "inspect-unauthenticated",
+      "blocks": [
+        "core-r",
+        "core-w"
+      ],
+      "blocked_on": "IMPL-CORE-NOT-YET-BUILT",
+      "why": "no recipe yet: the v13 core that produces these bytes is under construction"
+    },
+    {
+      "id": "key-access-entry-schema",
+      "blocks": [
+        "core-r",
+        "core-w"
+      ],
+      "blocked_on": "IMPL-CORE-NOT-YET-BUILT",
+      "why": "no recipe yet: the v13 core that produces these bytes is under construction"
+    },
+    {
+      "id": "kid-exact-width-no-trimming",
+      "blocks": [
+        "core-r",
+        "core-w"
+      ],
+      "blocked_on": "IMPL-CORE-NOT-YET-BUILT",
+      "why": "no recipe yet: the v13 core that produces these bytes is under construction"
+    },
+    {
+      "id": "ks-crossimpl-go-to-webcrypto",
+      "blocks": [
+        "core-r",
+        "core-w"
+      ],
+      "blocked_on": "IMPL-CORE-NOT-YET-BUILT",
+      "why": "no recipe yet: the v13 core that produces these bytes is under construction"
+    },
+    {
+      "id": "ks-ephemeral-freshness",
+      "blocks": [
+        "core-r",
+        "core-w"
+      ],
+      "blocked_on": "IMPL-CORE-NOT-YET-BUILT",
+      "why": "no recipe yet: the v13 core that produces these bytes is under construction"
+    },
+    {
+      "id": "ks-sender-recipient-agree",
+      "blocks": [
+        "core-r",
+        "core-w"
+      ],
+      "blocked_on": "IMPL-CORE-NOT-YET-BUILT",
+      "why": "no recipe yet: the v13 core that produces these bytes is under construction"
+    },
+    {
+      "id": "ks-suite0-golden",
+      "blocks": [
+        "core-r",
+        "core-w"
+      ],
+      "blocked_on": "IMPL-CORE-NOT-YET-BUILT",
+      "why": "no recipe yet: the v13 core that produces these bytes is under construction"
+    },
+    {
+      "id": "ks-webcrypto-hkdf-negative",
+      "blocks": [
+        "core-r",
+        "core-w"
+      ],
+      "blocked_on": "IMPL-CORE-NOT-YET-BUILT",
+      "why": "no recipe yet: the v13 core that produces these bytes is under construction"
+    },
+    {
+      "id": "locator-body-spelling-rules",
+      "blocks": [
+        "core-r",
+        "core-w"
+      ],
+      "blocked_on": "IMPL-CORE-NOT-YET-BUILT",
+      "why": "no recipe yet: the v13 core that produces these bytes is under construction"
+    },
+    {
+      "id": "locator-none-biconditional",
+      "blocks": [
+        "core-r",
+        "core-w"
+      ],
+      "blocked_on": "IMPL-CORE-NOT-YET-BUILT",
+      "why": "no recipe yet: the v13 core that produces these bytes is under construction"
+    },
+    {
+      "id": "locator-reference-resolves-to-triple",
+      "blocks": [
+        "core-r",
+        "core-w"
+      ],
+      "blocked_on": "IMPL-CORE-NOT-YET-BUILT",
+      "why": "no recipe yet: the v13 core that produces these bytes is under construction"
+    },
+    {
+      "id": "locator-scheme-and-kid-class-reserved",
+      "blocks": [
+        "core-r",
+        "core-w"
+      ],
+      "blocked_on": "IMPL-CORE-NOT-YET-BUILT",
+      "why": "no recipe yet: the v13 core that produces these bytes is under construction"
+    },
+    {
+      "id": "magic-probe-table",
+      "blocks": [
+        "core-r",
+        "core-w"
+      ],
+      "blocked_on": "IMPL-CORE-NOT-YET-BUILT",
+      "why": "no recipe yet: the v13 core that produces these bytes is under construction"
+    },
+    {
+      "id": "multi-authority-refused",
+      "blocks": [
+        "core-r",
+        "core-w"
+      ],
+      "blocked_on": "IMPL-CORE-NOT-YET-BUILT",
+      "why": "no recipe yet: the v13 core that produces these bytes is under construction"
+    },
+    {
+      "id": "nano-amortization-pinned",
+      "blocks": [
+        "nano-r",
+        "nano-w"
+      ],
+      "blocked_on": "IMPL-CORE-NOT-YET-BUILT",
+      "why": "no recipe yet: the v13 core that produces these bytes is under construction"
+    },
+    {
+      "id": "nano-binding-verified-before-any-frame",
+      "blocks": [
+        "nano-r",
+        "nano-w"
+      ],
+      "blocked_on": "IMPL-CORE-NOT-YET-BUILT",
+      "why": "no recipe yet: the v13 core that produces these bytes is under construction"
+    },
+    {
+      "id": "nano-ceiling-exhaustion",
+      "blocks": [
+        "nano-r",
+        "nano-w"
+      ],
+      "blocked_on": "IMPL-CORE-NOT-YET-BUILT",
+      "why": "no recipe yet: the v13 core that produces these bytes is under construction"
+    },
+    {
+      "id": "nano-counter-big-endian-256",
+      "blocks": [
+        "nano-r",
+        "nano-w"
+      ],
+      "blocked_on": "IMPL-CORE-NOT-YET-BUILT",
+      "why": "no recipe yet: the v13 core that produces these bytes is under construction"
+    },
+    {
+      "id": "nano-counter-zero-rejected",
+      "blocks": [
+        "nano-r",
+        "nano-w"
+      ],
+      "blocked_on": "IMPL-CORE-NOT-YET-BUILT",
+      "why": "no recipe yet: the v13 core that produces these bytes is under construction"
+    },
+    {
+      "id": "nano-empty-aad",
+      "blocks": [
+        "nano-r",
+        "nano-w"
+      ],
+      "blocked_on": "IMPL-CORE-NOT-YET-BUILT",
+      "why": "no recipe yet: the v13 core that produces these bytes is under construction"
+    },
+    {
+      "id": "nano-final-frame-flag",
+      "blocks": [
+        "nano-r",
+        "nano-w"
+      ],
+      "blocked_on": "IMPL-CORE-NOT-YET-BUILT",
+      "why": "no recipe yet: the v13 core that produces these bytes is under construction"
+    },
+    {
+      "id": "nano-first-frame-counter-1",
+      "blocks": [
+        "nano-r",
+        "nano-w"
+      ],
+      "blocked_on": "IMPL-CORE-NOT-YET-BUILT",
+      "why": "no recipe yet: the v13 core that produces these bytes is under construction"
+    },
+    {
+      "id": "nano-frame-length-excludes-itself",
+      "blocks": [
+        "nano-r",
+        "nano-w"
+      ],
+      "blocked_on": "IMPL-CORE-NOT-YET-BUILT",
+      "why": "no recipe yet: the v13 core that produces these bytes is under construction"
+    },
+    {
+      "id": "nano-frames-bound-to-header-by-key",
+      "blocks": [
+        "nano-r",
+        "nano-w"
+      ],
+      "blocked_on": "IMPL-CORE-NOT-YET-BUILT",
+      "why": "no recipe yet: the v13 core that produces these bytes is under construction"
+    },
+    {
+      "id": "nano-framing-tamper-desync",
+      "blocks": [
+        "nano-r",
+        "nano-w"
+      ],
+      "blocked_on": "IMPL-CORE-NOT-YET-BUILT",
+      "why": "no recipe yet: the v13 core that produces these bytes is under construction"
+    },
+    {
+      "id": "nano-key-failure-state-permanent",
+      "blocks": [
+        "nano-r",
+        "nano-w"
+      ],
+      "blocked_on": "IMPL-CORE-NOT-YET-BUILT",
+      "why": "no recipe yet: the v13 core that produces these bytes is under construction"
+    },
+    {
+      "id": "nano-per-frame-plaintext-cap",
+      "blocks": [
+        "nano-r",
+        "nano-w"
+      ],
+      "blocked_on": "IMPL-CORE-NOT-YET-BUILT",
+      "why": "no recipe yet: the v13 core that produces these bytes is under construction"
+    },
+    {
+      "id": "nano-per-frame-work-budget",
+      "blocks": [
+        "nano-r",
+        "nano-w"
+      ],
+      "blocked_on": "IMPL-CORE-NOT-YET-BUILT",
+      "why": "no recipe yet: the v13 core that produces these bytes is under construction"
+    },
+    {
+      "id": "nano-reader-two-attempt-order",
+      "blocks": [
+        "nano-r",
+        "nano-w"
+      ],
+      "blocked_on": "IMPL-CORE-NOT-YET-BUILT",
+      "why": "no recipe yet: the v13 core that produces these bytes is under construction"
+    },
+    {
+      "id": "nano-resume-highwater-zero-fails-closed",
+      "blocks": [
+        "nano-r",
+        "nano-w"
+      ],
+      "blocked_on": "IMPL-CORE-NOT-YET-BUILT",
+      "why": "no recipe yet: the v13 core that produces these bytes is under construction"
+    },
+    {
+      "id": "nano-resume-reserve-before-seal-ordering",
+      "blocks": [
+        "nano-r",
+        "nano-w"
+      ],
+      "blocked_on": "IMPL-CORE-NOT-YET-BUILT",
+      "why": "no recipe yet: the v13 core that produces these bytes is under construction"
+    },
+    {
+      "id": "nano-stateless-out-of-order-open",
+      "blocks": [
+        "nano-r",
+        "nano-w"
+      ],
+      "blocked_on": "IMPL-CORE-NOT-YET-BUILT",
+      "why": "no recipe yet: the v13 core that produces these bytes is under construction"
+    },
+    {
+      "id": "nano-truncation-detected",
+      "blocks": [
+        "nano-r",
+        "nano-w"
+      ],
+      "blocked_on": "IMPL-CORE-NOT-YET-BUILT",
+      "why": "no recipe yet: the v13 core that produces these bytes is under construction"
+    },
+    {
+      "id": "nano-two-writers-disjoint-counters",
+      "blocks": [
+        "nano-r",
+        "nano-w"
+      ],
+      "blocked_on": "IMPL-CORE-NOT-YET-BUILT",
+      "why": "no recipe yet: the v13 core that produces these bytes is under construction"
+    },
+    {
+      "id": "overhead-angstrom-hdr-inline-sealed",
+      "blocks": [
+        "angstrom-r",
+        "angstrom-w"
+      ],
+      "blocked_on": "IMPL-CORE-NOT-YET-BUILT",
+      "why": "no recipe yet: the v13 core that produces these bytes is under construction"
+    },
+    {
+      "id": "overhead-angstrom-hdr-ref-ref",
+      "blocks": [
+        "angstrom-r",
+        "angstrom-w"
+      ],
+      "blocked_on": "IMPL-CORE-NOT-YET-BUILT",
+      "why": "no recipe yet: the v13 core that produces these bytes is under construction"
+    },
+    {
+      "id": "overhead-bundle-cip1-plain-dict",
+      "blocks": [
+        "bundle-r",
+        "bundle-w"
+      ],
+      "blocked_on": "IMPL-CORE-NOT-YET-BUILT",
+      "why": "no recipe yet: the v13 core that produces these bytes is under construction"
+    },
+    {
+      "id": "overhead-bundle-cip1-sig-idx",
+      "blocks": [
+        "bundle-r",
+        "bundle-w"
+      ],
+      "blocked_on": "IMPL-CORE-NOT-YET-BUILT",
+      "why": "no recipe yet: the v13 core that produces these bytes is under construction"
+    },
+    {
+      "id": "overhead-bundle-cip1-sig-inline",
+      "blocks": [
+        "bundle-r",
+        "bundle-w"
+      ],
+      "blocked_on": "IMPL-CORE-NOT-YET-BUILT",
+      "why": "no recipe yet: the v13 core that produces these bytes is under construction"
+    },
+    {
+      "id": "overhead-nano-n1-frame",
+      "blocks": [
+        "nano-r",
+        "nano-w"
+      ],
+      "blocked_on": "IMPL-CORE-NOT-YET-BUILT",
+      "why": "no recipe yet: the v13 core that produces these bytes is under construction"
+    },
+    {
+      "id": "overhead-nano-n1-hdr-inline-sealed",
+      "blocks": [
+        "nano-r",
+        "nano-w"
+      ],
+      "blocked_on": "IMPL-CORE-NOT-YET-BUILT",
+      "why": "no recipe yet: the v13 core that produces these bytes is under construction"
+    },
+    {
+      "id": "overhead-nano-n1-hdr-ref-ref",
+      "blocks": [
+        "nano-r",
+        "nano-w"
+      ],
+      "blocked_on": "IMPL-CORE-NOT-YET-BUILT",
+      "why": "no recipe yet: the v13 core that produces these bytes is under construction"
+    },
+    {
+      "id": "overhead-nano-n2-frame",
+      "blocks": [
+        "nano-r",
+        "nano-w"
+      ],
+      "blocked_on": "IMPL-CORE-NOT-YET-BUILT",
+      "why": "no recipe yet: the v13 core that produces these bytes is under construction"
+    },
+    {
+      "id": "overhead-nano-n3-frame",
+      "blocks": [
+        "nano-r",
+        "nano-w"
+      ],
+      "blocked_on": "IMPL-CORE-NOT-YET-BUILT",
+      "why": "no recipe yet: the v13 core that produces these bytes is under construction"
+    },
+    {
+      "id": "overhead-nano-n4-frame",
+      "blocks": [
+        "nano-r",
+        "nano-w"
+      ],
+      "blocked_on": "IMPL-CORE-NOT-YET-BUILT",
+      "why": "no recipe yet: the v13 core that produces these bytes is under construction"
+    },
+    {
+      "id": "overhead-std-s1-inline-plain",
+      "blocks": [
+        "core-r",
+        "core-w"
+      ],
+      "blocked_on": "IMPL-CORE-NOT-YET-BUILT",
+      "why": "no recipe yet: the v13 core that produces these bytes is under construction"
+    },
+    {
+      "id": "overhead-std-s1-inline-sealed",
+      "blocks": [
+        "core-r",
+        "core-w"
+      ],
+      "blocked_on": "IMPL-CORE-NOT-YET-BUILT",
+      "why": "no recipe yet: the v13 core that produces these bytes is under construction"
+    },
+    {
+      "id": "overhead-std-s1-ref-ref",
+      "blocks": [
+        "core-r",
+        "core-w"
+      ],
+      "blocked_on": "IMPL-CORE-NOT-YET-BUILT",
+      "why": "no recipe yet: the v13 core that produces these bytes is under construction"
+    },
+    {
+      "id": "overhead-std-s2-inline-sealed",
+      "blocks": [
+        "core-r",
+        "core-w"
+      ],
+      "blocked_on": "IMPL-CORE-NOT-YET-BUILT",
+      "why": "no recipe yet: the v13 core that produces these bytes is under construction"
+    },
+    {
+      "id": "point-compress-roundtrip",
+      "blocks": [
+        "core-r",
+        "core-w"
+      ],
+      "blocked_on": "IMPL-CORE-NOT-YET-BUILT",
+      "why": "no recipe yet: the v13 core that produces these bytes is under construction"
+    },
+    {
+      "id": "policy-bounds",
+      "blocks": [
+        "core-r",
+        "core-w"
+      ],
+      "blocked_on": "IMPL-CORE-NOT-YET-BUILT",
+      "why": "no recipe yet: the v13 core that produces these bytes is under construction"
+    },
+    {
+      "id": "policy-empty-rejected",
+      "blocks": [
+        "core-r",
+        "core-w"
+      ],
+      "blocked_on": "IMPL-CORE-NOT-YET-BUILT",
+      "why": "no recipe yet: the v13 core that produces these bytes is under construction"
+    },
+    {
+      "id": "policy-normalized-form-required",
+      "blocks": [
+        "core-r",
+        "core-w"
+      ],
+      "blocked_on": "IMPL-CORE-NOT-YET-BUILT",
+      "why": "no recipe yet: the v13 core that produces these bytes is under construction"
+    },
+    {
+      "id": "policy-rule-mandatory",
+      "blocks": [
+        "core-r",
+        "core-w"
+      ],
+      "blocked_on": "IMPL-CORE-NOT-YET-BUILT",
+      "why": "no recipe yet: the v13 core that produces these bytes is under construction"
+    },
+    {
+      "id": "policy-unknown-field-rejected",
+      "blocks": [
+        "core-r",
+        "core-w"
+      ],
+      "blocked_on": "IMPL-CORE-NOT-YET-BUILT",
+      "why": "no recipe yet: the v13 core that produces these bytes is under construction"
+    },
+    {
+      "id": "presence-bit-swap-rejected",
+      "blocks": [
+        "core-r",
+        "core-w"
+      ],
+      "blocked_on": "IMPL-CORE-NOT-YET-BUILT",
+      "why": "no recipe yet: the v13 core that produces these bytes is under construction"
+    },
+    {
+      "id": "presence-flag-clear-metadata",
+      "blocks": [
+        "core-r",
+        "core-w"
+      ],
+      "blocked_on": "IMPL-CORE-NOT-YET-BUILT",
+      "why": "no recipe yet: the v13 core that produces these bytes is under construction"
+    },
+    {
+      "id": "presence-flag-set-absent-metadata",
+      "blocks": [
+        "core-r",
+        "core-w"
+      ],
+      "blocked_on": "IMPL-CORE-NOT-YET-BUILT",
+      "why": "no recipe yet: the v13 core that produces these bytes is under construction"
+    },
+    {
+      "id": "profile-framing-widths",
+      "blocks": [
+        "core-r",
+        "core-w"
+      ],
+      "blocked_on": "IMPL-CORE-NOT-YET-BUILT",
+      "why": "no recipe yet: the v13 core that produces these bytes is under construction"
+    },
+    {
+      "id": "purpose-statement-bytes",
+      "blocks": [
+        "core-r",
+        "core-w"
+      ],
+      "blocked_on": "IMPL-CORE-NOT-YET-BUILT",
+      "why": "no recipe yet: the v13 core that produces these bytes is under construction"
+    },
+    {
+      "id": "reclassify-same-payload-two-headers",
+      "blocks": [
+        "core-r",
+        "core-w"
+      ],
+      "blocked_on": "IMPL-CORE-NOT-YET-BUILT",
+      "why": "no recipe yet: the v13 core that produces these bytes is under construction"
+    },
+    {
+      "id": "reference-content-address",
+      "blocks": [
+        "core-r",
+        "core-w"
+      ],
+      "blocked_on": "IMPL-CORE-NOT-YET-BUILT",
+      "why": "no recipe yet: the v13 core that produces these bytes is under construction"
+    },
+    {
+      "id": "reference-length-and-offline",
+      "blocks": [
+        "core-r",
+        "core-w"
+      ],
+      "blocked_on": "IMPL-CORE-NOT-YET-BUILT",
+      "why": "no recipe yet: the v13 core that produces these bytes is under construction"
+    },
+    {
+      "id": "reject-binding-and-tag-both-wrong",
+      "blocks": [
+        "core-r",
+        "core-w"
+      ],
+      "blocked_on": "IMPL-CORE-NOT-YET-BUILT",
+      "why": "no recipe yet: the v13 core that produces these bytes is under construction"
+    },
+    {
+      "id": "reject-enc-invalid",
+      "blocks": [
+        "core-r",
+        "core-w"
+      ],
+      "blocked_on": "IMPL-CORE-NOT-YET-BUILT",
+      "why": "no recipe yet: the v13 core that produces these bytes is under construction"
+    },
+    {
+      "id": "reject-ephemeral-parity-flip",
+      "blocks": [
+        "core-r",
+        "core-w"
+      ],
+      "blocked_on": "IMPL-CORE-NOT-YET-BUILT",
+      "why": "no recipe yet: the v13 core that produces these bytes is under construction"
+    },
+    {
+      "id": "reject-key-access-malformed",
+      "blocks": [
+        "core-r",
+        "core-w"
+      ],
+      "blocked_on": "IMPL-CORE-NOT-YET-BUILT",
+      "why": "no recipe yet: the v13 core that produces these bytes is under construction"
+    },
+    {
+      "id": "reject-legacy-magic-l1l",
+      "blocks": [
+        "core-r",
+        "core-w"
+      ],
+      "blocked_on": "IMPL-CORE-NOT-YET-BUILT",
+      "why": "no recipe yet: the v13 core that produces these bytes is under construction"
+    },
+    {
+      "id": "reject-legacy-magic-l2l",
+      "blocks": [
+        "core-r",
+        "core-w"
+      ],
+      "blocked_on": "IMPL-CORE-NOT-YET-BUILT",
+      "why": "no recipe yet: the v13 core that produces these bytes is under construction"
+    },
+    {
+      "id": "reject-metadata-length-first",
+      "blocks": [
+        "core-r",
+        "core-w"
+      ],
+      "blocked_on": "IMPL-CORE-NOT-YET-BUILT",
+      "why": "no recipe yet: the v13 core that produces these bytes is under construction"
+    },
+    {
+      "id": "reject-policy-duplicate-key",
+      "blocks": [
+        "core-r",
+        "core-w"
+      ],
+      "blocked_on": "IMPL-CORE-NOT-YET-BUILT",
+      "why": "no recipe yet: the v13 core that produces these bytes is under construction"
+    },
+    {
+      "id": "reject-policy-length-first",
+      "blocks": [
+        "core-r",
+        "core-w"
+      ],
+      "blocked_on": "IMPL-CORE-NOT-YET-BUILT",
+      "why": "no recipe yet: the v13 core that produces these bytes is under construction"
+    },
+    {
+      "id": "reject-policy-map-order",
+      "blocks": [
+        "core-r",
+        "core-w"
+      ],
+      "blocked_on": "IMPL-CORE-NOT-YET-BUILT",
+      "why": "no recipe yet: the v13 core that produces these bytes is under construction"
+    },
+    {
+      "id": "reject-policy-nonshortest-int",
+      "blocks": [
+        "core-r",
+        "core-w"
+      ],
+      "blocked_on": "IMPL-CORE-NOT-YET-BUILT",
+      "why": "no recipe yet: the v13 core that produces these bytes is under construction"
+    },
+    {
+      "id": "reject-policy-tag-float-indef-null",
+      "blocks": [
+        "core-r",
+        "core-w"
+      ],
+      "blocked_on": "IMPL-CORE-NOT-YET-BUILT",
+      "why": "no recipe yet: the v13 core that produces these bytes is under construction"
+    },
+    {
+      "id": "reject-policy-uppercase-fqn",
+      "blocks": [
+        "core-r",
+        "core-w"
+      ],
+      "blocked_on": "IMPL-CORE-NOT-YET-BUILT",
+      "why": "no recipe yet: the v13 core that produces these bytes is under construction"
+    },
+    {
+      "id": "reject-reserved-binding-config-bit-6",
+      "blocks": [
+        "core-r",
+        "core-w"
+      ],
+      "blocked_on": "IMPL-CORE-NOT-YET-BUILT",
+      "why": "no recipe yet: the v13 core that produces these bytes is under construction"
+    },
+    {
+      "id": "reject-reserved-binding-config-bit-7",
+      "blocks": [
+        "core-r",
+        "core-w"
+      ],
+      "blocked_on": "IMPL-CORE-NOT-YET-BUILT",
+      "why": "no recipe yet: the v13 core that produces these bytes is under construction"
+    },
+    {
+      "id": "reject-suite-1-unimplemented",
+      "blocks": [
+        "core-r",
+        "core-w"
+      ],
+      "blocked_on": "IMPL-CORE-NOT-YET-BUILT",
+      "why": "no recipe yet: the v13 core that produces these bytes is under construction"
+    },
+    {
+      "id": "reject-suite-3-reserved",
+      "blocks": [
+        "core-r",
+        "core-w"
+      ],
+      "blocked_on": "IMPL-CORE-NOT-YET-BUILT",
+      "why": "no recipe yet: the v13 core that produces these bytes is under construction"
+    },
+    {
+      "id": "reject-trailing-data",
+      "blocks": [
+        "core-r",
+        "core-w"
+      ],
+      "blocked_on": "IMPL-CORE-NOT-YET-BUILT",
+      "why": "no recipe yet: the v13 core that produces these bytes is under construction"
+    },
+    {
+      "id": "reject-truncated-object",
+      "blocks": [
+        "core-r",
+        "core-w"
+      ],
+      "blocked_on": "IMPL-CORE-NOT-YET-BUILT",
+      "why": "no recipe yet: the v13 core that produces these bytes is under construction"
+    },
+    {
+      "id": "reject-unresolvable-locator-reference",
+      "blocks": [
+        "core-r",
+        "core-w"
+      ],
+      "blocked_on": "IMPL-CORE-NOT-YET-BUILT",
+      "why": "no recipe yet: the v13 core that produces these bytes is under construction"
+    },
+    {
+      "id": "sealed-key-access-under-scheme-none",
+      "blocks": [
+        "core-r",
+        "core-w"
+      ],
+      "blocked_on": "IMPL-CORE-NOT-YET-BUILT",
+      "why": "no recipe yet: the v13 core that produces these bytes is under construction"
+    },
+    {
+      "id": "sealed-policy-nondeterministic-inside",
+      "blocks": [
+        "core-r",
+        "core-w"
+      ],
+      "blocked_on": "IMPL-CORE-NOT-YET-BUILT",
+      "why": "no recipe yet: the v13 core that produces these bytes is under construction"
+    },
+    {
+      "id": "sealed-section-minimum-length",
+      "blocks": [
+        "core-r",
+        "core-w"
+      ],
+      "blocked_on": "IMPL-CORE-NOT-YET-BUILT",
+      "why": "no recipe yet: the v13 core that produces these bytes is under construction"
+    },
+    {
+      "id": "sealed-section-parameters",
+      "blocks": [
+        "core-r",
+        "core-w"
+      ],
+      "blocked_on": "IMPL-CORE-NOT-YET-BUILT",
+      "why": "no recipe yet: the v13 core that produces these bytes is under construction"
+    },
+    {
+      "id": "sealed-section-rewrite-refused",
+      "blocks": [
+        "core-r",
+        "core-w"
+      ],
+      "blocked_on": "IMPL-CORE-NOT-YET-BUILT",
+      "why": "no recipe yet: the v13 core that produces these bytes is under construction"
+    },
+    {
+      "id": "section-descriptor-registry",
+      "blocks": [
+        "core-r",
+        "core-w"
+      ],
+      "blocked_on": "IMPL-CORE-NOT-YET-BUILT",
+      "why": "no recipe yet: the v13 core that produces these bytes is under construction"
+    },
+    {
+      "id": "section-length-bounds",
+      "blocks": [
+        "core-r",
+        "core-w"
+      ],
+      "blocked_on": "IMPL-CORE-NOT-YET-BUILT",
+      "why": "no recipe yet: the v13 core that produces these bytes is under construction"
+    },
+    {
+      "id": "standard-has-no-wire-iv",
+      "blocks": [
+        "core-r",
+        "core-w"
+      ],
+      "blocked_on": "IMPL-CORE-NOT-YET-BUILT",
+      "why": "no recipe yet: the v13 core that produces these bytes is under construction"
+    },
+    {
+      "id": "subkeys-distinct",
+      "blocks": [
+        "core-r",
+        "core-w"
+      ],
+      "blocked_on": "IMPL-CORE-NOT-YET-BUILT",
+      "why": "no recipe yet: the v13 core that produces these bytes is under construction"
+    },
+    {
+      "id": "suite-selector-flip-fails-closed",
+      "blocks": [
+        "core-r",
+        "core-w"
+      ],
+      "blocked_on": "IMPL-CORE-NOT-YET-BUILT",
+      "why": "no recipe yet: the v13 core that produces these bytes is under construction"
+    },
+    {
+      "id": "three-sections-distinct-keys",
+      "blocks": [
+        "core-r",
+        "core-w"
+      ],
+      "blocked_on": "IMPL-CORE-NOT-YET-BUILT",
+      "why": "no recipe yet: the v13 core that produces these bytes is under construction"
+    },
+    {
+      "id": "unregistered-profile-rejection",
+      "blocks": [
+        "core-r",
+        "core-w"
+      ],
+      "blocked_on": "IMPL-CORE-NOT-YET-BUILT",
+      "why": "no recipe yet: the v13 core that produces these bytes is under construction"
+    },
+    {
+      "id": "untrusted-ingest-requires-signature",
+      "blocks": [
+        "core-r",
+        "core-w"
+      ],
+      "blocked_on": "IMPL-CORE-NOT-YET-BUILT",
+      "why": "no recipe yet: the v13 core that produces these bytes is under construction"
+    },
+    {
+      "id": "writer-signature-framing",
+      "blocks": [
+        "core-r",
+        "core-w"
+      ],
+      "blocked_on": "IMPL-CORE-NOT-YET-BUILT",
+      "why": "no recipe yet: the v13 core that produces these bytes is under construction"
+    },
+    {
+      "id": "writer-signature-low-s",
+      "blocks": [
+        "core-r",
+        "core-w"
+      ],
+      "blocked_on": "IMPL-CORE-NOT-YET-BUILT",
+      "why": "no recipe yet: the v13 core that produces these bytes is under construction"
+    },
+    {
+      "id": "writer-signature-object-unique",
+      "blocks": [
+        "core-r",
+        "core-w"
+      ],
+      "blocked_on": "IMPL-CORE-NOT-YET-BUILT",
+      "why": "no recipe yet: the v13 core that produces these bytes is under construction"
+    },
+    {
+      "id": "writer-signature-payload-substituted",
+      "blocks": [
+        "core-r",
+        "core-w"
+      ],
+      "blocked_on": "IMPL-CORE-NOT-YET-BUILT",
+      "why": "no recipe yet: the v13 core that produces these bytes is under construction"
+    },
+    {
+      "id": "writer-signature-present-must-verify",
+      "blocks": [
+        "core-r",
+        "core-w"
+      ],
+      "blocked_on": "IMPL-CORE-NOT-YET-BUILT",
+      "why": "no recipe yet: the v13 core that produces these bytes is under construction"
+    },
+    {
+      "id": "zero-length-payload",
+      "blocks": [
+        "core-r",
+        "core-w"
+      ],
+      "blocked_on": "IMPL-CORE-NOT-YET-BUILT",
+      "why": "no recipe yet: the v13 core that produces these bytes is under construction"
+    }
+  ],
+  "behavioural": [
+    {
+      "id": "CONF-7",
+      "why": "no byte vector can pin this: it is a write-side state machine, an API contract or a deployment constraint (§12.3)",
+      "asserted_by": "cross-container DEK reuse harness"
+    },
+    {
+      "id": "ANG-18",
+      "why": "no byte vector can pin this: it is a write-side state machine, an API contract or a deployment constraint (§12.3)",
+      "asserted_by": "cross-container DEK reuse harness"
+    },
+    {
+      "id": "CONF-8",
+      "why": "no byte vector can pin this: it is a write-side state machine, an API contract or a deployment constraint (§12.3)",
+      "asserted_by": "instrumented durable-store ordering harness"
+    },
+    {
+      "id": "SN-30",
+      "why": "no byte vector can pin this: it is a write-side state machine, an API contract or a deployment constraint (§12.3)",
+      "asserted_by": "instrumented durable-store ordering harness"
+    },
+    {
+      "id": "SN-36",
+      "why": "no byte vector can pin this: it is a write-side state machine, an API contract or a deployment constraint (§12.3)",
+      "asserted_by": "instrumented durable-store ordering harness"
+    },
+    {
+      "id": "ANG-17",
+      "why": "no byte vector can pin this: it is a write-side state machine, an API contract or a deployment constraint (§12.3)",
+      "asserted_by": "instrumented durable-store ordering harness"
+    },
+    {
+      "id": "CONF-9",
+      "why": "no byte vector can pin this: it is a write-side state machine, an API contract or a deployment constraint (§12.3)",
+      "asserted_by": "allocator range-growth harness"
+    },
+    {
+      "id": "ANG-16",
+      "why": "no byte vector can pin this: it is a write-side state machine, an API contract or a deployment constraint (§12.3)",
+      "asserted_by": "allocator range-growth harness"
+    },
+    {
+      "id": "KS-14",
+      "why": "no byte vector can pin this: it is a write-side state machine, an API contract or a deployment constraint (§12.3)",
+      "asserted_by": "API-surface review gate: no accessor returns the ephemeral scalar; Seal rejects a malformed recipient key"
+    },
+    {
+      "id": "KS-16",
+      "why": "no byte vector can pin this: it is a write-side state machine, an API contract or a deployment constraint (§12.3)",
+      "asserted_by": "API-surface review gate: no accessor returns the ephemeral scalar; Seal rejects a malformed recipient key"
+    },
+    {
+      "id": "KS-21",
+      "why": "no byte vector can pin this: it is a write-side state machine, an API contract or a deployment constraint (§12.3)",
+      "asserted_by": "static gate: the only Export call sites are the seven registered labels at L = 32, and the only second-stage expansions are rows 8 and 9"
+    },
+    {
+      "id": "KS-22",
+      "why": "no byte vector can pin this: it is a write-side state machine, an API contract or a deployment constraint (§12.3)",
+      "asserted_by": "documented API-contract review gate, one assertion per id"
+    },
+    {
+      "id": "PB-28",
+      "why": "no byte vector can pin this: it is a write-side state machine, an API contract or a deployment constraint (§12.3)",
+      "asserted_by": "documented API-contract review gate, one assertion per id"
+    },
+    {
+      "id": "PB-33",
+      "why": "no byte vector can pin this: it is a write-side state machine, an API contract or a deployment constraint (§12.3)",
+      "asserted_by": "documented API-contract review gate, one assertion per id"
+    },
+    {
+      "id": "PB-34",
+      "why": "no byte vector can pin this: it is a write-side state machine, an API contract or a deployment constraint (§12.3)",
+      "asserted_by": "documented API-contract review gate, one assertion per id"
+    },
+    {
+      "id": "OF-33",
+      "why": "no byte vector can pin this: it is a write-side state machine, an API contract or a deployment constraint (§12.3)",
+      "asserted_by": "documented API-contract review gate, one assertion per id"
+    },
+    {
+      "id": "SN-16",
+      "why": "no byte vector can pin this: it is a write-side state machine, an API contract or a deployment constraint (§12.3)",
+      "asserted_by": "documented API-contract review gate, one assertion per id"
+    },
+    {
+      "id": "SN-33",
+      "why": "no byte vector can pin this: it is a write-side state machine, an API contract or a deployment constraint (§12.3)",
+      "asserted_by": "documented API-contract review gate, one assertion per id"
+    },
+    {
+      "id": "SN-40",
+      "why": "no byte vector can pin this: it is a write-side state machine, an API contract or a deployment constraint (§12.3)",
+      "asserted_by": "documented API-contract review gate, one assertion per id"
+    },
+    {
+      "id": "SN-41",
+      "why": "no byte vector can pin this: it is a write-side state machine, an API contract or a deployment constraint (§12.3)",
+      "asserted_by": "documented API-contract review gate, one assertion per id"
+    },
+    {
+      "id": "ANG-29b",
+      "why": "no byte vector can pin this: it is a write-side state machine, an API contract or a deployment constraint (§12.3)",
+      "asserted_by": "documented API-contract review gate, one assertion per id"
+    },
+    {
+      "id": "SN-38",
+      "why": "no byte vector can pin this: it is a write-side state machine, an API contract or a deployment constraint (§12.3)",
+      "asserted_by": "instrumented block-counter harness: the running total advances per frame and rotation fires at the bound, with a scaled-down test ceiling"
+    },
+    {
+      "id": "PB-8",
+      "why": "no byte vector can pin this: it is a write-side state machine, an API contract or a deployment constraint (§12.3)",
+      "asserted_by": "timing-variance harness (dudect-style) over the comparison, plus a static gate forbidding early-exit compare. The residual JavaScript timing exposure is recorded here, not claimed away (PB-8)"
+    },
+    {
+      "id": "PB-16",
+      "why": "no byte vector can pin this: it is a write-side state machine, an API contract or a deployment constraint (§12.3)",
+      "asserted_by": "timing-variance harness (dudect-style) over the comparison, plus a static gate forbidding early-exit compare. The residual JavaScript timing exposure is recorded here, not claimed away (PB-8)"
+    },
+    {
+      "id": "ANG-25",
+      "why": "no byte vector can pin this: it is a write-side state machine, an API contract or a deployment constraint (§12.3)",
+      "asserted_by": "timing-variance harness (dudect-style) over the comparison, plus a static gate forbidding early-exit compare. The residual JavaScript timing exposure is recorded here, not claimed away (PB-8)"
+    },
+    {
+      "id": "ANG-27",
+      "why": "no byte vector can pin this: it is a write-side state machine, an API contract or a deployment constraint (§12.3)",
+      "asserted_by": "short-tag mediator-attestation gate: refusal is observed, and a configuration default is observed not to satisfy it"
+    },
+    {
+      "id": "ANG-27b",
+      "why": "no byte vector can pin this: it is a write-side state machine, an API contract or a deployment constraint (§12.3)",
+      "asserted_by": "failed-verification budget harness, including the across-restart statement"
+    },
+    {
+      "id": "ANG-28b",
+      "why": "no byte vector can pin this: it is a write-side state machine, an API contract or a deployment constraint (§12.3)",
+      "asserted_by": "audit-output gate: preconditions 1 and 4 are reproduced verbatim and never reported as verified"
+    },
+    {
+      "id": "OF-28b",
+      "why": "no byte vector can pin this: it is a write-side state machine, an API contract or a deployment constraint (§12.3)",
+      "asserted_by": "API-naming gate: no verification result is exposed as Verified / Authentic / Trusted without the header-only qualification"
+    },
+    {
+      "id": "KS-30",
+      "why": "no byte vector can pin this: it is a write-side state machine, an API contract or a deployment constraint (§12.3)",
+      "asserted_by": "out of scope for this suite (§12.10). Recorded so the ids are not silently unmapped; they are obligations on deliverable G27 and MUST appear in its suite"
+    },
+    {
+      "id": "KS-31",
+      "why": "no byte vector can pin this: it is a write-side state machine, an API contract or a deployment constraint (§12.3)",
+      "asserted_by": "out of scope for this suite (§12.10). Recorded so the ids are not silently unmapped; they are obligations on deliverable G27 and MUST appear in its suite"
+    },
+    {
+      "id": "KS-32",
+      "why": "no byte vector can pin this: it is a write-side state machine, an API contract or a deployment constraint (§12.3)",
+      "asserted_by": "out of scope for this suite (§12.10). Recorded so the ids are not silently unmapped; they are obligations on deliverable G27 and MUST appear in its suite"
+    }
+  ]
+}

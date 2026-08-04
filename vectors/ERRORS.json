@@ -1,0 +1,419 @@
+{
+  "schema": "btdf-errors/1",
+  "format": "BTDFv13",
+  "source": "SPEC-v13.md §13 — this file is a mirror; where it and §13 disagree, §13 wins",
+  "note": "CONF-45: every token here MUST be raised by at least one vector in MANIFEST.vectors, or appear in MANIFEST.behavioural with the assertion that raises it. A token raised by nothing is an untested rejection path and is a suite defect.",
+  "of40_precedence": [
+    {
+      "rank": 1,
+      "tokens": [
+        "ErrLegacyFormatUnsupported",
+        "ErrNotBinaryTDF"
+      ]
+    },
+    {
+      "rank": 2,
+      "tokens": [
+        "ErrTruncated"
+      ]
+    },
+    {
+      "rank": 3,
+      "tokens": [
+        "ErrReservedBitSet"
+      ]
+    },
+    {
+      "rank": 4,
+      "tokens": [
+        "ErrUnregisteredProfile",
+        "ErrUnsupportedSuite",
+        "ErrUnsupportedCipher",
+        "ErrUnsupportedAllocation",
+        "ErrUnregisteredAtomProfile"
+      ]
+    },
+    {
+      "rank": 5,
+      "tokens": [
+        "ErrUnsupportedLocatorScheme",
+        "ErrUnsupportedKeyIDClass",
+        "ErrInvalidLocator"
+      ]
+    },
+    {
+      "rank": 6,
+      "tokens": [
+        "ErrUnsupportedDisposition",
+        "ErrUnsupportedEncoding"
+      ]
+    },
+    {
+      "rank": 7,
+      "tokens": [
+        "ErrTrailingData"
+      ]
+    },
+    {
+      "rank": 8,
+      "tokens": [
+        "ErrUnsupportedCBORItem",
+        "ErrNonDeterministicCBOR",
+        "ErrDuplicateMapKey",
+        "ErrUnknownPolicyField",
+        "ErrUnsupportedAttributeRule",
+        "ErrPolicyStringCharset",
+        "ErrPolicyMalformed",
+        "ErrKeyAccessMalformed"
+      ]
+    },
+    {
+      "rank": 9,
+      "tokens": [
+        "ErrSignatureMalleable",
+        "ErrSignatureInvalid"
+      ]
+    },
+    {
+      "rank": 10,
+      "tokens": [
+        "ErrPolicyBindingMismatch"
+      ]
+    },
+    {
+      "rank": 11,
+      "tokens": [
+        "ErrFraming",
+        "ErrInvalidFrameCounter"
+      ]
+    },
+    {
+      "rank": 12,
+      "tokens": [
+        "ErrIntegrity",
+        "ErrAtomIntegrity"
+      ]
+    }
+  ],
+  "count": 72,
+  "tokens": [
+    {
+      "token": "ErrLegacyFormatUnsupported",
+      "raised_when": "probe classified the input as PROTECTED-BUT-UNSUPPORTED (OF-4)",
+      "of40_precedence": 1
+    },
+    {
+      "token": "ErrNotBinaryTDF",
+      "raised_when": "the three magic bytes are not 4C 31 4D and the input is not a known legacy magic",
+      "of40_precedence": 1
+    },
+    {
+      "token": "ErrTruncated",
+      "raised_when": "a declared length exceeds the bytes remaining in a header field (OF-11)",
+      "of40_precedence": 2
+    },
+    {
+      "token": "ErrTrailingData",
+      "raised_when": "bytes remain after the declared payload, after a bundle header, **after an angstrom container header**, or after a top-level CBOR item",
+      "of40_precedence": 7
+    },
+    {
+      "token": "ErrReservedBitSet",
+      "raised_when": "any reserved bit is set (OF-32)",
+      "of40_precedence": 3
+    },
+    {
+      "token": "ErrUnsupportedSuite",
+      "raised_when": "binding-config bits 2–0 name a suite this reader does not implement (KS-2). MUST name the suite",
+      "of40_precedence": 4
+    },
+    {
+      "token": "ErrUnregisteredProfile",
+      "raised_when": "payload config byte not in §2.4.1 (OF-14)",
+      "of40_precedence": 4
+    },
+    {
+      "token": "ErrUnsupportedLocatorScheme",
+      "raised_when": "locator scheme nibble 0x3–0xF",
+      "of40_precedence": 5
+    },
+    {
+      "token": "ErrUnsupportedKeyIDClass",
+      "raised_when": "locator key-id class nibble 0x4–0xF",
+      "of40_precedence": 5
+    },
+    {
+      "token": "ErrInvalidLocator",
+      "raised_when": "OF-18 or OF-19 violated",
+      "of40_precedence": 5
+    },
+    {
+      "token": "ErrMultipleKeyAuthorities",
+      "raised_when": "creation attempted where a policy's attributes span more than one authority (OF-35)"
+    },
+    {
+      "token": "ErrUnsupportedDisposition",
+      "raised_when": "descriptor high nibble not registered for that section's position (PB-6, PB-12)",
+      "of40_precedence": 6
+    },
+    {
+      "token": "ErrUnsupportedEncoding",
+      "raised_when": "descriptor low nibble unregistered (OF-22)",
+      "of40_precedence": 6
+    },
+    {
+      "token": "ErrSectionTooLarge",
+      "raised_when": "a section body would exceed 65535 bytes (OF-23)"
+    },
+    {
+      "token": "ErrSealedSectionImmutable",
+      "raised_when": "in-place rewrite of a sealed section attempted (KS-26)"
+    },
+    {
+      "token": "ErrPolicyBindingMismatch",
+      "raised_when": "the 16-byte tag does not match, **or** a received policy is not in normalized form (PB-9, PB-29)",
+      "of40_precedence": 10
+    },
+    {
+      "token": "ErrIntegrity",
+      "raised_when": "an AEAD tag failed — payload, frame, or sealed section",
+      "of40_precedence": 12
+    },
+    {
+      "token": "ErrAtomIntegrity",
+      "raised_when": "an atom's truncated tag failed (angstrom-32/-64/-96)",
+      "of40_precedence": 12
+    },
+    {
+      "token": "ErrFraming",
+      "raised_when": "length < W+T / < T, exceeds remaining input or the configured maximum, or a plaintext exceeds SN-37",
+      "of40_precedence": 11
+    },
+    {
+      "token": "ErrInvalidFrameCounter",
+      "raised_when": "counter is 0 or above the profile ceiling (SN-12, SN-13)",
+      "of40_precedence": 11
+    },
+    {
+      "token": "ErrCollectionTruncated",
+      "raised_when": "a terminated collection ended with no verified final frame (SN-23)"
+    },
+    {
+      "token": "ErrStreamExhausted",
+      "raised_when": "seal attempted at or past the ceiling, or past SN-38's data bound"
+    },
+    {
+      "token": "ErrCollectionUnresumable",
+      "raised_when": "durable high-water record absent, unreadable, or 0 (SN-31)"
+    },
+    {
+      "token": "ErrKeyFailureState",
+      "raised_when": "counter reuse possible under this key; **permanent, survives restart** (SN-35)"
+    },
+    {
+      "token": "ErrNonDeterministicCBOR",
+      "raised_when": "map ordering or shortest-form violation (PB-26)",
+      "of40_precedence": 8
+    },
+    {
+      "token": "ErrDuplicateMapKey",
+      "raised_when": "two equal encoded map keys",
+      "of40_precedence": 8
+    },
+    {
+      "token": "ErrUnsupportedCBORItem",
+      "raised_when": "tag, float, simple value, indefinite length, or reserved additional-information",
+      "of40_precedence": 8
+    },
+    {
+      "token": "ErrUnknownPolicyField",
+      "raised_when": "an unrecognized integer key in a policy or descriptor structure (PB-22)",
+      "of40_precedence": 8
+    },
+    {
+      "token": "ErrUnsupportedAttributeRule",
+      "raised_when": "rule key 3 absent, 0, or outside 1–3 (PB-17)",
+      "of40_precedence": 8
+    },
+    {
+      "token": "ErrPolicyStringCharset",
+      "raised_when": "a policy string contains a byte outside §6.2's set",
+      "of40_precedence": 8
+    },
+    {
+      "token": "ErrPolicyMalformed",
+      "raised_when": "bounds violation, zero namespaces/attributes/values, rule 3 without key 4, key 4 without rule 3, key 2 ⊄ key 4, or a reference body ≠ 32 bytes",
+      "of40_precedence": 8
+    },
+    {
+      "token": "ErrUnresolvedReference",
+      "raised_when": "a locator reference cannot be resolved offline (OF-20)"
+    },
+    {
+      "token": "ErrPolicyReferenceUnresolvable",
+      "raised_when": "a section reference cannot be resolved offline"
+    },
+    {
+      "token": "ErrPolicyReferenceMismatch",
+      "raised_when": "the resolved value's SHA-256 ≠ the 32-byte reference body (PB-16)"
+    },
+    {
+      "token": "ErrUnsupportedSignerClass",
+      "raised_when": "writer-signature signer class 0x02–0xFF"
+    },
+    {
+      "token": "ErrSignatureMalleable",
+      "raised_when": "ECDSA signature is DER-encoded or high-S (OF-28)",
+      "of40_precedence": 9
+    },
+    {
+      "token": "ErrSignatureInvalid",
+      "raised_when": "the writer signature does not verify",
+      "of40_precedence": 9
+    },
+    {
+      "token": "ErrWriterSignatureRequired",
+      "raised_when": "an untrusted-ingest path received an unsigned object (OF-29)"
+    },
+    {
+      "token": "ErrAtomContainerMissing",
+      "raised_when": "atom presented without a resolvable container context (ANG-1)"
+    },
+    {
+      "token": "ErrUnregisteredAtomProfile",
+      "raised_when": "profile word outside the 112 registered patterns, or a registered-fields combination ANG-5/ANG-5b forbid (ANG-3)",
+      "of40_precedence": 4
+    },
+    {
+      "token": "ErrUnsupportedAllocation",
+      "raised_when": "PERMUTED_ALLOC = 1 (ANG-4)",
+      "of40_precedence": 4
+    },
+    {
+      "token": "ErrUnsupportedCipher",
+      "raised_when": "angstrom CIPHER ≠ 0 (ANG-23, CONF-5)",
+      "of40_precedence": 4
+    },
+    {
+      "token": "ErrAtomIdentifierNonCanonical",
+      "raised_when": "base64-int with a leading A (ANG-10)"
+    },
+    {
+      "token": "ErrAtomIdentifierRange",
+      "raised_when": "identifier > 6 chars, or decoding to 0 or ≥ 2³²"
+    },
+    {
+      "token": "ErrAtomValueReserved",
+      "raised_when": "binary identifier / KID / IV equal to 0 (ANG-15)"
+    },
+    {
+      "token": "ErrAtomBodyNonCanonical",
+      "raised_when": "= present, non-zero trailing bits, or length ≡ 1 (mod 4) (ANG-11)"
+    },
+    {
+      "token": "ErrAtomScanBound",
+      "raised_when": "identifier delimiter not found inside its 7-byte window (ANG-12)"
+    },
+    {
+      "token": "ErrAtomTooLarge",
+      "raised_when": "ciphertext over the profile ceiling (ANG-26)"
+    },
+    {
+      "token": "ErrAtomSpaceExhausted",
+      "raised_when": "class counter range exhausted (ANG-19)"
+    },
+    {
+      "token": "ErrAtomTooSmall",
+      "raised_when": "atom plaintext below the 4-byte floor, or a string shape whose decoded P is < 4 or negative (ANG-26a)"
+    },
+    {
+      "token": "ErrKeyAccessMalformed",
+      "raised_when": "key-access array outside 1..8 entries, a duplicate triple, a key-id width mismatch, or an unregistered key (PB-35)",
+      "of40_precedence": 8
+    },
+    {
+      "token": "ErrZeroAuthRefused",
+      "raised_when": "zero-auth requested without the writer-side preconditions attested (ANG-28)"
+    },
+    {
+      "token": "ErrZeroAuthUnverifiedContainer",
+      "raised_when": "a zero-auth atom was presented without a verified container-header signature (ANG-28b)"
+    },
+    {
+      "token": "ErrZeroAuthNotPermitted",
+      "raised_when": "a zero-auth context met by a reader not explicitly configured to permit it (ANG-35)"
+    },
+    {
+      "token": "ErrShortTagUnmediated",
+      "raised_when": "angstrom-32 or angstrom-64 requested without the mediator attestation (ANG-27)"
+    },
+    {
+      "token": "ErrShortTagBudgetExhausted",
+      "raised_when": "the per-class-key failed-verification budget is spent (ANG-27b)"
+    },
+    {
+      "token": "ErrMarshalNotByteIdentical",
+      "raised_when": "parse → marshal did not reproduce the input bytes (OF-12, CONF-47)"
+    },
+    {
+      "token": "ErrBareNoSidecar",
+      "raised_when": "seal attempted without a resolved, verified sidecar (BARE-10)"
+    },
+    {
+      "token": "ErrBareSidecarUnresolvable",
+      "raised_when": "writer could not resolve its own sidecar (BARE-13)"
+    },
+    {
+      "token": "ErrBareColumnMismatch",
+      "raised_when": "descriptor column_id ≠ the column being read (BARE-16)"
+    },
+    {
+      "token": "ErrBareNoAttestation",
+      "raised_when": "attestation absent, empty, or SDK-generated (BARE-8)"
+    },
+    {
+      "token": "ErrBareDomainRefused",
+      "raised_when": "domain not in the registry (BARE-27)"
+    },
+    {
+      "token": "ErrBareDomainTooSmall",
+      "raised_when": "radix^length < 10⁶ (BARE-24)"
+    },
+    {
+      "token": "ErrBareDomainNotExactPower",
+      "raised_when": "domain size ≠ radix^length (BARE-26)"
+    },
+    {
+      "token": "ErrBareFF3Rejected",
+      "raised_when": "algorithm is 2 or 3 (BARE-17)"
+    },
+    {
+      "token": "ErrBareUnsupportedAlgorithm",
+      "raised_when": "algorithm is any other non-1 value"
+    },
+    {
+      "token": "ErrBareUnsupportedDescriptor",
+      "raised_when": "desc_version ≠ 1"
+    },
+    {
+      "token": "ErrBareTweakModeUnset",
+      "raised_when": "tweak_mode absent (BARE-19)"
+    },
+    {
+      "token": "ErrBareTweakUnavailable",
+      "raised_when": "mode 1, tweak_ref field not obtainable (BARE-21)"
+    },
+    {
+      "token": "ErrBareNotInDomain",
+      "raised_when": "non-NULL value outside the declared domain (BARE-39)"
+    },
+    {
+      "token": "ErrBarePrivateDomainUnattested",
+      "raised_when": "private-use id without the §11.6 attestation (BARE-30)"
+    },
+    {
+      "token": "ErrBareFIPSClaimRefused",
+      "raised_when": "caller requested a FIPS-mode assertion over the bare profile (BARE-43)"
+    }
+  ]
+}

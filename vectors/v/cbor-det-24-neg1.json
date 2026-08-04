@@ -1,0 +1,47 @@
+{
+  "schema": "btdf-vector/1",
+  "id": "cbor-det-24-neg1",
+  "kind": "encode",
+  "description": "A CBOR map carrying both key 24 and key -1, authored out of order, encodes under RFC 8949 §4.2.1 bytewise ordering; the §4.2.3 length-first encoding of the same logical value is refused.",
+  "classes": [
+    "core-r",
+    "core-w"
+  ],
+  "covers": [
+    "CONF-3",
+    "CONF-25",
+    "PB-26"
+  ],
+  "input": {
+    "model": {
+      "map": [
+        [
+          {
+            "int": -1
+          },
+          {
+            "text": "b"
+          }
+        ],
+        [
+          {
+            "int": 24
+          },
+          {
+            "text": "a"
+          }
+        ]
+      ]
+    }
+  },
+  "expect": {
+    "cbor_hex": "a218186161206162",
+    "reject_hex": [
+      {
+        "hex": "a220616218186161",
+        "why": "RFC 8949 §4.2.3 length-first ordering: key -1 (1 byte, 0x20) sorted before key 24 (2 bytes, 0x1818). This is the rule libraries commonly ship under the name \"canonical\", and it is not the rule v13 uses."
+      }
+    ]
+  },
+  "notes": "Keys 24 and -1 are the smallest pair on which §4.2.1 and §4.2.3 disagree: 24 encodes to 0x1818 and -1 to 0x20, so bytewise puts 24 first and length-first puts -1 first. An implementation that calls its library's \"canonical\" encoder passes every other vector in this suite while minting objects every conforming reader rejects. Minted against a synthetic map, since the v13 policy schema cannot express one."
+}
