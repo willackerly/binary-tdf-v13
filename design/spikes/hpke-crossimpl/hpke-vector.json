@@ -1,0 +1,12 @@
+{
+  "enc": "040655e50915df897ec897caef1ae2c5fb3c9b39c9dfbd62195beb7f7f3c2d458e34af93c16fbfd9f567ea715f8b9ba6b955385045dd9028d038498d4cfdf1f665",
+  "exports": {
+    "nanotdf:v13:aead-key": "1581ef1ac73ca6e839827ba14a144955ab779aac888d3df9bcdc6a3f2dccd9bf",
+    "nanotdf:v13:policy-binding": "bd8a2875cd8190fa3decd540ff8a4d888efc3d2c214347143e8a0d97e3830c9f",
+    "nanotdf:v13:policy-key": "7bec076b8d3568c824a3b08147ae9d0aebb05e8a1092178c66ef01d4684e9cfa"
+  },
+  "info": "425444467631337b706f6c6963792073656374696f6e2072617720776972652062797465737d",
+  "note": "HPKE base mode, export-only (aead_id 0xFFFF), DHKEM(P-256, HKDF-SHA256) kem_id 0x0010, kdf_id 0x0001",
+  "recipientPrivate": "7942b7711028091b78736e3d1399324fb6fa43da196af334f68268069dca3a10",
+  "recipientPublic": "04e3e739224c0c6552cca8e53677f5cf94d404b725ef8b60222d03d4dc955675034d2468df4201d78f6020f5aaed328ac2df1d5a34b6fdc8f2339c6dc136bca92b"
+}

@@ -1,0 +1,10 @@
+enc (KEM encapsulation) on the wire from HPKE: 65 B
+compressed for OUR framing layer:              33 B   (saving 32 B)
+K_payload 8615616bafac1241…
+K_policy  eb3ec87c4e83ecb8…
+K_bind    eeb588ee59824029…
+
+compress -> decompress reproduces enc exactly: OK
+sender/recipient subkeys agree:               true
+three subkeys are distinct:                   true
+tampered policy in info yields a DIFFERENT key: true  <- zero-byte policy binding

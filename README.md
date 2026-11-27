@@ -22,6 +22,7 @@ documents, and it is worth reporting as one.
 | [`SPEC-v13.md`](SPEC-v13.md) | the normative wire specification |
 | [`DECISIONS.md`](DECISIONS.md) | the ratified decisions that **bind** the spec |
 | [`vectors/`](vectors/) | the conformance suite — data, in no language |
+| [`design/`](design/) | design rationale and runnable spikes; non-normative |
 
 **`DECISIONS.md` wins.** Where a decision and the specification prose disagree,
 the decision is authoritative and the prose is stale.
@@ -63,9 +64,11 @@ Read in this order:
    whole suite without reading a line of anyone's implementation. If it ever
    cannot, that is a bug in `FORMAT.md` (SPEC-v13 CONF-10).
 
-Suites **0 (P-256)** and **1 (P-384)** are both mandatory to implement. Suite 2
-(ML-KEM hybrid) is **not adopted**, and an implementation MUST NOT represent it
-as FIPS-enforced.
+Suite **0 (P-256)** is mandatory to implement. Suite 1 (P-384) is reserved in
+this revision — not emitted, and rejected by name — and is intended to become
+mandatory to implement once its conformance vectors are published. Suite 2
+(ML-KEM hybrid) is reserved and **not adopted**; an implementation MUST NOT
+represent it as FIPS-enforced.
 
 ## Reporting a defect
 
@@ -81,10 +84,8 @@ useful reports, in order:
 
 ## Governance and provenance
 
-The format was designed and first implemented as a standalone body of work; that
-implementation's history, authorship, and its research packet — the defect
-register, measurements, prior-art survey and red-team record — remain with the
-originating project, which the specification cites.
+The format was designed and first implemented as a standalone body of work; its
+design rationale is published under [`design/`](design/).
 
 **Maintenance and design authority for v13 now sit with the TDFLite project**,
 which implements it, maintains this specification, and owns the conformance

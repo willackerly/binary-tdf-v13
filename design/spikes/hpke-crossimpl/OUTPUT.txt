@@ -1,0 +1,5 @@
+PASS  nanotdf:v13:aead-key
+PASS  nanotdf:v13:policy-binding
+PASS  nanotdf:v13:policy-key
+
+3 passed, 0 failed — WebCrypto recipient reproduces Go stdlib HPKE: true

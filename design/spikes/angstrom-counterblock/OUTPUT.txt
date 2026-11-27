@@ -1,0 +1,17 @@
+atom 7 plaintext: "atom seven sample text: lorem ipsum!"  (36 B, 3 AES blocks)
+atom 8 plaintext: "atom eight sample text: dolor sit am"  (36 B)
+
+NAIVE  (value in LOW bits)
+  counter(atom 7) = 00000000000000000000000000000007
+  counter(atom 8) = 00000000000000000000000000000008
+  XOR-of-plaintexts recovered from ciphertext alone: true   <<<< KEYSTREAM REUSE
+  recovered bytes: "\x04T\x1b\bX\x11SG\x04\x1bR\x16\fM\x19\x1c\x16U\x19D"
+
+CORRECT(value in HIGH bits)
+  counter(atom 7) = 00000007000000000000000000000000
+  counter(atom 8) = 00000008000000000000000000000000
+  XOR-of-plaintexts recovered from ciphertext alone: false
+
+Under the naive counter, atom V+1's keystream begins at block V+1 —
+which is atom V's SECOND block. Every atom over 16 B leaks, silently,
+with no tag to catch it. The gap under the correct construction is 2^96 blocks.
