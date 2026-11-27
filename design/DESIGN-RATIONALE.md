@@ -1343,7 +1343,8 @@ covers the address.
 
 ### 1.7 Angstrom: per-value encryption
 
-Angstrom seals individual values of 4 to 65,536 bytes inside a container that
+Angstrom seals individual values of 4 to 65,536 bytes (less under the two
+short-tag profiles) inside a container that
 someone else framed. An atom carries only an identifier, ciphertext and
 (optionally) a short tag; everything else is carried once in a container header.
 That budget shapes every choice in this section.
@@ -1481,8 +1482,9 @@ initial counter block and 32-bit incrementing function.
 #### 1.7.7 Short tags come with size caps, a mediator and a failure budget
 
 **Choice.** Tag length is 0, 32, 64 or 96 bits, fixed per container. With the
-32-bit tag an atom's ciphertext may not exceed 32 bytes. In every profile an atom
-is at most 65,536 bytes and at least 4 bytes. A writer refuses to create a
+32-bit tag an atom's ciphertext may not exceed 32 bytes, and with the 64-bit tag
+32,768 bytes. In every profile an atom is at most 65,536 bytes and at least
+4 bytes. A writer refuses to create a
 container with a 32- or 64-bit tag unless the caller supplies, per call, an
 explicit statement naming the component that counts failed verifications and the
 threshold at which it rotates; where no such component exists, the 96-bit tag is
@@ -1492,8 +1494,9 @@ exit.
 
 **Secures.** The forgery probability against a truncated GCM tag grows with
 message length, and the published limits for short tags assume a controlling
-protocol that counts failures and forces rekeying. The length cap puts the 32-bit
-profile in the most favourable row of the standard's table by construction; the
+protocol that counts failures and forces rekeying. The length caps put the 32-bit
+and 64-bit profiles each in the most favourable row of the standard's tables
+(2²² and 2³² invocations) by construction; the
 attestation and the reader-side budget supply the failure counting that an
 offline format otherwise lacks; and per-atom keys (1.7.3) make the per-key budget
 a per-value budget. The size floor reflects that a value shorter than its own
@@ -1502,14 +1505,6 @@ risk in numbers and records where the standard's guidance for short tags is not
 met — for example, that guidance asks that no single message carry the meaning
 and that plaintext not be guessable, and a single short, structured value is
 both.
-
-**Open point.** The 2³² figure for 64-bit tags is the row of SP 800-38D
-Appendix C Table 2 for packets of at most 2¹⁵ bytes. An atom may be up to
-65,536 bytes (2¹⁶), for which the applicable row is 2²⁹. The specification's
-figure and the atom ceiling for the 64-bit profile need reconciling — either a
-32,768-byte ceiling for that profile or a 2²⁹ budget; until they are, the
-conservative reading is 2²⁹. The 32-bit figure is unaffected: its 32-byte cap
-sits in Table 1's first row.
 
 **Basis.** NIST SP 800-38D §5.2.1.2 and Appendix C (Tables 1 and 2); N. Ferguson,
 "Authentication weaknesses in GCM"; RFC 3711 §4.1.1 (bound on keystream blocks

@@ -21,6 +21,10 @@ KS-36, KS-37, KS-38; PB-14a, PB-26a/b, PB-29a, PB-35; SN-11c, SN-11d; ANG-2c,
 ANG-5b/5c, ANG-26a, ANG-27b, ANG-28b/28c/28d, ANG-29a/29b, ANG-32 … ANG-36;
 CONF-45 … CONF-49.
 
+**Correction, 2026-11-26.** ANG-26 gains a 32,768-byte ceiling for angstrom-64,
+so that the 2³² budget of ANG-5c and ANG-27b is the row of SP 800-38D Appendix C
+Table 2 that actually applies. No wire byte changes. Recorded at §16.53.1.
+
 ---
 
 ## 0. Front matter
@@ -2971,7 +2975,8 @@ trip for the whole stream, and **zero of either per frame** (G11).
 
 ## 8. Angstrom — the atom mode
 
-An **atom** is a sealed value of 4 to 65,536 bytes that lives *inside* a
+An **atom** is a sealed value of 4 to 65,536 bytes (less under the two short-tag
+profiles; ANG-26) that lives *inside* a
 container someone else framed — a parquet cell, a protobuf field, a JSON string,
 a CoT `detail` attribute, an HL7 segment. It carries no length field, no policy,
 no key locator and no header. Everything an atom does not carry is carried once,
@@ -3081,8 +3086,8 @@ Validated as a single bit pattern.
 >
 > **ANG-5c.** Under `KEY_MODE = 1` with `TAG_PROFILE = 2` (angstrom-64) an
 > implementation MUST bound decryption invocations per class key at 2³²
-> (SP 800-38D Appendix C Table 2 [S]) and MUST rotate the container on reaching
-> it.
+> (SP 800-38D Appendix C Table 2, the 2¹⁵-byte row, which ANG-26's angstrom-64
+> ceiling satisfies [S]) and MUST rotate the container on reaching it.
 >
 > **ANG-3.** Any profile word outside the registered patterns MUST be rejected
 > **before any key material is touched**, with the token OF-40 selects.
@@ -3126,7 +3131,8 @@ and `lon` in this CoT variant is protected."
 
 Common definitions:
 
-- `P` — plaintext length in bytes, `4 ≤ P ≤ 65536` (ANG-26 and ANG-26a, §8.8.1).
+- `P` — plaintext length in bytes, `4 ≤ P ≤ 65536`, or the lower ceiling ANG-26
+  sets for the context's tag profile (ANG-26 and ANG-26a, §8.8.1).
 - `C` — ciphertext length. **`C = P` exactly.** Every angstrom cipher is a
   counter-mode keystream, so there is no padding and no length expansion.
 - `T` — tag length in bytes, fixed by `TAG_PROFILE`: 0, 4, 8 or 12.
@@ -3707,7 +3713,9 @@ precondition 4 of §8.8.3.
 #### 8.8.1 Payload ceilings
 
 > **ANG-26.** A context declaring `TAG_PROFILE = 1` (angstrom-32) MUST refuse at
-> seal, and reject at open, any atom whose ciphertext exceeds **32 bytes**. In
+> seal, and reject at open, any atom whose ciphertext exceeds **32 bytes**. A
+> context declaring `TAG_PROFILE = 2` (angstrom-64) MUST do the same for any atom
+> whose ciphertext exceeds **32,768 bytes**. In
 > **every** profile an atom's ciphertext MUST NOT exceed **65,536 bytes** — refuse
 > at seal, reject at open with `ErrAtomTooLarge`.
 >
@@ -3734,7 +3742,7 @@ length. The transferable law is **usable coefficients = ⌊log₂ L⌋ + 1**, wh
 | profile | ceiling | L | coefficients | per-attempt forgery |
 |---|---:|---:|---:|---|
 | angstrom-32 | 32 B | 3 | 2 | ~2⁻³¹ [D] |
-| angstrom-64 | 65,536 B | 4,097 | 13 | ~2⁻⁵² [D] |
+| angstrom-64 | 32,768 B | 2,049 | 12 | ~2⁻⁵³ [D] |
 | angstrom-96 | 65,536 B | 4,097 | 13 | ~2⁻⁸⁴ [D] |
 
 The 32-byte cap is one sentence, costs zero wire bytes, and lands angstrom-32 in
@@ -3746,6 +3754,17 @@ coefficients and ~2⁻²⁵ for this case; that contradicts the scaling law thre
 lines above and the tag-to-forgery mapping of the table, both of which the
 corrected figure obeys. The correction makes the argument for the 32-byte cap
 slightly stronger, not weaker.)
+
+The 32,768-byte cap does the same job for angstrom-64. Appendix C Table 2's best
+row is 2¹⁵ bytes → 2³² invocations; the next, 2¹⁷ bytes, allows only 2²⁹ [S]. A
+64-bit-tag atom at the general 65,536-byte ceiling would fall in the second row,
+and the 2³² that ANG-5c and ANG-27b enforce would be eight times the figure the
+table permits. Capping the profile at 2¹⁵ bytes puts it in the row those
+requirements cite, again by construction, and costs nothing angstrom is for: an
+atom is a cell or a field, and a value over 32 KB that needs a truncated tag is
+a value that should be an object. Under `KEY_MODE = 1` the difference is not
+cosmetic — one read of a 500 M-atom column is ≈2²⁹ invocations under one class
+key (§8.2), so the 2²⁹ row would force rotation after a single pass.
 
 The 65,536-byte general ceiling is SRTP's rule adapted: *"The number of blocks of
 keystream generated for any fixed value of IV MUST NOT exceed 2¹⁶"*, RFC 3711
@@ -4052,7 +4071,7 @@ For context only; sources as labelled in `PRIOR-ART.md` §6.3.
 | **angstrom zero-auth, narrow binary** | **14 B** | **1.4×** | none, external only [M] |
 | **angstrom-32, narrow binary** | **18 B** | **1.8×** | ~2⁻³¹/attempt [M]/[D] |
 | OSCORE, 5 B payload, 0 B kid, 8-byte tag | 11–12 B | — | 2⁻⁶⁴ [R] |
-| **angstrom-64, narrow binary** | **22 B** | **2.2×** | ~2⁻⁵² [M]/[D] |
+| **angstrom-64, narrow binary** | **22 B** | **2.2×** | ~2⁻⁵³ [M]/[D] |
 | AWS DBESDK per-field | 28 B | 2.8× | 2⁻¹²⁸ [R] |
 | v13 nano `N1` frame | 28 B | 2.8× | 2⁻⁹⁶, no key id [D] |
 | Parquet Modular Encryption, one GCM module (4 B length + 12 B nonce + 16 B tag = **32 B overhead**) | **42 B** | 4.2× | 2⁻¹²⁸ [R] |
@@ -6540,6 +6559,27 @@ Recorded here because the corrected text now states an arithmetic reason
 (2³² · 2⁻⁹⁶ = 2⁻⁶⁴) where none was stated before, and a reviewer comparing
 revisions will see a new number rather than a corrected citation.
 
+### 16.53 — Corrections after publication
+
+**16.53.1 — angstrom-64's ceiling and the Appendix C row (2026-11-26).** As
+published, ANG-26 capped angstrom-32 at 32 bytes and every other profile at
+65,536, while ANG-5c and ANG-27b gave angstrom-64 a budget of 2³² citing
+SP 800-38D Appendix C Table 2. That figure is the table's 2¹⁵-byte row; at
+2¹⁶ bytes the applicable row is 2²⁹. The structure was right — a ceiling, a
+counted budget, mandatory rotation, a mediator attestation — and one constant was
+taken from the wrong row. Two corrections were available: lower the budget to
+2²⁹, or lower the angstrom-64 ceiling to 2¹⁵ bytes. The ceiling was lowered,
+because angstrom exists for small values and because 2²⁹ is one pass over the
+class-key column that `KEY_MODE = 1` exists to serve. Changed: ANG-26 and its
+Appendix A row, the two §8 definitions of an atom's size, the angstrom-64
+row of §8.8.1's forgery table (2,049 blocks, 12 coefficients, ~2⁻⁵³) and the
+matching figure in §8.9.7's comparison table, and ANG-5c's citation. Unchanged:
+every wire byte, ANG-13's scan bound (it is derived from the general ceiling, as
+it already was for angstrom-32, and the profile ceiling is enforced by ANG-26
+once the body is delimited), and the budgets themselves. No published vector is
+affected; Appendix B has no vector that pins the per-profile ceilings, and one is
+owed.
+
 ---
 
 ## Appendix A — consolidated normative-requirements index
@@ -6769,7 +6809,7 @@ in `MANIFEST.json`, to at least one vector or to a `behavioural` entry (CONF-37)
 | ANG-23 | AES-CTR is reserved and rejected in v13 | 8.7.2 |
 | ANG-24 | Angstrom passes no AAD in any profile | 8.7.4 |
 | ANG-25 | Tag length is per context; truncate leftmost; constant-time compare | 8.8 |
-| ANG-26 | angstrom-32 ≤ 32 B ciphertext; all profiles ≤ 65,536 B | 8.8.1 |
+| ANG-26 | angstrom-32 ≤ 32 B ciphertext; angstrom-64 ≤ 32,768 B; all profiles ≤ 65,536 B | 8.8.1 |
 | ANG-26a | An atom's plaintext is ≥ 4 B; string shapes check `P` before deriving a key | 8.8.1 |
 | ANG-27 | angstrom-32/-64 require a per-call mediator attestation; refusal is the default | 8.8.2 |
 | ANG-27b | A reader counts failed atom-tag verifications per context and stops at the budget | 8.8.2 |
