@@ -6577,8 +6577,10 @@ matching figure in §8.9.7's comparison table, and ANG-5c's citation. Unchanged:
 every wire byte, ANG-13's scan bound (it is derived from the general ceiling, as
 it already was for angstrom-32, and the profile ceiling is enforced by ANG-26
 once the body is delimited), and the budgets themselves. No published vector is
-affected; Appendix B has no vector that pins the per-profile ceilings, and one is
-owed.
+affected. Appendix B pins the angstrom-32 cap (`angstrom/angstrom32-length-cap`)
+and the general ceiling (`angstrom/atom-over-64kib`), both still correct as
+written, but has no row for the angstrom-64 cap — 32,768 accepted, 32,769
+refused at seal and rejected at open. That row is owed.
 
 ---
 
