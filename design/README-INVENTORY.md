@@ -5,7 +5,7 @@ reader needs, gathered before we restructure the `binary-tdf-v13` README. It is
 not the README and has no narrative order yet. Non-normative; where it and
 `SPEC-v13.md` disagree, the spec is right and this file is stale.
 
-**What is wanted next.** (1) A decision on section 7.6. (2) The figures in
+**What is wanted next.** (1) The section 7.6 decision applied to the spec. (2) The figures in
 section 13, built as SVG. (3) A README restructure that uses this material.
 Section 14 lists the work.
 
@@ -13,8 +13,8 @@ Section 14 lists the work.
 requirement ids point at that revision. Figures marked *(derived here)* are my
 arithmetic from the spec's formulas and are not printed in the spec.
 
-**Not yet settled.** Section 7.6 has one open design question (angstrom-64 with
-class keys). Sections that depend on it are flagged.
+**Settled 2026-11-27.** Section 7.6: angstrom-64 under class keys is capped at
+65,536 atoms per key. The spec change is pending with the TDFLite seat.
 
 ---
 
@@ -308,7 +308,20 @@ So the storage ceiling is rarely the constraint. The constraints that bite are:
 3. **Short-tag budgets are per context or per key, and under class keys reading
    counts against them.** See 7.6.
 
-### 7.6 The trade that needs a decision: angstrom-64 with class keys
+### 7.6 Angstrom-64 with class keys — decided 2026-11-27: cap the class
+
+**Decision (Will, 2026-11-27): option A below.** Under class keys with
+angstrom-64, one key covers at most 65,536 atoms. Not yet in the spec; the
+TDFLite seat has the change. The rest of this section is the reasoning.
+
+How to describe the result in the README: a class key is a lightweight key
+derivation in front of the cipher. The header's root secret is never used to
+encrypt; it is fed, with the group number, into a KDF, and the output encrypts
+at most 65,536 atoms. Per-atom keys are the same idea with the whole identifier
+as input and one atom per key. So class keys with the cap are the middle
+setting: one derivation per 65,536 atoms, fast to seal and open, and every
+per-key limit stays out of reach. No new key mode is needed for this; it is
+what `KEY_MODE = 1` becomes once the cap exists.
 
 Under class keys with angstrom-64, the spec bounds decryptions per class key
 at 2³² (ANG-5c). NIST's limit counts every decryption under the key, including
@@ -562,7 +575,7 @@ Order of value: 1, 6, 2, 7 first; the rest are supporting.
 
 | # | item | owner | blocked on |
 |---|---|---|---|
-| 1 | Decide 7.6 (angstrom-64 with shared keys: cap, forbid, or document) | Will | – |
+| 1 | Decide 7.6 | Will | done 2026-11-27: cap at 65,536 atoms per class key |
 | 2 | Apply that decision to `SPEC-v13.md`, `tdfv13` and TDFLite | TDFLite seat | 1 |
 | 3 | Build figures 1, 6, 2, 7, then the rest | TDFLite seat | – |
 | 4 | Verify every *(derived here)* table against the spec, or pin it | TDFLite seat | – |
