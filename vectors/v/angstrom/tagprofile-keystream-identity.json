@@ -1,0 +1,59 @@
+{
+  "schema": "btdf-vector/1",
+  "id": "angstrom/tagprofile-keystream-identity",
+  "kind": "derive",
+  "description": "For one key, nonce, and plaintext, ciphertext bytes are identical across zero-auth (AES-256-CTR starting at block 2) and angstrom-32/-64/-96; only the tag length differs (ANG-21, ANG-32).",
+  "classes": [
+    "angstrom-r",
+    "angstrom-w"
+  ],
+  "covers": [
+    "ANG-21",
+    "ANG-32"
+  ],
+  "input": {
+    "recipe": {
+      "op": "angstrom_tag_truncation",
+      "key_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "nonce_hex": "000000010000000000000000",
+      "plaintext_hex": "6964656e746963616c206b657973747265616d206163726f737320616c6c20666f7572207461672070726f66696c6573"
+    }
+  },
+  "expect": {
+    "outputs": [
+      {
+        "name": "ct_zeroauth",
+        "hex": "2d52a8c4783397c9331c0ef5d0ce41f2025ea4e0bf974e61c2efa0f762011eb693a3f845b5844ab653296751b0b2e7f4"
+      },
+      {
+        "name": "ct_tag32",
+        "hex": "2d52a8c4783397c9331c0ef5d0ce41f2025ea4e0bf974e61c2efa0f762011eb693a3f845b5844ab653296751b0b2e7f4"
+      },
+      {
+        "name": "ct_tag64",
+        "hex": "2d52a8c4783397c9331c0ef5d0ce41f2025ea4e0bf974e61c2efa0f762011eb693a3f845b5844ab653296751b0b2e7f4"
+      },
+      {
+        "name": "ct_tag96",
+        "hex": "2d52a8c4783397c9331c0ef5d0ce41f2025ea4e0bf974e61c2efa0f762011eb693a3f845b5844ab653296751b0b2e7f4"
+      },
+      {
+        "name": "tag_128",
+        "hex": "e692cac22e216dbd572ef90eaeca91d1"
+      },
+      {
+        "name": "tag_96",
+        "hex": "e692cac22e216dbd572ef90e"
+      },
+      {
+        "name": "tag_64",
+        "hex": "e692cac22e216dbd"
+      },
+      {
+        "name": "tag_32",
+        "hex": "e692cac2"
+      }
+    ]
+  },
+  "notes": "Test-only key material (CONF-39)."
+}

@@ -1,0 +1,23 @@
+{
+  "schema": "btdf-vector/1",
+  "id": "policy-rule-mandatory",
+  "kind": "reject",
+  "description": "An attribute map omitting mandatory rule key 3 (the 47-byte CIP-1 shape) is refused at parse with ErrUnsupportedAttributeRule (PB-17).",
+  "classes": [
+    "core-r",
+    "core-w"
+  ],
+  "covers": [
+    "PB-17",
+    "OF-40"
+  ],
+  "input": {
+    "object_hex": "4c314d0010201b6b61732e6578616d706c652e636f6d2f6b61732f7631332f727770001122334455667711002fa10181a2016d646566656e73652e6c6f63616c0281a2016e636c617373696669636174696f6e028166736563726574a28fa5fc260fcc20b04380c45f9f7f7602db2f98120b5e19602c08a30b0a6e3ea84bd61de06136e2d115b7c8d61d4b2e9a0000132c3fb25cd89a4d377541c3c50b53ecf8728f5c",
+    "recipient_private_hex": "c9afa9d845ba75166b5c215767b1d6934e50c3db36e89b127b8a622b120f6721"
+  },
+  "expect": {
+    "error": "ErrUnsupportedAttributeRule",
+    "stage": "parse"
+  },
+  "notes": "Mutation: policy_body omits attribute key 3 (rule)."
+}

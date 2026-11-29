@@ -1,0 +1,76 @@
+{
+  "schema": "btdf-vector/1",
+  "id": "angstrom/class-key-derivation",
+  "kind": "derive",
+  "description": "Under ALLOC_MASK=0 and KEY_MODE=1, K_class derives from right-aligned I2OSP(class_index, 4) (class 1 from I2OSP(1,4), class 2 from I2OSP(2,4), wide class 5 from I2OSP(5,4)), never from the masked identifier I2OSP(256,4) (ANG-36).",
+  "classes": [
+    "angstrom-r",
+    "angstrom-w"
+  ],
+  "covers": [
+    "ANG-36",
+    "KS-36",
+    "CONF-21",
+    "CONF-24"
+  ],
+  "input": {
+    "recipe": {
+      "op": "export",
+      "object_secret_hex": "5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a",
+      "exports": [
+        {
+          "name": "k_class_1",
+          "label": "nanotdf:v13:class",
+          "container_id_hex": "30313233343536373839616263646566",
+          "angstrom_word": 288,
+          "class_index": 1
+        },
+        {
+          "name": "k_class_2",
+          "label": "nanotdf:v13:class",
+          "container_id_hex": "30313233343536373839616263646566",
+          "angstrom_word": 288,
+          "class_index": 2
+        },
+        {
+          "name": "k_class_5",
+          "label": "nanotdf:v13:class",
+          "container_id_hex": "30313233343536373839616263646566",
+          "angstrom_word": 288,
+          "class_index": 5
+        }
+      ]
+    }
+  },
+  "expect": {
+    "outputs": [
+      {
+        "name": "k_class_1",
+        "hex": "709b8104b78f40d68052563cc6c685b8ee6dca25585df1da83c598f739c0edbf"
+      },
+      {
+        "name": "k_class_2",
+        "hex": "6c81d2a0d72dab656b9562e575528f41430d5a033cd823721e721111609f6d7e"
+      },
+      {
+        "name": "k_class_5",
+        "hex": "5b8def52a350c30c5ec241502e770fc4f822112b643a08743b1c357a12c7bb9b"
+      }
+    ],
+    "distinct": [
+      [
+        "k_class_1",
+        "k_class_2",
+        "k_class_5"
+      ]
+    ],
+    "must_not_equal": [
+      {
+        "field": "k_class_1",
+        "hex": "51a252aee3c0c820b2bafaf27c28ec1ba4440ba86c23c150e5bf39caa28a3476",
+        "why": "derived K_class from masked identifier I2OSP(256,4) instead of right-aligned class_index I2OSP(1,4) (ANG-36)"
+      }
+    ]
+  },
+  "notes": "Test-only key material (CONF-39)."
+}

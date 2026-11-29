@@ -1,0 +1,101 @@
+{
+  "schema": "btdf-vector/1",
+  "id": "canonical-standard-s1-offsets",
+  "kind": "seal",
+  "description": "§9.4.1's canonical S1 sealed-policy object: header 159 B, overhead 174 B, total 184 B for a 10-byte plaintext, bound range bytes 0..109.",
+  "classes": [
+    "core-r",
+    "core-w"
+  ],
+  "covers": [
+    "OF-1",
+    "OF-34",
+    "PB-3",
+    "CONF-20"
+  ],
+  "entropy": [
+    {
+      "name": "hpke-ephemeral-scalar",
+      "hex": "4f3c5f2b8a1e0d9c7b6a5948372615043e2d1c0b9a8877665544332211009988"
+    }
+  ],
+  "input": {
+    "mode": "standard",
+    "recipe": {
+      "profile": 16,
+      "recipient_public_hex": "0460fed4ba255a9d31c961eb74c6356d68c049b8923b61fa6ce669622e60f29fb67903fe1008b8bc99a41ae9e95628bc64f2f1b20c2d7e9f5177a3c294d4462299",
+      "recipient_private_hex": "c9afa9d845ba75166b5c215767b1d6934e50c3db36e89b127b8a622b120f6721",
+      "locator": {
+        "scheme": "https",
+        "key_id_class": 2,
+        "body_hex": "6b61732e6578616d706c652e636f6d2f6b61732f7631332f727770",
+        "key_id_hex": "0011223344556677"
+      },
+      "policy": {
+        "namespaces": [
+          {
+            "authority": "defense.local",
+            "attributes": [
+              {
+                "name": "classification",
+                "values": [
+                  "secret"
+                ],
+                "rule": 1
+              }
+            ]
+          }
+        ]
+      },
+      "policy_disposition": "sealed",
+      "derived_keys": [
+        {
+          "name": "k_payload",
+          "label": "nanotdf:v13:aead-key"
+        },
+        {
+          "name": "k_policy",
+          "label": "nanotdf:v13:policy-key"
+        },
+        {
+          "name": "k_bind",
+          "label": "nanotdf:v13:policy-binding"
+        }
+      ]
+    },
+    "plaintext_hex": "aaaaaaaaaaaaaaaaaaaa"
+  },
+  "expect": {
+    "object_hex": "4c314d0010201b6b61732e6578616d706c652e636f6d2f6b61732f7631332f72777000112233445566772100410aa4266afb5121e7afc2e75382149cc4bd72ef72ef7f2090155f4466f38f24d9e977b7e9b4537a9b5b3a9797a49e6ae75c5e99d187f6bbb09b2fd94883a035b9cc4a5c0c174ec2632a71e95c260740663702db2f98120b5e19602c08a30b0a6e3ea84bd61de06136e2d115b7c8d61d4b2e9a000016e8fa3884075c82fdd1fa4e98d8e7ad3812a3c597096c",
+    "header_hex": "4c314d0010201b6b61732e6578616d706c652e636f6d2f6b61732f7631332f72777000112233445566772100410aa4266afb5121e7afc2e75382149cc4bd72ef72ef7f2090155f4466f38f24d9e977b7e9b4537a9b5b3a9797a49e6ae75c5e99d187f6bbb09b2fd94883a035b9cc4a5c0c174ec2632a71e95c260740663702db2f98120b5e19602c08a30b0a6e3ea84bd61de06136e2d115b7c8d61d4b2e9a",
+    "sizes": {
+      "header": 159,
+      "overhead": 174,
+      "total": 184
+    },
+    "info_hex": "4254444676313300100001ffff",
+    "binding_input_hex": "4c314d0010201b6b61732e6578616d706c652e636f6d2f6b61732f7631332f72777000112233445566772100410aa4266afb5121e7afc2e75382149cc4bd72ef72ef7f2090155f4466f38f24d9e977b7e9b4537a9b5b3a9797a49e6ae75c5e99d187f6bbb09b2fd94883a035b9cc",
+    "binding_hex": "4a5c0c174ec2632a71e95c2607406637",
+    "derived_keys": [
+      {
+        "label": "nanotdf:v13:aead-key",
+        "ctx_hex": "",
+        "length": 32,
+        "key_hex": "6e884908031fcdc05d4f815a38c6ebaf99bd02c820c10280092bac34ed565331"
+      },
+      {
+        "label": "nanotdf:v13:policy-key",
+        "ctx_hex": "",
+        "length": 32,
+        "key_hex": "5fc8ad6ebdb11343a5877490c90a84d05b563b34b4e6d3b93c84848014ef7146"
+      },
+      {
+        "label": "nanotdf:v13:policy-binding",
+        "ctx_hex": "",
+        "length": 32,
+        "key_hex": "a0eff26acd833dced4f2490d44af168084863fc801da274780ebc7053c34d703"
+      }
+    ]
+  },
+  "notes": "Test-only key material (CONF-39). Reproduces §9.4.1's printed byte map: magic 0..2, binding config 3, profile 4, locator 5..41, sealed CIP-1 policy 42..109, binding 110..125, enc 126..158, payload 159..183."
+}

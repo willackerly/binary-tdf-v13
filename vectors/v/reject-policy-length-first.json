@@ -1,0 +1,24 @@
+{
+  "schema": "btdf-vector/1",
+  "id": "reject-policy-length-first",
+  "kind": "reject",
+  "description": "A complete object whose plaintext policy is encoded under RFC 8949 §4.2.3 length-first ordering is refused at parse with ErrNonDeterministicCBOR.",
+  "classes": [
+    "core-r",
+    "core-w"
+  ],
+  "covers": [
+    "PB-25",
+    "PB-26",
+    "OF-40"
+  ],
+  "input": {
+    "object_hex": "4c314d0010201b6b61732e6578616d706c652e636f6d2f6b61732f7631332f7277700011223344556677110008a220616218186161a28fa5fc260fcc20b04380c45f9f7f7602db2f98120b5e19602c08a30b0a6e3ea84bd61de06136e2d115b7c8d61d4b2e9a0000152e35fc0ecb9f5a240f0c682c02956e6e5ed6321c6b",
+    "recipient_private_hex": "c9afa9d845ba75166b5c215767b1d6934e50c3db36e89b127b8a622b120f6721"
+  },
+  "expect": {
+    "error": "ErrNonDeterministicCBOR",
+    "stage": "parse"
+  },
+  "notes": "Mutation: policy_body replaced with §4.2.3 length-first CBOR (a220616218186161)."
+}

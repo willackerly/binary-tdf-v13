@@ -1,0 +1,26 @@
+{
+  "schema": "btdf-vector/1",
+  "id": "nano-frames-bound-to-header-by-key",
+  "kind": "reject",
+  "description": "Opening a frame from collection A against collection B's header (same policy, different enc) fails with ErrIntegrity.",
+  "classes": [
+    "nano-r",
+    "nano-w"
+  ],
+  "covers": [
+    "SN-25",
+    "PB-8"
+  ],
+  "input": {
+    "header_hex": "4c314d0020201b6b61732e6578616d706c652e636f6d2f6b61732f7631332f7277700011223344556677110031a10181a2016d646566656e73652e6c6f63616c0281a3016e636c617373696669636174696f6e02816673656372657403010af0566c94d19e39d580a1539b91f3400261de344041cea042258a328e5d005b7b9fa5b665fbbf8432022fc2eeb88d77f9",
+    "frames_hex": [
+      "00002100000157e2381a26a42dcb5e70f39aaf37f20ce869b00c26137bc1320a0a4b94d2"
+    ],
+    "recipient_private_hex": "c9afa9d845ba75166b5c215767b1d6934e50c3db36e89b127b8a622b120f6721"
+  },
+  "expect": {
+    "error": "ErrIntegrity",
+    "stage": "decrypt"
+  },
+  "notes": "Test-only key material (CONF-39). Mutation: frames from collection A paired with collection B's header."
+}

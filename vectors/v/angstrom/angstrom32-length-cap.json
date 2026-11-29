@@ -1,0 +1,25 @@
+{
+  "schema": "btdf-vector/1",
+  "id": "angstrom/angstrom32-length-cap",
+  "kind": "reject",
+  "description": "An angstrom-32 atom carrying a 33-byte ciphertext exceeds the 32-byte profile ceiling and is refused with ErrAtomTooLarge (ANG-26).",
+  "classes": [
+    "angstrom-r",
+    "angstrom-w"
+  ],
+  "covers": [
+    "ANG-26"
+  ],
+  "input": {
+    "header_hex": "4c314d003000101030313233343536373839616263646566201b6b61732e6578616d706c652e636f6d2f6b61732f7631332f7277700011223344556677110031a10181a2016d646566656e73652e6c6f63616c0281a3016e636c617373696669636174696f6e0281667365637265740301ce1c98a797cf4de006779847f3b9e4b902db2f98120b5e19602c08a30b0a6e3ea84bd61de06136e2d115b7c8d61d4b2e9a",
+    "atoms_hex": [
+      "0000000100000000000000000000000000000000000000000000000000000000000000000000000000"
+    ],
+    "recipient_private_hex": "c9afa9d845ba75166b5c215767b1d6934e50c3db36e89b127b8a622b120f6721"
+  },
+  "expect": {
+    "error": "ErrAtomTooLarge",
+    "stage": "decrypt"
+  },
+  "notes": "Test-only key material (CONF-39). Narrow binary angstrom-32 atom with P=33 (ceiling is 32 B)."
+}

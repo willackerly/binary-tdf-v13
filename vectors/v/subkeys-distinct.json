@@ -1,0 +1,121 @@
+{
+  "schema": "btdf-vector/1",
+  "id": "subkeys-distinct",
+  "kind": "derive",
+  "description": "All seven §3.6.1 exporter subkeys plus K_atomroot's two second-stage children (K_atom and K_class) are pairwise distinct.",
+  "classes": [
+    "core-r",
+    "core-w"
+  ],
+  "covers": [
+    "KS-20",
+    "KS-21",
+    "CONF-24"
+  ],
+  "input": {
+    "recipe": {
+      "op": "export",
+      "object_secret_hex": "5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a",
+      "exports": [
+        {
+          "name": "k_payload",
+          "label": "nanotdf:v13:aead-key"
+        },
+        {
+          "name": "k_policy",
+          "label": "nanotdf:v13:policy-key"
+        },
+        {
+          "name": "k_metadata",
+          "label": "nanotdf:v13:metadata-key"
+        },
+        {
+          "name": "k_keyaccess",
+          "label": "nanotdf:v13:key-access-key"
+        },
+        {
+          "name": "k_bind",
+          "label": "nanotdf:v13:policy-binding"
+        },
+        {
+          "name": "k_atomroot",
+          "label": "nanotdf:v13:atom-root",
+          "container_id_hex": "64697374696e63742d6369642d303031",
+          "angstrom_word": 304
+        },
+        {
+          "name": "k_bare",
+          "label": "nanotdf:v13:bare-fpe"
+        },
+        {
+          "name": "k_atom",
+          "label": "nanotdf:v13:atom",
+          "container_id_hex": "64697374696e63742d6369642d303031",
+          "angstrom_word": 304,
+          "atom_value_hex": "00000001"
+        },
+        {
+          "name": "k_class",
+          "label": "nanotdf:v13:class",
+          "container_id_hex": "64697374696e63742d6369642d303031",
+          "angstrom_word": 304,
+          "class_index": 1
+        }
+      ]
+    }
+  },
+  "expect": {
+    "outputs": [
+      {
+        "name": "k_payload",
+        "hex": "8915ed5b52eff830c6ed0355a798efd1ca5b2cfa834210b2aedce2e34e373618"
+      },
+      {
+        "name": "k_policy",
+        "hex": "dca30e8f537e838f2b71e6d56153ae1972842956d9c2722f2a93d433e5882851"
+      },
+      {
+        "name": "k_metadata",
+        "hex": "1e41dc6289d23dbb8979ad39d56836333c8da7f19bf5ad8b76616d3bcb002050"
+      },
+      {
+        "name": "k_keyaccess",
+        "hex": "ed14e81b52ae8c48a343022187b86f3b27816a55edb24786ff3f077cf94671c9"
+      },
+      {
+        "name": "k_bind",
+        "hex": "8a1cf64a0d60cfb2ce40010d72ba0dc063cf1e12be4d14d84f04432e5d7705ad"
+      },
+      {
+        "name": "k_atomroot",
+        "hex": "a155f3591c3e9057355b19137fadac95c058dfb140040dfd890965218bba0f03"
+      },
+      {
+        "name": "k_bare",
+        "hex": "75ab5e60ea8c79408841ad926bcc16f68b856611478d82cb22b654b0e7bbed18"
+      },
+      {
+        "name": "k_atom",
+        "hex": "d3a170b33c019307317b498dc9608537f541949d1bc8feb473594df025507e21"
+      },
+      {
+        "name": "k_class",
+        "hex": "ffbe9579510cf4ea4d6beb6182b0d47d4e103230c8fc017a481d3f7921606f59"
+      }
+    ],
+    "distinct": [
+      [
+        "k_payload",
+        "k_policy",
+        "k_metadata",
+        "k_keyaccess",
+        "k_bind",
+        "k_atomroot",
+        "k_bare",
+        "k_atom",
+        "k_class"
+      ]
+    ]
+  },
+  "notes": "Test-only key material (CONF-39). Pairwise distinctness enforced by CONF-24."
+}

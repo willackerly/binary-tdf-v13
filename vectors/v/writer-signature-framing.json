@@ -1,0 +1,48 @@
+{
+  "schema": "btdf-vector/1",
+  "id": "writer-signature-framing",
+  "kind": "open",
+  "description": "A standard S1 object carrying an inline-key (signer class 0x01, 98 B) canonical low-S P-256 writer signature opens and verifies header authenticity.",
+  "classes": [
+    "core-r",
+    "core-w"
+  ],
+  "covers": [
+    "OF-28",
+    "OF-39",
+    "CONF-43"
+  ],
+  "input": {
+    "object_hex": "4c314d2010201b6b61732e6578616d706c652e636f6d2f6b61732f7631332f7277700011223344556677110031a10181a2016d646566656e73652e6c6f63616c0281a3016e636c617373696669636174696f6e02816673656372657403019424380194f63a87ef139e1fcac37fe702db2f98120b5e19602c08a30b0a6e3ea84bd61de06136e2d115b7c8d61d4b2e9a0103480011fd860eae308cc4291ee974eaa40ded6e99e1a51cca5d1e694fdb855afb14fb7011a513f1f20e8e7cc167e27f3d5fcb31aaa50760cec374c4d40139312f6c04cf8e20f07a80a7e3022470980144d326f90f88220cd1d262b0f20ff3750e0000213139f540c892083f1e3118afcd081270f13a0e561a25fe7045280909bdb13d7d6d",
+    "recipient_private_hex": "c9afa9d845ba75166b5c215767b1d6934e50c3db36e89b127b8a622b120f6721"
+  },
+  "expect": {
+    "plaintext_hex": "7369676e656420686561646572207061796c6f6164",
+    "fields": {
+      "authenticated": true,
+      "binding_hex": "9424380194f63a87ef139e1fcac37fe7",
+      "enc_hex": "02db2f98120b5e19602c08a30b0a6e3ea84bd61de06136e2d115b7c8d61d4b2e9a",
+      "has_key_access": false,
+      "has_metadata": false,
+      "has_writer_signature": true,
+      "locator_body_hex": "6b61732e6578616d706c652e636f6d2f6b61732f7631332f727770",
+      "locator_key_id_class": 2,
+      "locator_key_id_hex": "0011223344556677",
+      "locator_scheme": "https",
+      "nonce_hex": "000100000000000000000001",
+      "policy_body_hex": "a10181a2016d646566656e73652e6c6f63616c0281a3016e636c617373696669636174696f6e0281667365637265740301",
+      "policy_disposition": "embedded plaintext",
+      "policy_encoding": 1,
+      "policy_encrypted": false,
+      "policy_fqns": [
+        "https://defense.local/attr/classification/value/secret"
+      ],
+      "profile": 16,
+      "signature_hex": "14fb7011a513f1f20e8e7cc167e27f3d5fcb31aaa50760cec374c4d40139312f6c04cf8e20f07a80a7e3022470980144d326f90f88220cd1d262b0f20ff3750e",
+      "signer_class": 1,
+      "signer_identity_hex": "03480011fd860eae308cc4291ee974eaa40ded6e99e1a51cca5d1e694fdb855afb",
+      "suite": 0
+    }
+  },
+  "notes": "Test-only key material (CONF-39). Verify-only open vector per CONF-43 / D1 (KS-37): deterministic low-S P-256 signature."
+}

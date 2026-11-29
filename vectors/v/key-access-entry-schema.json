@@ -1,0 +1,73 @@
+{
+  "schema": "btdf-vector/1",
+  "id": "key-access-entry-schema",
+  "kind": "encode",
+  "description": "A two-entry key-access array — key 3 absent in the first entry and an 8-byte key identifier present in the second — encodes deterministically under RFC 8949 §4.2.1.",
+  "classes": [
+    "core-r",
+    "core-w"
+  ],
+  "covers": [
+    "OF-24",
+    "PB-35",
+    "CONF-25"
+  ],
+  "input": {
+    "model": {
+      "array": [
+        {
+          "map": [
+            [
+              {
+                "int": 2
+              },
+              {
+                "bytes": "6b6173312e646566656e73652e6c6f63616c"
+              }
+            ],
+            [
+              {
+                "int": 1
+              },
+              {
+                "int": 0
+              }
+            ]
+          ]
+        },
+        {
+          "map": [
+            [
+              {
+                "int": 3
+              },
+              {
+                "bytes": "0011223344556677"
+              }
+            ],
+            [
+              {
+                "int": 2
+              },
+              {
+                "bytes": "6b6173322e646566656e73652e6c6f63616c"
+              }
+            ],
+            [
+              {
+                "int": 1
+              },
+              {
+                "int": 32
+              }
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "expect": {
+    "cbor_hex": "82a2010002526b6173312e646566656e73652e6c6f63616ca301182002526b6173322e646566656e73652e6c6f63616c03480011223344556677"
+  },
+  "notes": "Pins §4.3's key-access entry schema byte for byte. Absent key 3 is omitted rather than encoded as empty bytes (OF-24)."
+}

@@ -1,0 +1,123 @@
+{
+  "schema": "btdf-vector/1",
+  "id": "ks-suite0-golden",
+  "kind": "derive",
+  "description": "Against a pinned recipient key and 33-byte compressed enc, Suite 0 derives all seven exporter subkeys and second-stage rows 8 (K_atom) and 9 (K_class).",
+  "classes": [
+    "core-r",
+    "core-w"
+  ],
+  "covers": [
+    "KS-20",
+    "KS-21",
+    "KS-35",
+    "KS-36"
+  ],
+  "input": {
+    "recipe": {
+      "op": "export",
+      "recipient_private_hex": "c9afa9d845ba75166b5c215767b1d6934e50c3db36e89b127b8a622b120f6721",
+      "enc_hex": "02db2f98120b5e19602c08a30b0a6e3ea84bd61de06136e2d115b7c8d61d4b2e9a",
+      "exports": [
+        {
+          "name": "k_payload",
+          "label": "nanotdf:v13:aead-key"
+        },
+        {
+          "name": "k_policy",
+          "label": "nanotdf:v13:policy-key"
+        },
+        {
+          "name": "k_metadata",
+          "label": "nanotdf:v13:metadata-key"
+        },
+        {
+          "name": "k_keyaccess",
+          "label": "nanotdf:v13:key-access-key"
+        },
+        {
+          "name": "k_bind",
+          "label": "nanotdf:v13:policy-binding"
+        },
+        {
+          "name": "k_atomroot",
+          "label": "nanotdf:v13:atom-root",
+          "container_id_hex": "30313233343536373839616263646566",
+          "angstrom_word": 48
+        },
+        {
+          "name": "k_bare",
+          "label": "nanotdf:v13:bare-fpe"
+        },
+        {
+          "name": "k_atom_7",
+          "label": "nanotdf:v13:atom",
+          "container_id_hex": "30313233343536373839616263646566",
+          "angstrom_word": 48,
+          "atom_value_hex": "00000007"
+        },
+        {
+          "name": "k_class_1",
+          "label": "nanotdf:v13:class",
+          "container_id_hex": "30313233343536373839616263646566",
+          "angstrom_word": 48,
+          "class_index": 1
+        }
+      ]
+    }
+  },
+  "expect": {
+    "outputs": [
+      {
+        "name": "k_payload",
+        "hex": "6e884908031fcdc05d4f815a38c6ebaf99bd02c820c10280092bac34ed565331"
+      },
+      {
+        "name": "k_policy",
+        "hex": "5fc8ad6ebdb11343a5877490c90a84d05b563b34b4e6d3b93c84848014ef7146"
+      },
+      {
+        "name": "k_metadata",
+        "hex": "7a23528e365a431e625fe5a493ddc828f966391f2cd54a44fed50b81c9dc6673"
+      },
+      {
+        "name": "k_keyaccess",
+        "hex": "e50d27c8e62f313c5c19f560ef589fc19a54929589c111a55a4978ef527d3f03"
+      },
+      {
+        "name": "k_bind",
+        "hex": "a0eff26acd833dced4f2490d44af168084863fc801da274780ebc7053c34d703"
+      },
+      {
+        "name": "k_atomroot",
+        "hex": "ee717028954d0e59eb0fb212b6b08cafa344bb0c327214290923d1842daa4883"
+      },
+      {
+        "name": "k_bare",
+        "hex": "3de4526f6888829d0526559e24b95a110800be150cc9a5324b8ddc8e3c998fa3"
+      },
+      {
+        "name": "k_atom_7",
+        "hex": "2cfcbc9a7b05a9baa7598c70f7aa076f837f932555a71abcb784dd71295527d2"
+      },
+      {
+        "name": "k_class_1",
+        "hex": "c9035939aaf2591dad6955877f5ea0532f8063210b65804113707e016e9cf5f3"
+      }
+    ],
+    "distinct": [
+      [
+        "k_payload",
+        "k_policy",
+        "k_metadata",
+        "k_keyaccess",
+        "k_bind",
+        "k_atomroot",
+        "k_bare",
+        "k_atom_7",
+        "k_class_1"
+      ]
+    ]
+  },
+  "notes": "Test-only key material (CONF-39). Pins §3.6.1 rows 1 through 9 end-to-end from Decap."
+}

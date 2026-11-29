@@ -1,0 +1,24 @@
+{
+  "schema": "btdf-vector/1",
+  "id": "reject-binding-and-tag-both-wrong",
+  "kind": "reject",
+  "description": "When both the policy binding and the payload AEAD tag are corrupted, OF-40 requires ErrPolicyBindingMismatch (not ErrIntegrity), verified before decryption.",
+  "classes": [
+    "core-r",
+    "core-w"
+  ],
+  "covers": [
+    "CONF-23",
+    "OF-40",
+    "PB-8"
+  ],
+  "input": {
+    "object_hex": "4c314d0010201b6b61732e6578616d706c652e636f6d2f6b61732f7631332f7277700011223344556677110031a10181a2016d646566656e73652e6c6f63616c0281a3016e636c617373696669636174696f6e0281667365637265740301a38fa5fc260fcc20b04380c45f9f7f7602db2f98120b5e19602c08a30b0a6e3ea84bd61de06136e2d115b7c8d61d4b2e9a000016203fe6468d815a38153770fde660f32d9ecd23f400ce",
+    "recipient_private_hex": "c9afa9d845ba75166b5c215767b1d6934e50c3db36e89b127b8a622b120f6721"
+  },
+  "expect": {
+    "error": "ErrPolicyBindingMismatch",
+    "stage": "binding"
+  },
+  "notes": "Test-only key material (CONF-39). Mutations: binding[0] ^= 0x01 and payload_tag[last] ^= 0x01."
+}

@@ -1,0 +1,70 @@
+{
+  "schema": "btdf-vector/1",
+  "id": "nano-first-frame-counter-1",
+  "kind": "seal",
+  "description": "A nano N1 collection header has exact extent (SN-2) and seals its first detached frame at counter 1 (IV 000001, 18-byte framing overhead).",
+  "classes": [
+    "nano-r",
+    "nano-w"
+  ],
+  "covers": [
+    "SN-2",
+    "SN-12",
+    "SN-14",
+    "CONF-20"
+  ],
+  "entropy": [
+    {
+      "name": "hpke-ephemeral-scalar",
+      "hex": "4f3c5f2b8a1e0d9c7b6a5948372615043e2d1c0b9a8877665544332211009988"
+    }
+  ],
+  "input": {
+    "mode": "nano",
+    "recipe": {
+      "profile": 32,
+      "recipient_public_hex": "0460fed4ba255a9d31c961eb74c6356d68c049b8923b61fa6ce669622e60f29fb67903fe1008b8bc99a41ae9e95628bc64f2f1b20c2d7e9f5177a3c294d4462299",
+      "recipient_private_hex": "c9afa9d845ba75166b5c215767b1d6934e50c3db36e89b127b8a622b120f6721",
+      "locator": {
+        "scheme": "https",
+        "key_id_class": 2,
+        "body_hex": "6b61732e6578616d706c652e636f6d2f6b61732f7631332f727770",
+        "key_id_hex": "0011223344556677"
+      },
+      "policy": {
+        "namespaces": [
+          {
+            "authority": "defense.local",
+            "attributes": [
+              {
+                "name": "classification",
+                "values": [
+                  "secret"
+                ],
+                "rule": 1
+              }
+            ]
+          }
+        ]
+      },
+      "policy_disposition": "plaintext",
+      "start_counter": 1
+    },
+    "plaintext_hex": "6669727374206e616e6f206672616d65"
+  },
+  "expect": {
+    "header_hex": "4c314d0020201b6b61732e6578616d706c652e636f6d2f6b61732f7631332f7277700011223344556677110031a10181a2016d646566656e73652e6c6f63616c0281a3016e636c617373696669636174696f6e0281667365637265740301683efee7471ca9138f37bb7c9e3d8e5502db2f98120b5e19602c08a30b0a6e3ea84bd61de06136e2d115b7c8d61d4b2e9a",
+    "frames_hex": [
+      "00001f00000152e4260537e737c35f71f3bdfd30ed088328d5579edacb5adcaec4ec"
+    ],
+    "sizes": {
+      "header": 143,
+      "overhead": 161,
+      "total": 177
+    },
+    "info_hex": "4254444676313300100001ffff",
+    "binding_input_hex": "4c314d0020201b6b61732e6578616d706c652e636f6d2f6b61732f7631332f7277700011223344556677110031a10181a2016d646566656e73652e6c6f63616c0281a3016e636c617373696669636174696f6e0281667365637265740301",
+    "binding_hex": "683efee7471ca9138f37bb7c9e3d8e55"
+  },
+  "notes": "Test-only key material (CONF-39). N1 header is 143 B; frame 1 overhead is 18 B (3 B length + 3 B IV + 12 B tag)."
+}

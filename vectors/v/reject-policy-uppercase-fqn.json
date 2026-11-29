@@ -1,0 +1,23 @@
+{
+  "schema": "btdf-vector/1",
+  "id": "reject-policy-uppercase-fqn",
+  "kind": "reject",
+  "description": "A policy string containing an uppercase ASCII letter (SECRET) is refused at parse with ErrPolicyStringCharset (PB-20).",
+  "classes": [
+    "core-r",
+    "core-w"
+  ],
+  "covers": [
+    "PB-20",
+    "OF-40"
+  ],
+  "input": {
+    "object_hex": "4c314d0010201b6b61732e6578616d706c652e636f6d2f6b61732f7631332f7277700011223344556677110031a10181a2016d646566656e73652e6c6f63616c0281a3016e636c617373696669636174696f6e0281665345435245540301a28fa5fc260fcc20b04380c45f9f7f7602db2f98120b5e19602c08a30b0a6e3ea84bd61de06136e2d115b7c8d61d4b2e9a0000113720e24bdfe69f6345d0e7f90e98eb5153",
+    "recipient_private_hex": "c9afa9d845ba75166b5c215767b1d6934e50c3db36e89b127b8a622b120f6721"
+  },
+  "expect": {
+    "error": "ErrPolicyStringCharset",
+    "stage": "parse"
+  },
+  "notes": "Mutation: policy_body value changed from lowercase secret to uppercase SECRET."
+}

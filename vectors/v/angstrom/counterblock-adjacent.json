@@ -1,0 +1,97 @@
+{
+  "schema": "btdf-vector/1",
+  "id": "angstrom/counterblock-adjacent",
+  "kind": "derive",
+  "description": "For two adjacent narrow atom identifiers (7 and 8) with a 32-byte plaintext, the identifier occupies the high-order bits of the 128-bit counter block and the block index occupies the low 32 bits (ANG-21).",
+  "classes": [
+    "angstrom-r",
+    "angstrom-w"
+  ],
+  "covers": [
+    "ANG-20",
+    "ANG-21",
+    "ANG-22",
+    "ANG-32",
+    "CONF-21"
+  ],
+  "input": {
+    "recipe": {
+      "op": "angstrom_counterblock",
+      "key_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "plaintext_hex": "3031323334353637383961626364656630313233343536373839616263646566",
+      "atom_ids": [
+        {
+          "name": "v7",
+          "value": 7
+        },
+        {
+          "name": "v8",
+          "value": 8
+        }
+      ]
+    }
+  },
+  "expect": {
+    "outputs": [
+      {
+        "name": "v7_atom_value",
+        "hex": "00000007"
+      },
+      {
+        "name": "v7_nonce",
+        "hex": "000000070000000000000000"
+      },
+      {
+        "name": "v7_counter_block_0",
+        "hex": "00000007000000000000000000000000"
+      },
+      {
+        "name": "v7_counter_block_2",
+        "hex": "00000007000000000000000000000002"
+      },
+      {
+        "name": "v7_ciphertext",
+        "hex": "6fd6e6b24e1d15bcd7ebf5a762aeeca8f47f6f5573d143593bc83b805ed65ff7"
+      },
+      {
+        "name": "v8_atom_value",
+        "hex": "00000008"
+      },
+      {
+        "name": "v8_nonce",
+        "hex": "000000080000000000000000"
+      },
+      {
+        "name": "v8_counter_block_0",
+        "hex": "00000008000000000000000000000000"
+      },
+      {
+        "name": "v8_counter_block_2",
+        "hex": "00000008000000000000000000000002"
+      },
+      {
+        "name": "v8_ciphertext",
+        "hex": "0d81f0dbd2ccd97ae076917271765023abf8fb7e9609cd9fdf27ba997142a539"
+      }
+    ],
+    "distinct": [
+      [
+        "v7_ciphertext",
+        "v8_ciphertext"
+      ]
+    ],
+    "must_not_equal": [
+      {
+        "field": "v7_counter_block_0",
+        "hex": "00000000000000000000000000000007",
+        "why": "atom value zero-extended into the low-order bits (naive counter block overlaps adjacent atoms' keystreams, ANG-21)"
+      },
+      {
+        "field": "v8_counter_block_0",
+        "hex": "00000000000000000000000000000008",
+        "why": "atom value zero-extended into the low-order bits (ANG-21)"
+      }
+    ]
+  },
+  "notes": "Test-only key material (CONF-39). ANG-22 forbids accepting a round trip as evidence because both constructions round-trip identically."
+}

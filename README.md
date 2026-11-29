@@ -139,7 +139,7 @@ Three things you must know before shipping anything:
 
 1. **§11 (bare / FPE profile) is BLOCKED and MUST NOT SHIP** pending SP 800-38G Rev 1 status.
 2. **Angstrom `zero-auth` (`TAG_PROFILE = 0`) is registered but withheld from v1** (`ANG-35`). Short-tag `angstrom-64` enforces a `32,768 B` ciphertext cap (`ANG-26`) and `65,536` atoms per class key under `KEY_MODE = 1` (`ANG-5d`). For bulk writers with unknown class cardinality `> 65,536` atoms, the ratified SDK default is `KEY_MODE = 1` with automatic `NewClass()` rotation at `65,536` atoms (or `TAG_PROFILE = 3` / `angstrom-96` when 12 B tags are acceptable and single-class addressing is desired).
-3. **The vector suite is incomplete, and says so machine-readably.** The specification requires **188** vectors; **4** exist today and **184** are *declared holes* in [`vectors/MANIFEST.json`](vectors/MANIFEST.json). Passing today's suite verifies a fraction of the format — closing those holes is active work.
+3. **The vector suite is incomplete, and says so machine-readably.** The specification requires **188** vectors; **79** exist today and **109** are *declared holes* in [`vectors/MANIFEST.json`](vectors/MANIFEST.json) (77 remaining core rows, 28 `U3` bare-profile rows, 4 `OPEN-9` angstrom-string rows). Passing today's suite verifies the deterministic-CBOR anchors, Tier 1 interop paths (key schedule, framing and refusal order, standard S1/S2, nano N1/N3), Tier 2 Angstrom and short-tag safety, and verify-only writer signatures — closing the remaining holes is active work.
 
 ---
 

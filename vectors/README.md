@@ -15,26 +15,29 @@ of Go or TypeScript, and if it ever cannot, that is a bug in `FORMAT.md`.
 | | |
 |---|---|
 | vectors the specification requires | **188** |
-| vector files that exist | **4** |
-| declared holes (`MANIFEST.missing`) | **184** |
+| vector files that exist | **79** |
+| declared holes (`MANIFEST.missing`) | **109** |
 | behavioural entries (`MANIFEST.behavioural`) | 32 |
-| error tokens raised by no vector (CONF-45) | 72 of 72 |
+| error tokens raised by no vector (CONF-45) | 45 of 72 (27 covered) |
 | suite hash | see `MANIFEST.json` |
 
-**Nobody can claim conformance against this suite yet.** The four vectors that
-exist are the `encode` group: deterministic-CBOR vectors that need no
-cryptography. Everything requiring a key is a *countable hole* in
-`MANIFEST.missing` with a `blocked_on`, because the v13 core that produces those
-bytes is under construction. That is CONF-28 working as designed — a hole is an
-element of an array that can be diffed, counted and failed — and
-`genvectors13 -publication` fails while any hole outside `U3` and `OPEN-9`
-remains.
+The 79 emitted vectors cover the deterministic-CBOR anchors (`encode`), Tier 1
+immediate-interop vectors (key schedule, header framing and fail-closed
+refusal order, standard-mode S1/S2 plaintext and sealed policies, binding and
+CBOR/schema rejections, and nano-mode N1/N3 collections), Tier 2 Angstrom and
+short-tag safety vectors (`ANG-21` counter-block high-bit pin, `ANG-26`/`ANG-26a`
+bounds, `ANG-5b`/`ANG-5d`, `ANG-35`, tag truncation, and binary sniff-trap), and
+verify-only writer-signature vectors (`D1` / `KS-37` / `CONF-43`). Remaining
+unminted rows remain *countable holes* in `MANIFEST.missing` with a `blocked_on`.
+That is CONF-28 working as designed — a hole is an element of an array that can
+be diffed, counted and failed — and `genvectors13 -publication` fails while any
+hole outside `U3` and `OPEN-9` remains.
 
 The holes break down as:
 
 | `blocked_on` | count | meaning |
 |---|---|---|
-| `IMPL-CORE-NOT-YET-BUILT` | 152 | the sealing/opening core does not exist yet. **Not permitted at publication.** |
+| `IMPL-CORE-NOT-YET-BUILT` | 77 | remaining unminted rows. **Not permitted at publication.** |
 | `U3` | 28 | §11's bare profile, gated on SP 800-38G Rev 1 |
 | `OPEN-9` | 4 | angstrom string vectors, while the base64 alphabet is undecided |
 

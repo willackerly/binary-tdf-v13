@@ -1,0 +1,79 @@
+{
+  "schema": "btdf-vector/1",
+  "id": "angstrom/per-atom-key",
+  "kind": "derive",
+  "description": "K_atomroot derives from KS-35's length-prefixed context over container_id and profile word, and K_atom derives pairwise-distinct keys for three atoms.",
+  "classes": [
+    "angstrom-r",
+    "angstrom-w"
+  ],
+  "covers": [
+    "KS-35",
+    "KS-36",
+    "CONF-24"
+  ],
+  "input": {
+    "recipe": {
+      "op": "export",
+      "object_secret_hex": "5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a",
+      "exports": [
+        {
+          "name": "k_atomroot",
+          "label": "nanotdf:v13:atom-root",
+          "container_id_hex": "30313233343536373839616263646566",
+          "angstrom_word": 48
+        },
+        {
+          "name": "k_atom_1",
+          "label": "nanotdf:v13:atom",
+          "container_id_hex": "30313233343536373839616263646566",
+          "angstrom_word": 48,
+          "atom_value_hex": "00000001"
+        },
+        {
+          "name": "k_atom_2",
+          "label": "nanotdf:v13:atom",
+          "container_id_hex": "30313233343536373839616263646566",
+          "angstrom_word": 48,
+          "atom_value_hex": "00000002"
+        },
+        {
+          "name": "k_atom_3",
+          "label": "nanotdf:v13:atom",
+          "container_id_hex": "30313233343536373839616263646566",
+          "angstrom_word": 48,
+          "atom_value_hex": "00000003"
+        }
+      ]
+    }
+  },
+  "expect": {
+    "outputs": [
+      {
+        "name": "k_atomroot",
+        "hex": "69c49ffd7663fce5e9b84145e37cf7030d9ad5cdf75cf812f34dabd08aad4da4"
+      },
+      {
+        "name": "k_atom_1",
+        "hex": "ef04e7ae4bfd39fc6233ffc83882b5c0f096b9304b472e78f8c20b5be98d4948"
+      },
+      {
+        "name": "k_atom_2",
+        "hex": "31de3e099c2954d98e906bfbd78e12765311ff1fa5d58c259cf1a4d6c72894f6"
+      },
+      {
+        "name": "k_atom_3",
+        "hex": "c165e601d6429497610ebc972b7bdac39d6df34fd3cb1158492e97e9065c575d"
+      }
+    ],
+    "distinct": [
+      [
+        "k_atomroot",
+        "k_atom_1",
+        "k_atom_2",
+        "k_atom_3"
+      ]
+    ]
+  },
+  "notes": "Test-only key material (CONF-39)."
+}

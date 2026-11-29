@@ -1,0 +1,51 @@
+{
+  "schema": "btdf-vector/1",
+  "id": "angstrom/sniff-trap-binary",
+  "kind": "open",
+  "description": "A narrow-binary atom whose four identifier bytes spell ASCII \"t:B:\" (743a423a) opens cleanly as binary under a container declaring ENCODING=0 (OF-8, ANG-6).",
+  "classes": [
+    "angstrom-r",
+    "angstrom-w"
+  ],
+  "covers": [
+    "OF-8",
+    "ANG-6"
+  ],
+  "input": {
+    "header_hex": "4c314d003000301030313233343536373839616263646566201b6b61732e6578616d706c652e636f6d2f6b61732f7631332f7277700011223344556677110031a10181a2016d646566656e73652e6c6f63616c0281a3016e636c617373696669636174696f6e028166736563726574030105b98860215d5d60e36b5c854c4ca33202db2f98120b5e19602c08a30b0a6e3ea84bd61de06136e2d115b7c8d61d4b2e9a",
+    "atoms_hex": [
+      "743a423ad7400220805d2df53a694e1287d428bfb4a946e35cd975dfffe290c38ebd927e8c8b0d590c"
+    ],
+    "recipient_private_hex": "c9afa9d845ba75166b5c215767b1d6934e50c3db36e89b127b8a622b120f6721"
+  },
+  "expect": {
+    "plaintext_hex": "646f206e6f7420736e6966662062696e6172792061746f6d73",
+    "plaintexts_hex": [
+      "646f206e6f7420736e6966662062696e6172792061746f6d73"
+    ],
+    "fields": {
+      "angstrom_profile_word": 48,
+      "authenticated": true,
+      "binding_hex": "05b98860215d5d60e36b5c854c4ca332",
+      "container_id_hex": "30313233343536373839616263646566",
+      "enc_hex": "02db2f98120b5e19602c08a30b0a6e3ea84bd61de06136e2d115b7c8d61d4b2e9a",
+      "has_key_access": false,
+      "has_metadata": false,
+      "has_writer_signature": false,
+      "locator_body_hex": "6b61732e6578616d706c652e636f6d2f6b61732f7631332f727770",
+      "locator_key_id_class": 2,
+      "locator_key_id_hex": "0011223344556677",
+      "locator_scheme": "https",
+      "policy_body_hex": "a10181a2016d646566656e73652e6c6f63616c0281a3016e636c617373696669636174696f6e0281667365637265740301",
+      "policy_disposition": "embedded plaintext",
+      "policy_encoding": 1,
+      "policy_encrypted": false,
+      "policy_fqns": [
+        "https://defense.local/attr/classification/value/secret"
+      ],
+      "profile": 48,
+      "suite": 0
+    }
+  },
+  "notes": "Test-only key material (CONF-39). Catches any reader that sniffs sigils or base64 characters instead of obeying the declared ENCODING."
+}

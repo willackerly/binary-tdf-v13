@@ -1,0 +1,23 @@
+{
+  "schema": "btdf-vector/1",
+  "id": "reject-truncated-object",
+  "kind": "reject",
+  "description": "An object truncated inside its header is refused at parse with ErrTruncated before touching key material.",
+  "classes": [
+    "core-r",
+    "core-w"
+  ],
+  "covers": [
+    "OF-11",
+    "OF-40"
+  ],
+  "input": {
+    "object_hex": "4c314d0010201b6b61732e6578616d706c652e636f6d2f6b61732f7631332f727770001122334455",
+    "recipient_private_hex": "c9afa9d845ba75166b5c215767b1d6934e50c3db36e89b127b8a622b120f6721"
+  },
+  "expect": {
+    "error": "ErrTruncated",
+    "stage": "parse"
+  },
+  "notes": "Mutation: object truncated mid-header at 40 bytes."
+}

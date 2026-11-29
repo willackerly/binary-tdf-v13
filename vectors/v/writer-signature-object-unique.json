@@ -1,0 +1,24 @@
+{
+  "schema": "btdf-vector/1",
+  "id": "writer-signature-object-unique",
+  "kind": "reject",
+  "description": "Transplanting a valid writer signature onto a second object sharing the identical policy fails at parse with ErrSignatureInvalid because the signed range covers binding and enc.",
+  "classes": [
+    "core-r",
+    "core-w"
+  ],
+  "covers": [
+    "OF-28",
+    "OF-39",
+    "OF-40"
+  ],
+  "input": {
+    "object_hex": "4c314d2010201b6b61732e6578616d706c652e636f6d2f6b61732f7631332f7277700011223344556677110031a10181a2016d646566656e73652e6c6f63616c0281a3016e636c617373696669636174696f6e0281667365637265740301d7d630b17507c0a1ad23cc392925e7e10261de344041cea042258a328e5d005b7b9fa5b665fbbf8432022fc2eeb88d77f90103480011fd860eae308cc4291ee974eaa40ded6e99e1a51cca5d1e694fdb855afb14fb7011a513f1f20e8e7cc167e27f3d5fcb31aaa50760cec374c4d40139312f6c04cf8e20f07a80a7e3022470980144d326f90f88220cd1d262b0f20ff3750e0000163b2945ebc015d691c5adba793a9d68b3c6e35f031fe1",
+    "recipient_private_hex": "c9afa9d845ba75166b5c215767b1d6934e50c3db36e89b127b8a622b120f6721"
+  },
+  "expect": {
+    "error": "ErrSignatureInvalid",
+    "stage": "parse"
+  },
+  "notes": "Test-only key material (CONF-39). Mutation: object 1's valid writer_signature transplanted onto object 2."
+}

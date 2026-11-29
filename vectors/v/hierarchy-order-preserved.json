@@ -1,0 +1,72 @@
+{
+  "schema": "btdf-vector/1",
+  "id": "hierarchy-order-preserved",
+  "kind": "seal",
+  "description": "A HIERARCHY (rule 3) attribute preserves key 4's rank order [topsecret, secret, confidential, unclassified] verbatim without sorting it.",
+  "classes": [
+    "core-r",
+    "core-w"
+  ],
+  "covers": [
+    "PB-18",
+    "PB-19",
+    "PB-29"
+  ],
+  "entropy": [
+    {
+      "name": "hpke-ephemeral-scalar",
+      "hex": "4f3c5f2b8a1e0d9c7b6a5948372615043e2d1c0b9a8877665544332211009988"
+    }
+  ],
+  "input": {
+    "mode": "standard",
+    "recipe": {
+      "profile": 16,
+      "recipient_public_hex": "0460fed4ba255a9d31c961eb74c6356d68c049b8923b61fa6ce669622e60f29fb67903fe1008b8bc99a41ae9e95628bc64f2f1b20c2d7e9f5177a3c294d4462299",
+      "recipient_private_hex": "c9afa9d845ba75166b5c215767b1d6934e50c3db36e89b127b8a622b120f6721",
+      "locator": {
+        "scheme": "https",
+        "key_id_class": 2,
+        "body_hex": "6b61732e6578616d706c652e636f6d2f6b61732f7631332f727770",
+        "key_id_hex": "0011223344556677"
+      },
+      "policy": {
+        "namespaces": [
+          {
+            "authority": "defense.local",
+            "attributes": [
+              {
+                "name": "classification",
+                "values": [
+                  "secret"
+                ],
+                "rule": 3,
+                "ranked": [
+                  "topsecret",
+                  "secret",
+                  "confidential",
+                  "unclassified"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "policy_disposition": "plaintext"
+    },
+    "plaintext_hex": "686965726172636879"
+  },
+  "expect": {
+    "object_hex": "4c314d0010201b6b61732e6578616d706c652e636f6d2f6b61732f7631332f727770001122334455667711005ea10181a2016d646566656e73652e6c6f63616c0281a4016e636c617373696669636174696f6e0281667365637265740303048469746f70736563726574667365637265746c636f6e666964656e7469616c6c756e636c6173736966696564a088a3b2acc977bf39ca58f9b29da75e02db2f98120b5e19602c08a30b0a6e3ea84bd61de06136e2d115b7c8d61d4b2e9a0000152a39f75ccc844b3f02d24663a212601444d16d1ad0",
+    "header_hex": "4c314d0010201b6b61732e6578616d706c652e636f6d2f6b61732f7631332f727770001122334455667711005ea10181a2016d646566656e73652e6c6f63616c0281a4016e636c617373696669636174696f6e0281667365637265740303048469746f70736563726574667365637265746c636f6e666964656e7469616c6c756e636c6173736966696564a088a3b2acc977bf39ca58f9b29da75e02db2f98120b5e19602c08a30b0a6e3ea84bd61de06136e2d115b7c8d61d4b2e9a",
+    "sizes": {
+      "header": 188,
+      "overhead": 203,
+      "total": 212
+    },
+    "info_hex": "4254444676313300100001ffff",
+    "binding_input_hex": "4c314d0010201b6b61732e6578616d706c652e636f6d2f6b61732f7631332f727770001122334455667711005ea10181a2016d646566656e73652e6c6f63616c0281a4016e636c617373696669636174696f6e0281667365637265740303048469746f70736563726574667365637265746c636f6e666964656e7469616c6c756e636c6173736966696564",
+    "binding_hex": "a088a3b2acc977bf39ca58f9b29da75e"
+  },
+  "notes": "Test-only key material (CONF-39). Key 4 is rank-ordered highest first (PB-19) while key 2 remains bytewise sorted."
+}

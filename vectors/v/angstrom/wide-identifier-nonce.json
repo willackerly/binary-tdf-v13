@@ -1,0 +1,53 @@
+{
+  "schema": "btdf-vector/1",
+  "id": "angstrom/wide-identifier-nonce",
+  "kind": "derive",
+  "description": "For wide identifier KID=5, IV=9, atom_value is 0000000500000009 (8 B), nonce is 000000050000000900000000 (12 B), and ciphertext is pinned.",
+  "classes": [
+    "angstrom-r",
+    "angstrom-w"
+  ],
+  "covers": [
+    "ANG-20"
+  ],
+  "input": {
+    "recipe": {
+      "op": "angstrom_counterblock",
+      "key_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "plaintext_hex": "77696465206e6f6e63652070696e6e6564",
+      "atom_ids": [
+        {
+          "name": "w",
+          "wide": true,
+          "kid": 5,
+          "iv": 9
+        }
+      ]
+    }
+  },
+  "expect": {
+    "outputs": [
+      {
+        "name": "w_atom_value",
+        "hex": "0000000500000009"
+      },
+      {
+        "name": "w_nonce",
+        "hex": "000000050000000900000000"
+      },
+      {
+        "name": "w_counter_block_0",
+        "hex": "00000005000000090000000000000000"
+      },
+      {
+        "name": "w_counter_block_2",
+        "hex": "00000005000000090000000000000002"
+      },
+      {
+        "name": "w_ciphertext",
+        "hex": "e69b2986645aa3ee3286f78532767e957d"
+      }
+    ]
+  },
+  "notes": "Test-only key material (CONF-39)."
+}

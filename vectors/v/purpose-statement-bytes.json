@@ -1,0 +1,55 @@
+{
+  "schema": "btdf-vector/1",
+  "id": "purpose-statement-bytes",
+  "kind": "derive",
+  "description": "The HPKE purpose statement info is exactly 13 bytes: BTDFv13 || I2OSP(kem_id,2) || I2OSP(kdf_id,2) || I2OSP(aead_id,2) for suite 0 and suite 1.",
+  "classes": [
+    "core-r",
+    "core-w"
+  ],
+  "covers": [
+    "KS-6",
+    "KS-7",
+    "KS-8"
+  ],
+  "input": {
+    "recipe": {
+      "op": "purpose_statement",
+      "suites": [
+        0,
+        1
+      ]
+    }
+  },
+  "expect": {
+    "outputs": [
+      {
+        "name": "info_suite_0",
+        "hex": "4254444676313300100001ffff"
+      },
+      {
+        "name": "info_suite_1",
+        "hex": "4254444676313300110002ffff"
+      }
+    ],
+    "distinct": [
+      [
+        "info_suite_0",
+        "info_suite_1"
+      ]
+    ],
+    "must_not_equal": [
+      {
+        "field": "info_suite_0",
+        "hex": "4c314d00100001ffff",
+        "why": "substituted magic L1M for format name BTDFv13 (KS-6)"
+      },
+      {
+        "field": "info_suite_0",
+        "hex": "42544446763133001000010002",
+        "why": "used AES-256-GCM AEAD ID 0x0002 instead of export-only 0xFFFF (KS-18)"
+      }
+    ]
+  },
+  "notes": "Pins §3.3's constant 13-byte purpose statement for suite 0 (4254444676313300100001ffff) and suite 1 (4254444676313300110002ffff)."
+}

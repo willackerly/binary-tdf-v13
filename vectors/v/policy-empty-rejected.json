@@ -1,0 +1,23 @@
+{
+  "schema": "btdf-vector/1",
+  "id": "policy-empty-rejected",
+  "kind": "reject",
+  "description": "A policy carrying an empty namespace array is refused at parse with ErrPolicyMalformed.",
+  "classes": [
+    "core-r",
+    "core-w"
+  ],
+  "covers": [
+    "PB-21",
+    "OF-40"
+  ],
+  "input": {
+    "object_hex": "4c314d0010201b6b61732e6578616d706c652e636f6d2f6b61732f7631332f7277700011223344556677110003a10180a28fa5fc260fcc20b04380c45f9f7f7602db2f98120b5e19602c08a30b0a6e3ea84bd61de06136e2d115b7c8d61d4b2e9a000015273de25ad4d6583817428e3a68210decaf5acd1c56",
+    "recipient_private_hex": "c9afa9d845ba75166b5c215767b1d6934e50c3db36e89b127b8a622b120f6721"
+  },
+  "expect": {
+    "error": "ErrPolicyMalformed",
+    "stage": "parse"
+  },
+  "notes": "Mutation: policy_body replaced with {1: []}."
+}

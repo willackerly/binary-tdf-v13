@@ -1,0 +1,76 @@
+{
+  "schema": "btdf-vector/1",
+  "id": "angstrom/tag-leftmost-truncation",
+  "kind": "derive",
+  "description": "For a pinned key, nonce, and plaintext, angstrom-96, angstrom-64, and angstrom-32 tags are the leftmost 12, 8, and 4 bytes of the 128-bit GCM tag, never the rightmost bytes.",
+  "classes": [
+    "angstrom-r",
+    "angstrom-w"
+  ],
+  "covers": [
+    "ANG-25",
+    "CONF-21"
+  ],
+  "input": {
+    "recipe": {
+      "op": "angstrom_tag_truncation",
+      "key_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "nonce_hex": "000000070000000000000000",
+      "plaintext_hex": "616e677374726f6d20746167207472756e636174696f6e"
+    }
+  },
+  "expect": {
+    "outputs": [
+      {
+        "name": "ct_zeroauth",
+        "hex": "3e89b3f20e5a4ce6cfa6f5a221befbbbaa2d3c122e8b1b"
+      },
+      {
+        "name": "ct_tag32",
+        "hex": "3e89b3f20e5a4ce6cfa6f5a221befbbbaa2d3c122e8b1b"
+      },
+      {
+        "name": "ct_tag64",
+        "hex": "3e89b3f20e5a4ce6cfa6f5a221befbbbaa2d3c122e8b1b"
+      },
+      {
+        "name": "ct_tag96",
+        "hex": "3e89b3f20e5a4ce6cfa6f5a221befbbbaa2d3c122e8b1b"
+      },
+      {
+        "name": "tag_128",
+        "hex": "47e9d61f31475caceac9f35cf87eed2b"
+      },
+      {
+        "name": "tag_96",
+        "hex": "47e9d61f31475caceac9f35c"
+      },
+      {
+        "name": "tag_64",
+        "hex": "47e9d61f31475cac"
+      },
+      {
+        "name": "tag_32",
+        "hex": "47e9d61f"
+      }
+    ],
+    "must_not_equal": [
+      {
+        "field": "tag_96",
+        "hex": "31475caceac9f35cf87eed2b",
+        "why": "tag truncated from the wrong (rightmost) end"
+      },
+      {
+        "field": "tag_64",
+        "hex": "eac9f35cf87eed2b",
+        "why": "tag truncated from the wrong (rightmost) end"
+      },
+      {
+        "field": "tag_32",
+        "hex": "f87eed2b",
+        "why": "tag truncated from the wrong (rightmost) end"
+      }
+    ]
+  },
+  "notes": "Test-only key material (CONF-39)."
+}

@@ -1,0 +1,27 @@
+{
+  "schema": "btdf-vector/1",
+  "id": "nano-binding-verified-before-any-frame",
+  "kind": "reject",
+  "description": "A nano collection header whose bound locator was tampered is refused with ErrPolicyBindingMismatch before any frame is opened (SN-26).",
+  "classes": [
+    "nano-r",
+    "nano-w"
+  ],
+  "covers": [
+    "SN-26",
+    "PB-8",
+    "CONF-23"
+  ],
+  "input": {
+    "header_hex": "4c314d0020201b6a61732e6578616d706c652e636f6d2f6b61732f7631332f7277700011223344556677110031a10181a2016d646566656e73652e6c6f63616c0281a3016e636c617373696669636174696f6e0281667365637265740301683efee7471ca9138f37bb7c9e3d8e5502db2f98120b5e19602c08a30b0a6e3ea84bd61de06136e2d115b7c8d61d4b2e9a",
+    "frames_hex": [
+      "00002300000156e43a122aa93e82537bb5b4fd34a00bf76d60a8ce15c4924919b7bb3ea11fe6"
+    ],
+    "recipient_private_hex": "c9afa9d845ba75166b5c215767b1d6934e50c3db36e89b127b8a622b120f6721"
+  },
+  "expect": {
+    "error": "ErrPolicyBindingMismatch",
+    "stage": "binding"
+  },
+  "notes": "Test-only key material (CONF-39). Mutation: collection header locator_body[0] ^= 0x01. Verified by CONF-23 zeroed-frames re-run."
+}

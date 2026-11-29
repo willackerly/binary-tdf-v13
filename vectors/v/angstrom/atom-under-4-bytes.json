@@ -1,0 +1,25 @@
+{
+  "schema": "btdf-vector/1",
+  "id": "angstrom/atom-under-4-bytes",
+  "kind": "reject",
+  "description": "A narrow binary atom with a 3-byte plaintext is below the 4-byte minimum floor and is refused with ErrAtomTooSmall (ANG-26a).",
+  "classes": [
+    "angstrom-r",
+    "angstrom-w"
+  ],
+  "covers": [
+    "ANG-26a"
+  ],
+  "input": {
+    "header_hex": "4c314d003000301030313233343536373839616263646566201b6b61732e6578616d706c652e636f6d2f6b61732f7631332f7277700011223344556677110031a10181a2016d646566656e73652e6c6f63616c0281a3016e636c617373696669636174696f6e028166736563726574030105b98860215d5d60e36b5c854c4ca33202db2f98120b5e19602c08a30b0a6e3ea84bd61de06136e2d115b7c8d61d4b2e9a",
+    "atoms_hex": [
+      "00000001000000000000000000000000000000"
+    ],
+    "recipient_private_hex": "c9afa9d845ba75166b5c215767b1d6934e50c3db36e89b127b8a622b120f6721"
+  },
+  "expect": {
+    "error": "ErrAtomTooSmall",
+    "stage": "decrypt"
+  },
+  "notes": "Test-only key material (CONF-39). Narrow binary angstrom-96 atom with P=3 (floor is 4 B)."
+}

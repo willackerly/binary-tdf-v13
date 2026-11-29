@@ -1,0 +1,23 @@
+{
+  "schema": "btdf-vector/1",
+  "id": "sealed-key-access-under-scheme-none",
+  "kind": "reject",
+  "description": "A sealed key-access section (descriptor 0x81) under locator scheme none is refused at parse with ErrInvalidLocator (OF-19b).",
+  "classes": [
+    "core-r",
+    "core-w"
+  ],
+  "covers": [
+    "OF-19b",
+    "OF-40"
+  ],
+  "input": {
+    "object_hex": "4c314d10100200110031a10181a2016d646566656e73652e6c6f63616c0281a3016e636c617373696669636174696f6e028166736563726574030181002d5cfcd438e8a7e873a82e75d517cb58bac6e5570d016a5891488e1059c0cbbf074da0a87c7e8c4cefeec444490d23bdba35a59fa9c7625bb0328a88261902db2f98120b5e19602c08a30b0a6e3ea84bd61de06136e2d115b7c8d61d4b2e9a0000142635f34ac1994b3c37b2edb642e485e71c3ed982",
+    "recipient_private_hex": "c9afa9d845ba75166b5c215767b1d6934e50c3db36e89b127b8a622b120f6721"
+  },
+  "expect": {
+    "error": "ErrInvalidLocator",
+    "stage": "parse"
+  },
+  "notes": "Mutation: locator replaced with scheme=none while key-access descriptor remains 0x81 (sealed)."
+}

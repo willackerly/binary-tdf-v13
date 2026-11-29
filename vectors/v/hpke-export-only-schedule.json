@@ -1,0 +1,97 @@
+{
+  "schema": "btdf-vector/1",
+  "id": "hpke-export-only-schedule",
+  "kind": "derive",
+  "description": "From a pinned 32-byte object secret, the export-only schedule reproduces all seven §3.6.1 subkeys with no AEAD key or base_nonce derived.",
+  "classes": [
+    "core-r",
+    "core-w"
+  ],
+  "covers": [
+    "KS-18",
+    "KS-20",
+    "KS-21"
+  ],
+  "input": {
+    "recipe": {
+      "op": "export",
+      "object_secret_hex": "5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a",
+      "exports": [
+        {
+          "name": "k_payload",
+          "label": "nanotdf:v13:aead-key"
+        },
+        {
+          "name": "k_policy",
+          "label": "nanotdf:v13:policy-key"
+        },
+        {
+          "name": "k_metadata",
+          "label": "nanotdf:v13:metadata-key"
+        },
+        {
+          "name": "k_keyaccess",
+          "label": "nanotdf:v13:key-access-key"
+        },
+        {
+          "name": "k_bind",
+          "label": "nanotdf:v13:policy-binding"
+        },
+        {
+          "name": "k_atomroot",
+          "label": "nanotdf:v13:atom-root",
+          "container_id_hex": "636f6e7461696e65722d31",
+          "angstrom_word": 48
+        },
+        {
+          "name": "k_bare",
+          "label": "nanotdf:v13:bare-fpe"
+        }
+      ]
+    }
+  },
+  "expect": {
+    "outputs": [
+      {
+        "name": "k_payload",
+        "hex": "8915ed5b52eff830c6ed0355a798efd1ca5b2cfa834210b2aedce2e34e373618"
+      },
+      {
+        "name": "k_policy",
+        "hex": "dca30e8f537e838f2b71e6d56153ae1972842956d9c2722f2a93d433e5882851"
+      },
+      {
+        "name": "k_metadata",
+        "hex": "1e41dc6289d23dbb8979ad39d56836333c8da7f19bf5ad8b76616d3bcb002050"
+      },
+      {
+        "name": "k_keyaccess",
+        "hex": "ed14e81b52ae8c48a343022187b86f3b27816a55edb24786ff3f077cf94671c9"
+      },
+      {
+        "name": "k_bind",
+        "hex": "8a1cf64a0d60cfb2ce40010d72ba0dc063cf1e12be4d14d84f04432e5d7705ad"
+      },
+      {
+        "name": "k_atomroot",
+        "hex": "16c49844b49897776de4c96f14d267275ed7e91830b192138d3627b6dba0f48e"
+      },
+      {
+        "name": "k_bare",
+        "hex": "75ab5e60ea8c79408841ad926bcc16f68b856611478d82cb22b654b0e7bbed18"
+      }
+    ],
+    "distinct": [
+      [
+        "k_payload",
+        "k_policy",
+        "k_metadata",
+        "k_keyaccess",
+        "k_bind",
+        "k_atomroot",
+        "k_bare"
+      ]
+    ]
+  },
+  "notes": "Test-only key material (CONF-39). Verifies KS-30's exporter_secret boundary directly."
+}

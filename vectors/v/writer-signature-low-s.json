@@ -1,0 +1,23 @@
+{
+  "schema": "btdf-vector/1",
+  "id": "writer-signature-low-s",
+  "kind": "reject",
+  "description": "A mathematically valid P-256 writer signature with high-S (s > (n-1)/2) is refused at parse with ErrSignatureMalleable (OF-28).",
+  "classes": [
+    "core-r",
+    "core-w"
+  ],
+  "covers": [
+    "OF-28",
+    "OF-40"
+  ],
+  "input": {
+    "object_hex": "4c314d2010201b6b61732e6578616d706c652e636f6d2f6b61732f7631332f7277700011223344556677110031a10181a2016d646566656e73652e6c6f63616c0281a3016e636c617373696669636174696f6e02816673656372657403019424380194f63a87ef139e1fcac37fe702db2f98120b5e19602c08a30b0a6e3ea84bd61de06136e2d115b7c8d61d4b2e9a0103480011fd860eae308cc4291ee974eaa40ded6e99e1a51cca5d1e694fdb855afb14fb7011a513f1f20e8e7cc167e27f3d5fcb31aaa50760cec374c4d40139312f93fb3070df0f8580581cfddb8f67febae9c0019e1ef591b3215719d0ec6fb0430000172e3fe503ded64b3f1e33175dead32a2ccb817964d46f11",
+    "recipient_private_hex": "c9afa9d845ba75166b5c215767b1d6934e50c3db36e89b127b8a622b120f6721"
+  },
+  "expect": {
+    "error": "ErrSignatureMalleable",
+    "stage": "parse"
+  },
+  "notes": "Test-only key material (CONF-39). Mutation: signature s replaced with n - s (high-S)."
+}
