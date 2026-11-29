@@ -1,0 +1,222 @@
+{
+  "schema": "btdf-vector/1",
+  "id": "angstrom/sigil-defaults",
+  "kind": "seal",
+  "description": "Angstrom narrow binary defaults to SIGIL_PRESENT=0 (no sigil), narrow string defaults to SIGIL_PRESENT=1 (\"t:\" sigil), and both explicit overrides flip the sigil cleanly.",
+  "classes": [
+    "angstrom-r",
+    "angstrom-w"
+  ],
+  "covers": [
+    "appendix-b:angstrom/sigil-defaults"
+  ],
+  "entropy": [
+    {
+      "name": "hpke-ephemeral-scalar",
+      "hex": "4f3c5f2b8a1e0d9c7b6a5948372615043e2d1c0b9a8877665544332211009988"
+    }
+  ],
+  "input": {
+    "mode": "angstrom",
+    "recipe": {
+      "profile": 48,
+      "recipient_public_hex": "0460fed4ba255a9d31c961eb74c6356d68c049b8923b61fa6ce669622e60f29fb67903fe1008b8bc99a41ae9e95628bc64f2f1b20c2d7e9f5177a3c294d4462299",
+      "recipient_private_hex": "c9afa9d845ba75166b5c215767b1d6934e50c3db36e89b127b8a622b120f6721",
+      "locator": {
+        "scheme": "https",
+        "key_id_class": 2,
+        "body_hex": "6b61732e6578616d706c652e636f6d2f6b61732f7631332f727770",
+        "key_id_hex": "0011223344556677"
+      },
+      "policy": {
+        "namespaces": [
+          {
+            "authority": "defense.local",
+            "attributes": [
+              {
+                "name": "classification",
+                "values": [
+                  "secret"
+                ],
+                "rule": 1
+              }
+            ]
+          }
+        ]
+      },
+      "policy_disposition": "plaintext",
+      "angstrom_word": 48,
+      "container_id_hex": "0102030405060708090a0b0c0d0e0f10"
+    },
+    "plaintext_hex": "736967696c2d64656661756c742d74657374",
+    "cases": [
+      {
+        "name": "string-default-sigil-present",
+        "mode": "angstrom",
+        "recipe": {
+          "profile": 48,
+          "recipient_public_hex": "0460fed4ba255a9d31c961eb74c6356d68c049b8923b61fa6ce669622e60f29fb67903fe1008b8bc99a41ae9e95628bc64f2f1b20c2d7e9f5177a3c294d4462299",
+          "recipient_private_hex": "c9afa9d845ba75166b5c215767b1d6934e50c3db36e89b127b8a622b120f6721",
+          "locator": {
+            "scheme": "https",
+            "key_id_class": 2,
+            "body_hex": "6b61732e6578616d706c652e636f6d2f6b61732f7631332f727770",
+            "key_id_hex": "0011223344556677"
+          },
+          "policy": {
+            "namespaces": [
+              {
+                "authority": "defense.local",
+                "attributes": [
+                  {
+                    "name": "classification",
+                    "values": [
+                      "secret"
+                    ],
+                    "rule": 1
+                  }
+                ]
+              }
+            ]
+          },
+          "policy_disposition": "plaintext",
+          "angstrom_word": 178,
+          "container_id_hex": "0102030405060708090a0b0c0d0e0f10"
+        },
+        "plaintext_hex": "736967696c2d64656661756c742d74657374"
+      },
+      {
+        "name": "binary-override-sigil-present",
+        "mode": "angstrom",
+        "recipe": {
+          "profile": 48,
+          "recipient_public_hex": "0460fed4ba255a9d31c961eb74c6356d68c049b8923b61fa6ce669622e60f29fb67903fe1008b8bc99a41ae9e95628bc64f2f1b20c2d7e9f5177a3c294d4462299",
+          "recipient_private_hex": "c9afa9d845ba75166b5c215767b1d6934e50c3db36e89b127b8a622b120f6721",
+          "locator": {
+            "scheme": "https",
+            "key_id_class": 2,
+            "body_hex": "6b61732e6578616d706c652e636f6d2f6b61732f7631332f727770",
+            "key_id_hex": "0011223344556677"
+          },
+          "policy": {
+            "namespaces": [
+              {
+                "authority": "defense.local",
+                "attributes": [
+                  {
+                    "name": "classification",
+                    "values": [
+                      "secret"
+                    ],
+                    "rule": 1
+                  }
+                ]
+              }
+            ]
+          },
+          "policy_disposition": "plaintext",
+          "angstrom_word": 50,
+          "container_id_hex": "0102030405060708090a0b0c0d0e0f10"
+        },
+        "plaintext_hex": "736967696c2d64656661756c742d74657374"
+      },
+      {
+        "name": "string-override-sigil-absent",
+        "mode": "angstrom",
+        "recipe": {
+          "profile": 48,
+          "recipient_public_hex": "0460fed4ba255a9d31c961eb74c6356d68c049b8923b61fa6ce669622e60f29fb67903fe1008b8bc99a41ae9e95628bc64f2f1b20c2d7e9f5177a3c294d4462299",
+          "recipient_private_hex": "c9afa9d845ba75166b5c215767b1d6934e50c3db36e89b127b8a622b120f6721",
+          "locator": {
+            "scheme": "https",
+            "key_id_class": 2,
+            "body_hex": "6b61732e6578616d706c652e636f6d2f6b61732f7631332f727770",
+            "key_id_hex": "0011223344556677"
+          },
+          "policy": {
+            "namespaces": [
+              {
+                "authority": "defense.local",
+                "attributes": [
+                  {
+                    "name": "classification",
+                    "values": [
+                      "secret"
+                    ],
+                    "rule": 1
+                  }
+                ]
+              }
+            ]
+          },
+          "policy_disposition": "plaintext",
+          "angstrom_word": 176,
+          "container_id_hex": "0102030405060708090a0b0c0d0e0f10"
+        },
+        "plaintext_hex": "736967696c2d64656661756c742d74657374"
+      }
+    ]
+  },
+  "expect": {
+    "header_hex": "4c314d00300030100102030405060708090a0b0c0d0e0f10201b6b61732e6578616d706c652e636f6d2f6b61732f7631332f7277700011223344556677110031a10181a2016d646566656e73652e6c6f63616c0281a3016e636c617373696669636174696f6e02816673656372657403016781e29308b0cc458b79004da18d32c902db2f98120b5e19602c08a30b0a6e3ea84bd61de06136e2d115b7c8d61d4b2e9a",
+    "atoms_hex": [
+      "000000011352ffaa2ab279f3399000c5c9e30ae503138eeb558ff714dff5735485d3"
+    ],
+    "sizes": {
+      "header": 162,
+      "overhead": 178,
+      "total": 196
+    },
+    "info_hex": "4254444676313300100001ffff",
+    "binding_input_hex": "4c314d00300030100102030405060708090a0b0c0d0e0f10201b6b61732e6578616d706c652e636f6d2f6b61732f7631332f7277700011223344556677110031a10181a2016d646566656e73652e6c6f63616c0281a3016e636c617373696669636174696f6e0281667365637265740301",
+    "binding_hex": "6781e29308b0cc458b79004da18d32c9",
+    "cases": [
+      {
+        "name": "string-default-sigil-present",
+        "header_hex": "4c314d003000b2100102030405060708090a0b0c0d0e0f10201b6b61732e6578616d706c652e636f6d2f6b61732f7631332f7277700011223344556677110031a10181a2016d646566656e73652e6c6f63616c0281a3016e636c617373696669636174696f6e0281667365637265740301c1e7a91d07e14255926aea41c26dcabe02db2f98120b5e19602c08a30b0a6e3ea84bd61de06136e2d115b7c8d61d4b2e9a",
+        "atoms_hex": [
+          "743a423a595a796b31545459785a304758457135584a5169374a4a306e5367374b4943742b75652b7a727a41"
+        ],
+        "sizes": {
+          "header": 162,
+          "overhead": 188,
+          "total": 206
+        },
+        "info_hex": "4254444676313300100001ffff",
+        "binding_input_hex": "4c314d003000b2100102030405060708090a0b0c0d0e0f10201b6b61732e6578616d706c652e636f6d2f6b61732f7631332f7277700011223344556677110031a10181a2016d646566656e73652e6c6f63616c0281a3016e636c617373696669636174696f6e0281667365637265740301",
+        "binding_hex": "c1e7a91d07e14255926aea41c26dcabe"
+      },
+      {
+        "name": "binary-override-sigil-present",
+        "header_hex": "4c314d00300032100102030405060708090a0b0c0d0e0f10201b6b61732e6578616d706c652e636f6d2f6b61732f7631332f7277700011223344556677110031a10181a2016d646566656e73652e6c6f63616c0281a3016e636c617373696669636174696f6e0281667365637265740301b115bef93d5d28a02b74ff4163f7352f02db2f98120b5e19602c08a30b0a6e3ea84bd61de06136e2d115b7c8d61d4b2e9a",
+        "atoms_hex": [
+          "743a000000016ca0630e494978d11a5de42ceaee860f2af03011f4b3eb1df0cdfc04aa2a"
+        ],
+        "sizes": {
+          "header": 162,
+          "overhead": 180,
+          "total": 198
+        },
+        "info_hex": "4254444676313300100001ffff",
+        "binding_input_hex": "4c314d00300032100102030405060708090a0b0c0d0e0f10201b6b61732e6578616d706c652e636f6d2f6b61732f7631332f7277700011223344556677110031a10181a2016d646566656e73652e6c6f63616c0281a3016e636c617373696669636174696f6e0281667365637265740301",
+        "binding_hex": "b115bef93d5d28a02b74ff4163f7352f"
+      },
+      {
+        "name": "string-override-sigil-absent",
+        "header_hex": "4c314d003000b0100102030405060708090a0b0c0d0e0f10201b6b61732e6578616d706c652e636f6d2f6b61732f7631332f7277700011223344556677110031a10181a2016d646566656e73652e6c6f63616c0281a3016e636c617373696669636174696f6e028166736563726574030199e2f10fd490dc8a1980266731539a8202db2f98120b5e19602c08a30b0a6e3ea84bd61de06136e2d115b7c8d61d4b2e9a",
+        "atoms_hex": [
+          "423a5559754566514651525374716c4d767a597661316371636456316b414645384544386c4178533676"
+        ],
+        "sizes": {
+          "header": 162,
+          "overhead": 186,
+          "total": 204
+        },
+        "info_hex": "4254444676313300100001ffff",
+        "binding_input_hex": "4c314d003000b0100102030405060708090a0b0c0d0e0f10201b6b61732e6578616d706c652e636f6d2f6b61732f7631332f7277700011223344556677110031a10181a2016d646566656e73652e6c6f63616c0281a3016e636c617373696669636174696f6e0281667365637265740301",
+        "binding_hex": "99e2f10fd490dc8a1980266731539a82"
+      }
+    ]
+  },
+  "notes": "Test-only key material (CONF-39). Pins D4 / §8.3.5: binary default carries no 2-byte sigil; string default carries \"t:\"."
+}

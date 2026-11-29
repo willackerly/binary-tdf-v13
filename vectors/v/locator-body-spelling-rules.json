@@ -1,0 +1,87 @@
+{
+  "schema": "btdf-vector/1",
+  "id": "locator-body-spelling-rules",
+  "kind": "reject",
+  "description": "HTTPS locator bodies starting with '/', containing '://', empty, or with an uppercase host at creation are refused with ErrInvalidLocator; a valid body with mixed-case path is preserved verbatim across parse -> marshal (OF-18, OF-12).",
+  "classes": [
+    "core-r",
+    "core-w"
+  ],
+  "covers": [
+    "OF-18",
+    "OF-12",
+    "OF-40"
+  ],
+  "input": {
+    "object_hex": "4c314d0010200c2f6b61732f7631332f7277700011223344556677110031a10181a2016d646566656e73652e6c6f63616c0281a3016e636c617373696669636174696f6e02816673656372657403010000000000000000000000000000000002db2f98120b5e19602c08a30b0a6e3ea84bd61de06136e2d115b7c8d61d4b2e9a0000182e3ff103de864d3b173912ad158937708e7da5b40cc4011b",
+    "recipient_private_hex": "c9afa9d845ba75166b5c215767b1d6934e50c3db36e89b127b8a622b120f6721",
+    "cases": [
+      {
+        "name": "embedded-scheme",
+        "input": {
+          "object_hex": "4c314d0010201b68747470733a2f2f6b61732e6578616d706c652e636f6d2f6b61730011223344556677110031a10181a2016d646566656e73652e6c6f63616c0281a3016e636c617373696669636174696f6e02816673656372657403010000000000000000000000000000000002db2f98120b5e19602c08a30b0a6e3ea84bd61de06136e2d115b7c8d61d4b2e9a0000182e3ff103de864d3b173912ad158937708e7da5b40cc4011b",
+          "recipient_private_hex": "c9afa9d845ba75166b5c215767b1d6934e50c3db36e89b127b8a622b120f6721"
+        },
+        "expect_error": "ErrInvalidLocator",
+        "expect_stage": "parse"
+      },
+      {
+        "name": "empty-https-body",
+        "input": {
+          "object_hex": "4c314d001020000011223344556677110031a10181a2016d646566656e73652e6c6f63616c0281a3016e636c617373696669636174696f6e02816673656372657403010000000000000000000000000000000002db2f98120b5e19602c08a30b0a6e3ea84bd61de06136e2d115b7c8d61d4b2e9a0000182e3ff103de864d3b173912ad158937708e7da5b40cc4011b",
+          "recipient_private_hex": "c9afa9d845ba75166b5c215767b1d6934e50c3db36e89b127b8a622b120f6721"
+        },
+        "expect_error": "ErrInvalidLocator",
+        "expect_stage": "parse"
+      },
+      {
+        "name": "uppercase-host-at-creation",
+        "input": {
+          "creation_recipe": {
+            "profile": 16,
+            "recipient_public_hex": "0460fed4ba255a9d31c961eb74c6356d68c049b8923b61fa6ce669622e60f29fb67903fe1008b8bc99a41ae9e95628bc64f2f1b20c2d7e9f5177a3c294d4462299",
+            "recipient_private_hex": "c9afa9d845ba75166b5c215767b1d6934e50c3db36e89b127b8a622b120f6721",
+            "locator": {
+              "scheme": "https",
+              "key_id_class": 2,
+              "body_hex": "4b41532e4558414d504c452e434f4d2f6b61732f7631332f727770",
+              "key_id_hex": "0011223344556677"
+            },
+            "policy": {
+              "namespaces": [
+                {
+                  "authority": "defense.local",
+                  "attributes": [
+                    {
+                      "name": "classification",
+                      "values": [
+                        "secret"
+                      ],
+                      "rule": 1
+                    }
+                  ]
+                }
+              ]
+            },
+            "policy_disposition": "plaintext"
+          },
+          "creation_plaintext_hex": "757070657220686f7374"
+        },
+        "expect_error": "ErrInvalidLocator",
+        "expect_stage": "parse"
+      },
+      {
+        "name": "valid-mixed-case-path-verbatim",
+        "input": {
+          "object_hex": "4c314d0010201b6b61732e6578616d706c652e636f6d2f4b41532f7631332f5277700011223344556677110031a10181a2016d646566656e73652e6c6f63616c0281a3016e636c617373696669636174696f6e02816673656372657403019274338ba90d2412a7d1cb5ed313aa7502db2f98120b5e19602c08a30b0a6e3ea84bd61de06136e2d115b7c8d61d4b2e9a0000193435e04ccc82413a5b201dbed74bc15c764b279d8a6a54563c",
+          "recipient_private_hex": "c9afa9d845ba75166b5c215767b1d6934e50c3db36e89b127b8a622b120f6721"
+        }
+      }
+    ]
+  },
+  "expect": {
+    "error": "ErrInvalidLocator",
+    "stage": "parse"
+  },
+  "notes": "Covers all four OF-18 spelling refusals plus verbatim path round-trip."
+}

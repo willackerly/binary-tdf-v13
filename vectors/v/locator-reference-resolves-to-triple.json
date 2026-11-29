@@ -1,0 +1,74 @@
+{
+  "schema": "btdf-vector/1",
+  "id": "locator-reference-resolves-to-triple",
+  "kind": "open",
+  "description": "A scheme-0x1 locator reference resolves from a signed bundle to a complete (scheme, body, key_id) triple replacing the wire locator; non-zero kid class on the referring header and chained reference locators each fail with ErrInvalidLocator (OF-20a).",
+  "classes": [
+    "core-r",
+    "core-w"
+  ],
+  "covers": [
+    "OF-20a",
+    "OF-37b"
+  ],
+  "input": {
+    "object_hex": "4c314d001001056c6f632d31110031a10181a2016d646566656e73652e6c6f63616c0281a3016e636c617373696669636174696f6e02816673656372657403011a7a3558a16224701a93213ca7abd1f502db2f98120b5e19602c08a30b0a6e3ea84bd61de06136e2d115b7c8d61d4b2e9a00001b3035e141c1804d3356240ea3cf4407b6325ae6569e4240d91f40d8",
+    "recipient_private_hex": "c9afa9d845ba75166b5c215767b1d6934e50c3db36e89b127b8a622b120f6721",
+    "bundle_hex": "4c314d2840201b6b61732e6578616d706c652e636f6d2f6b61732f7631332f7277700011223344556677110031a10181a2016d646566656e73652e6c6f63616c0281a3016e636c617373696669636174696f6e0281667365637265740301410035a101a1456c6f632d31a301182002581b6b61732e6578616d706c652e636f6d2f6b61732f7631332f727770034800112233445566772f7aecc7ab8e9a8f3e149ea9cce11e0102db2f98120b5e19602c08a30b0a6e3ea84bd61de06136e2d115b7c8d61d4b2e9a0103480011fd860eae308cc4291ee974eaa40ded6e99e1a51cca5d1e694fdb855afb14fb7011a513f1f20e8e7cc167e27f3d5fcb31aaa50760cec374c4d40139312f64e3e7ec9df8d108e18c8ab25f589bd3a65cea9c11ef813d5ae8dd949083a6ca",
+    "bundle_recipient_private_hex": "c9afa9d845ba75166b5c215767b1d6934e50c3db36e89b127b8a622b120f6721",
+    "out_of_band_signers_hex": [
+      "03480011fd860eae308cc4291ee974eaa40ded6e99e1a51cca5d1e694fdb855afb"
+    ],
+    "resolve_locator": true,
+    "cases": [
+      {
+        "name": "reference-header-nonzero-kid-class",
+        "input": {
+          "object_hex": "4c314d001011056c6f632d310102110031a10181a2016d646566656e73652e6c6f63616c0281a3016e636c617373696669636174696f6e02816673656372657403010000000000000000000000000000000002db2f98120b5e19602c08a30b0a6e3ea84bd61de06136e2d115b7c8d61d4b2e9a00001b3035e141c1804d3356240ea3cf4407b6325ae6569e4240d91f40d8",
+          "recipient_private_hex": "c9afa9d845ba75166b5c215767b1d6934e50c3db36e89b127b8a622b120f6721"
+        },
+        "expect_error": "ErrInvalidLocator",
+        "expect_stage": "parse"
+      },
+      {
+        "name": "resolved-locator-scheme-reference-chained",
+        "input": {
+          "bundle_hex": "4c314d2840201b6b61732e6578616d706c652e636f6d2f6b61732f7631332f7277700011223344556677110031a10181a2016d646566656e73652e6c6f63616c0281a3016e636c617373696669636174696f6e0281667365637265740301410017a101a1496c6f632d636861696ea2010102456c6f632d325d676d039d8121e4759f243a9cb0dc6702db2f98120b5e19602c08a30b0a6e3ea84bd61de06136e2d115b7c8d61d4b2e9a0103480011fd860eae308cc4291ee974eaa40ded6e99e1a51cca5d1e694fdb855afb14fb7011a513f1f20e8e7cc167e27f3d5fcb31aaa50760cec374c4d40139312f075e7bd49c1a8c77d5c51978feb214150dcf4420fa65ca19ede27307ea34e723",
+          "bundle_recipient_private_hex": "c9afa9d845ba75166b5c215767b1d6934e50c3db36e89b127b8a622b120f6721",
+          "out_of_band_signers_hex": [
+            "03480011fd860eae308cc4291ee974eaa40ded6e99e1a51cca5d1e694fdb855afb"
+          ],
+          "load_bundle_only": true
+        },
+        "expect_error": "ErrInvalidLocator",
+        "expect_stage": "decrypt"
+      }
+    ]
+  },
+  "expect": {
+    "plaintext_hex": "7265736f6c7665642d747269706c65",
+    "fields": {
+      "authenticated": true,
+      "binding_hex": "1a7a3558a16224701a93213ca7abd1f5",
+      "enc_hex": "02db2f98120b5e19602c08a30b0a6e3ea84bd61de06136e2d115b7c8d61d4b2e9a",
+      "has_key_access": false,
+      "has_metadata": false,
+      "has_writer_signature": false,
+      "locator_body_hex": "6b61732e6578616d706c652e636f6d2f6b61732f7631332f727770",
+      "locator_key_id_class": 2,
+      "locator_key_id_hex": "0011223344556677",
+      "locator_scheme": "https",
+      "nonce_hex": "000100000000000000000001",
+      "policy_body_hex": "a10181a2016d646566656e73652e6c6f63616c0281a3016e636c617373696669636174696f6e0281667365637265740301",
+      "policy_disposition": "embedded plaintext",
+      "policy_encoding": 1,
+      "policy_encrypted": false,
+      "policy_fqns": [
+        "https://defense.local/attr/classification/value/secret"
+      ],
+      "profile": 16,
+      "suite": 0
+    }
+  },
+  "notes": "Primary proves all three resolved locator fields replace the wire reference; companions reject non-zero kid class and reference chaining."
+}

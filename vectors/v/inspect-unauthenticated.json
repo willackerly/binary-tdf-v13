@@ -1,0 +1,62 @@
+{
+  "schema": "btdf-vector/1",
+  "id": "inspect-unauthenticated",
+  "kind": "open",
+  "description": "Keyless Inspect on 0x11 plaintext returns full policy_fqns with authenticated=false; on 0x21 sealed returns policy_encrypted=true with no policy; on 0x31 reference without a bundle returns ErrPolicyReferenceUnresolvable (OF-30, PB-32).",
+  "classes": [
+    "core-r",
+    "core-w"
+  ],
+  "covers": [
+    "OF-30",
+    "PB-32",
+    "OF-20"
+  ],
+  "input": {
+    "object_hex": "4c314d0010201b6b61732e6578616d706c652e636f6d2f6b61732f7631332f7277700011223344556677110031a10181a2016d646566656e73652e6c6f63616c0281a3016e636c617373696669636174696f6e0281667365637265740301a28fa5fc260fcc20b04380c45f9f7f7602db2f98120b5e19602c08a30b0a6e3ea84bd61de06136e2d115b7c8d61d4b2e9a0000192b3ee15ec8955c7a0b3c1da3d162b02b02f8caac20b0d60076",
+    "inspect_only": true,
+    "cases": [
+      {
+        "name": "inspect-sealed-policy-keyless",
+        "input": {
+          "object_hex": "4c314d0010201b6b61732e6578616d706c652e636f6d2f6b61732f7631332f72777000112233445566772100410aa4266afb5121e7afc2e75382149cc4bd72ef72ef7f2090155f4466f38f24d9e977b7e9b4537a9b5b3a9797a49e6ae75c5e99d187f6bbb09b2fd94883a035b9cc4a5c0c174ec2632a71e95c260740663702db2f98120b5e19602c08a30b0a6e3ea84bd61de06136e2d115b7c8d61d4b2e9a00001a2b3ee15ec8955c7a08351da6da4c8bd34a579f8ff05325257e96",
+          "inspect_only": true
+        }
+      },
+      {
+        "name": "inspect-reference-policy-without-bundle",
+        "input": {
+          "object_hex": "4c314d0010201b6b61732e6578616d706c652e636f6d2f6b61732f7631332f7277700011223344556677310020dc78c3e204a9414d3b14aa81f31a9b7a3a12395afc1bc94264ccec83afb3b30da51028dc74e3f1138d009d5b1e90885502db2f98120b5e19602c08a30b0a6e3ea84bd61de06136e2d115b7c8d61d4b2e9a0000172b3ee15ec8955c7a09351a6ef73148361aea798de94279",
+          "inspect_only": true
+        },
+        "expect_error": "ErrPolicyReferenceUnresolvable",
+        "expect_stage": "parse"
+      }
+    ]
+  },
+  "expect": {
+    "fields": {
+      "authenticated": false,
+      "binding_hex": "a28fa5fc260fcc20b04380c45f9f7f76",
+      "enc_hex": "02db2f98120b5e19602c08a30b0a6e3ea84bd61de06136e2d115b7c8d61d4b2e9a",
+      "has_key_access": false,
+      "has_metadata": false,
+      "has_writer_signature": false,
+      "locator_body_hex": "6b61732e6578616d706c652e636f6d2f6b61732f7631332f727770",
+      "locator_key_id_class": 2,
+      "locator_key_id_hex": "0011223344556677",
+      "locator_scheme": "https",
+      "nonce_hex": "000100000000000000000001",
+      "policy_body_hex": "a10181a2016d646566656e73652e6c6f63616c0281a3016e636c617373696669636174696f6e0281667365637265740301",
+      "policy_disposition": "embedded plaintext",
+      "policy_encoding": 1,
+      "policy_encrypted": false,
+      "policy_fqns": [
+        "https://defense.local/attr/classification/value/secret"
+      ],
+      "profile": 16,
+      "suite": 0
+    }
+  },
+  "notes": "Primary inspects 0x11 plaintext keyless; companions cover 0x21 sealed and 0x31 unresolvable reference."
+}

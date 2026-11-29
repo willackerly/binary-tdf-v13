@@ -1,0 +1,1900 @@
+{
+  "schema": "btdf-vector/1",
+  "id": "angstrom/overhead-cip-a",
+  "kind": "seal",
+  "description": "Pins all 32 rows of SPEC-v13 §8.9 (4 shapes x 4 tag profiles x sigil present/absent) against CIP-A (10-byte plaintext, narrow id 1 / wide KID=1,IV=1).",
+  "classes": [
+    "angstrom-r",
+    "angstrom-w"
+  ],
+  "covers": [
+    "appendix-b:angstrom/overhead-cip-a"
+  ],
+  "entropy": [
+    {
+      "name": "hpke-ephemeral-scalar",
+      "hex": "4f3c5f2b8a1e0d9c7b6a5948372615043e2d1c0b9a8877665544332211009988"
+    }
+  ],
+  "input": {
+    "mode": "angstrom",
+    "recipe": {
+      "profile": 48,
+      "recipient_public_hex": "0460fed4ba255a9d31c961eb74c6356d68c049b8923b61fa6ce669622e60f29fb67903fe1008b8bc99a41ae9e95628bc64f2f1b20c2d7e9f5177a3c294d4462299",
+      "recipient_private_hex": "c9afa9d845ba75166b5c215767b1d6934e50c3db36e89b127b8a622b120f6721",
+      "locator": {
+        "scheme": "https",
+        "key_id_class": 2,
+        "body_hex": "6b61732e6578616d706c652e636f6d2f6b61732f7631332f727770",
+        "key_id_hex": "0011223344556677"
+      },
+      "policy": {
+        "namespaces": [
+          {
+            "authority": "defense.local",
+            "attributes": [
+              {
+                "name": "classification",
+                "values": [
+                  "secret"
+                ],
+                "rule": 1
+              }
+            ]
+          }
+        ]
+      },
+      "policy_disposition": "plaintext",
+      "container_id_hex": "0102030405060708090a0b0c0d0e0f10",
+      "atom_ids": [
+        {
+          "value": 1
+        }
+      ],
+      "atom_only_sizes": true,
+      "zero_auth_container_mechanism": "parquet-v2",
+      "container_signer_public_hex": "03480011fd860eae308cc4291ee974eaa40ded6e99e1a51cca5d1e694fdb855afb",
+      "container_signature_hex": "14fb7011a513f1f20e8e7cc167e27f3d5fcb31aaa50760cec374c4d40139312f62f2b18f7108b906c2cd4d87898546871dd3e3bac8a17eaa601dbb14d92645f3"
+    },
+    "plaintext_hex": "30313233343536373839",
+    "cases": [
+      {
+        "name": "narrow-bin-tag32-nosigil",
+        "mode": "angstrom",
+        "recipe": {
+          "profile": 48,
+          "recipient_public_hex": "0460fed4ba255a9d31c961eb74c6356d68c049b8923b61fa6ce669622e60f29fb67903fe1008b8bc99a41ae9e95628bc64f2f1b20c2d7e9f5177a3c294d4462299",
+          "recipient_private_hex": "c9afa9d845ba75166b5c215767b1d6934e50c3db36e89b127b8a622b120f6721",
+          "locator": {
+            "scheme": "https",
+            "key_id_class": 2,
+            "body_hex": "6b61732e6578616d706c652e636f6d2f6b61732f7631332f727770",
+            "key_id_hex": "0011223344556677"
+          },
+          "policy": {
+            "namespaces": [
+              {
+                "authority": "defense.local",
+                "attributes": [
+                  {
+                    "name": "classification",
+                    "values": [
+                      "secret"
+                    ],
+                    "rule": 1
+                  }
+                ]
+              }
+            ]
+          },
+          "policy_disposition": "plaintext",
+          "angstrom_word": 16,
+          "container_id_hex": "0102030405060708090a0b0c0d0e0f10",
+          "atom_ids": [
+            {
+              "value": 1
+            }
+          ],
+          "atom_only_sizes": true
+        },
+        "plaintext_hex": "30313233343536373839",
+        "expected_overhead": 8
+      },
+      {
+        "name": "narrow-bin-tag64-nosigil",
+        "mode": "angstrom",
+        "recipe": {
+          "profile": 48,
+          "recipient_public_hex": "0460fed4ba255a9d31c961eb74c6356d68c049b8923b61fa6ce669622e60f29fb67903fe1008b8bc99a41ae9e95628bc64f2f1b20c2d7e9f5177a3c294d4462299",
+          "recipient_private_hex": "c9afa9d845ba75166b5c215767b1d6934e50c3db36e89b127b8a622b120f6721",
+          "locator": {
+            "scheme": "https",
+            "key_id_class": 2,
+            "body_hex": "6b61732e6578616d706c652e636f6d2f6b61732f7631332f727770",
+            "key_id_hex": "0011223344556677"
+          },
+          "policy": {
+            "namespaces": [
+              {
+                "authority": "defense.local",
+                "attributes": [
+                  {
+                    "name": "classification",
+                    "values": [
+                      "secret"
+                    ],
+                    "rule": 1
+                  }
+                ]
+              }
+            ]
+          },
+          "policy_disposition": "plaintext",
+          "angstrom_word": 32,
+          "container_id_hex": "0102030405060708090a0b0c0d0e0f10",
+          "atom_ids": [
+            {
+              "value": 1
+            }
+          ],
+          "atom_only_sizes": true
+        },
+        "plaintext_hex": "30313233343536373839",
+        "expected_overhead": 12
+      },
+      {
+        "name": "narrow-bin-tag96-nosigil",
+        "mode": "angstrom",
+        "recipe": {
+          "profile": 48,
+          "recipient_public_hex": "0460fed4ba255a9d31c961eb74c6356d68c049b8923b61fa6ce669622e60f29fb67903fe1008b8bc99a41ae9e95628bc64f2f1b20c2d7e9f5177a3c294d4462299",
+          "recipient_private_hex": "c9afa9d845ba75166b5c215767b1d6934e50c3db36e89b127b8a622b120f6721",
+          "locator": {
+            "scheme": "https",
+            "key_id_class": 2,
+            "body_hex": "6b61732e6578616d706c652e636f6d2f6b61732f7631332f727770",
+            "key_id_hex": "0011223344556677"
+          },
+          "policy": {
+            "namespaces": [
+              {
+                "authority": "defense.local",
+                "attributes": [
+                  {
+                    "name": "classification",
+                    "values": [
+                      "secret"
+                    ],
+                    "rule": 1
+                  }
+                ]
+              }
+            ]
+          },
+          "policy_disposition": "plaintext",
+          "angstrom_word": 48,
+          "container_id_hex": "0102030405060708090a0b0c0d0e0f10",
+          "atom_ids": [
+            {
+              "value": 1
+            }
+          ],
+          "atom_only_sizes": true
+        },
+        "plaintext_hex": "30313233343536373839",
+        "expected_overhead": 16
+      },
+      {
+        "name": "narrow-bin-zeroauth-sigil",
+        "mode": "angstrom",
+        "recipe": {
+          "profile": 48,
+          "recipient_public_hex": "0460fed4ba255a9d31c961eb74c6356d68c049b8923b61fa6ce669622e60f29fb67903fe1008b8bc99a41ae9e95628bc64f2f1b20c2d7e9f5177a3c294d4462299",
+          "recipient_private_hex": "c9afa9d845ba75166b5c215767b1d6934e50c3db36e89b127b8a622b120f6721",
+          "locator": {
+            "scheme": "https",
+            "key_id_class": 2,
+            "body_hex": "6b61732e6578616d706c652e636f6d2f6b61732f7631332f727770",
+            "key_id_hex": "0011223344556677"
+          },
+          "policy": {
+            "namespaces": [
+              {
+                "authority": "defense.local",
+                "attributes": [
+                  {
+                    "name": "classification",
+                    "values": [
+                      "secret"
+                    ],
+                    "rule": 1
+                  }
+                ]
+              }
+            ]
+          },
+          "policy_disposition": "plaintext",
+          "angstrom_word": 2,
+          "container_id_hex": "0102030405060708090a0b0c0d0e0f10",
+          "atom_ids": [
+            {
+              "value": 1
+            }
+          ],
+          "atom_only_sizes": true,
+          "zero_auth_container_mechanism": "parquet-v2",
+          "container_signer_public_hex": "03480011fd860eae308cc4291ee974eaa40ded6e99e1a51cca5d1e694fdb855afb",
+          "container_signature_hex": "14fb7011a513f1f20e8e7cc167e27f3d5fcb31aaa50760cec374c4d40139312f54545c5aaefb5d7e81a575f214a1a063251f3e06f527d07f2ab72587f1ee4e91"
+        },
+        "plaintext_hex": "30313233343536373839",
+        "expected_overhead": 6
+      },
+      {
+        "name": "narrow-bin-tag32-sigil",
+        "mode": "angstrom",
+        "recipe": {
+          "profile": 48,
+          "recipient_public_hex": "0460fed4ba255a9d31c961eb74c6356d68c049b8923b61fa6ce669622e60f29fb67903fe1008b8bc99a41ae9e95628bc64f2f1b20c2d7e9f5177a3c294d4462299",
+          "recipient_private_hex": "c9afa9d845ba75166b5c215767b1d6934e50c3db36e89b127b8a622b120f6721",
+          "locator": {
+            "scheme": "https",
+            "key_id_class": 2,
+            "body_hex": "6b61732e6578616d706c652e636f6d2f6b61732f7631332f727770",
+            "key_id_hex": "0011223344556677"
+          },
+          "policy": {
+            "namespaces": [
+              {
+                "authority": "defense.local",
+                "attributes": [
+                  {
+                    "name": "classification",
+                    "values": [
+                      "secret"
+                    ],
+                    "rule": 1
+                  }
+                ]
+              }
+            ]
+          },
+          "policy_disposition": "plaintext",
+          "angstrom_word": 18,
+          "container_id_hex": "0102030405060708090a0b0c0d0e0f10",
+          "atom_ids": [
+            {
+              "value": 1
+            }
+          ],
+          "atom_only_sizes": true
+        },
+        "plaintext_hex": "30313233343536373839",
+        "expected_overhead": 10
+      },
+      {
+        "name": "narrow-bin-tag64-sigil",
+        "mode": "angstrom",
+        "recipe": {
+          "profile": 48,
+          "recipient_public_hex": "0460fed4ba255a9d31c961eb74c6356d68c049b8923b61fa6ce669622e60f29fb67903fe1008b8bc99a41ae9e95628bc64f2f1b20c2d7e9f5177a3c294d4462299",
+          "recipient_private_hex": "c9afa9d845ba75166b5c215767b1d6934e50c3db36e89b127b8a622b120f6721",
+          "locator": {
+            "scheme": "https",
+            "key_id_class": 2,
+            "body_hex": "6b61732e6578616d706c652e636f6d2f6b61732f7631332f727770",
+            "key_id_hex": "0011223344556677"
+          },
+          "policy": {
+            "namespaces": [
+              {
+                "authority": "defense.local",
+                "attributes": [
+                  {
+                    "name": "classification",
+                    "values": [
+                      "secret"
+                    ],
+                    "rule": 1
+                  }
+                ]
+              }
+            ]
+          },
+          "policy_disposition": "plaintext",
+          "angstrom_word": 34,
+          "container_id_hex": "0102030405060708090a0b0c0d0e0f10",
+          "atom_ids": [
+            {
+              "value": 1
+            }
+          ],
+          "atom_only_sizes": true
+        },
+        "plaintext_hex": "30313233343536373839",
+        "expected_overhead": 14
+      },
+      {
+        "name": "narrow-bin-tag96-sigil",
+        "mode": "angstrom",
+        "recipe": {
+          "profile": 48,
+          "recipient_public_hex": "0460fed4ba255a9d31c961eb74c6356d68c049b8923b61fa6ce669622e60f29fb67903fe1008b8bc99a41ae9e95628bc64f2f1b20c2d7e9f5177a3c294d4462299",
+          "recipient_private_hex": "c9afa9d845ba75166b5c215767b1d6934e50c3db36e89b127b8a622b120f6721",
+          "locator": {
+            "scheme": "https",
+            "key_id_class": 2,
+            "body_hex": "6b61732e6578616d706c652e636f6d2f6b61732f7631332f727770",
+            "key_id_hex": "0011223344556677"
+          },
+          "policy": {
+            "namespaces": [
+              {
+                "authority": "defense.local",
+                "attributes": [
+                  {
+                    "name": "classification",
+                    "values": [
+                      "secret"
+                    ],
+                    "rule": 1
+                  }
+                ]
+              }
+            ]
+          },
+          "policy_disposition": "plaintext",
+          "angstrom_word": 50,
+          "container_id_hex": "0102030405060708090a0b0c0d0e0f10",
+          "atom_ids": [
+            {
+              "value": 1
+            }
+          ],
+          "atom_only_sizes": true
+        },
+        "plaintext_hex": "30313233343536373839",
+        "expected_overhead": 18
+      },
+      {
+        "name": "wide-bin-zeroauth-nosigil",
+        "mode": "angstrom",
+        "recipe": {
+          "profile": 48,
+          "recipient_public_hex": "0460fed4ba255a9d31c961eb74c6356d68c049b8923b61fa6ce669622e60f29fb67903fe1008b8bc99a41ae9e95628bc64f2f1b20c2d7e9f5177a3c294d4462299",
+          "recipient_private_hex": "c9afa9d845ba75166b5c215767b1d6934e50c3db36e89b127b8a622b120f6721",
+          "locator": {
+            "scheme": "https",
+            "key_id_class": 2,
+            "body_hex": "6b61732e6578616d706c652e636f6d2f6b61732f7631332f727770",
+            "key_id_hex": "0011223344556677"
+          },
+          "policy": {
+            "namespaces": [
+              {
+                "authority": "defense.local",
+                "attributes": [
+                  {
+                    "name": "classification",
+                    "values": [
+                      "secret"
+                    ],
+                    "rule": 1
+                  }
+                ]
+              }
+            ]
+          },
+          "policy_disposition": "plaintext",
+          "angstrom_word": 76,
+          "container_id_hex": "0102030405060708090a0b0c0d0e0f10",
+          "atom_ids": [
+            {
+              "wide": true,
+              "kid": 1,
+              "iv": 1
+            }
+          ],
+          "atom_only_sizes": true,
+          "zero_auth_container_mechanism": "parquet-v2",
+          "container_signer_public_hex": "03480011fd860eae308cc4291ee974eaa40ded6e99e1a51cca5d1e694fdb855afb",
+          "container_signature_hex": "14fb7011a513f1f20e8e7cc167e27f3d5fcb31aaa50760cec374c4d40139312f56bd416d369c81535cf850eba941e4589b50a1ee82175a331bfb12136233d58a"
+        },
+        "plaintext_hex": "30313233343536373839",
+        "expected_overhead": 8
+      },
+      {
+        "name": "wide-bin-tag32-nosigil",
+        "mode": "angstrom",
+        "recipe": {
+          "profile": 48,
+          "recipient_public_hex": "0460fed4ba255a9d31c961eb74c6356d68c049b8923b61fa6ce669622e60f29fb67903fe1008b8bc99a41ae9e95628bc64f2f1b20c2d7e9f5177a3c294d4462299",
+          "recipient_private_hex": "c9afa9d845ba75166b5c215767b1d6934e50c3db36e89b127b8a622b120f6721",
+          "locator": {
+            "scheme": "https",
+            "key_id_class": 2,
+            "body_hex": "6b61732e6578616d706c652e636f6d2f6b61732f7631332f727770",
+            "key_id_hex": "0011223344556677"
+          },
+          "policy": {
+            "namespaces": [
+              {
+                "authority": "defense.local",
+                "attributes": [
+                  {
+                    "name": "classification",
+                    "values": [
+                      "secret"
+                    ],
+                    "rule": 1
+                  }
+                ]
+              }
+            ]
+          },
+          "policy_disposition": "plaintext",
+          "angstrom_word": 92,
+          "container_id_hex": "0102030405060708090a0b0c0d0e0f10",
+          "atom_ids": [
+            {
+              "wide": true,
+              "kid": 1,
+              "iv": 1
+            }
+          ],
+          "atom_only_sizes": true
+        },
+        "plaintext_hex": "30313233343536373839",
+        "expected_overhead": 12
+      },
+      {
+        "name": "wide-bin-tag64-nosigil",
+        "mode": "angstrom",
+        "recipe": {
+          "profile": 48,
+          "recipient_public_hex": "0460fed4ba255a9d31c961eb74c6356d68c049b8923b61fa6ce669622e60f29fb67903fe1008b8bc99a41ae9e95628bc64f2f1b20c2d7e9f5177a3c294d4462299",
+          "recipient_private_hex": "c9afa9d845ba75166b5c215767b1d6934e50c3db36e89b127b8a622b120f6721",
+          "locator": {
+            "scheme": "https",
+            "key_id_class": 2,
+            "body_hex": "6b61732e6578616d706c652e636f6d2f6b61732f7631332f727770",
+            "key_id_hex": "0011223344556677"
+          },
+          "policy": {
+            "namespaces": [
+              {
+                "authority": "defense.local",
+                "attributes": [
+                  {
+                    "name": "classification",
+                    "values": [
+                      "secret"
+                    ],
+                    "rule": 1
+                  }
+                ]
+              }
+            ]
+          },
+          "policy_disposition": "plaintext",
+          "angstrom_word": 108,
+          "container_id_hex": "0102030405060708090a0b0c0d0e0f10",
+          "atom_ids": [
+            {
+              "wide": true,
+              "kid": 1,
+              "iv": 1
+            }
+          ],
+          "atom_only_sizes": true
+        },
+        "plaintext_hex": "30313233343536373839",
+        "expected_overhead": 16
+      },
+      {
+        "name": "wide-bin-tag96-nosigil",
+        "mode": "angstrom",
+        "recipe": {
+          "profile": 48,
+          "recipient_public_hex": "0460fed4ba255a9d31c961eb74c6356d68c049b8923b61fa6ce669622e60f29fb67903fe1008b8bc99a41ae9e95628bc64f2f1b20c2d7e9f5177a3c294d4462299",
+          "recipient_private_hex": "c9afa9d845ba75166b5c215767b1d6934e50c3db36e89b127b8a622b120f6721",
+          "locator": {
+            "scheme": "https",
+            "key_id_class": 2,
+            "body_hex": "6b61732e6578616d706c652e636f6d2f6b61732f7631332f727770",
+            "key_id_hex": "0011223344556677"
+          },
+          "policy": {
+            "namespaces": [
+              {
+                "authority": "defense.local",
+                "attributes": [
+                  {
+                    "name": "classification",
+                    "values": [
+                      "secret"
+                    ],
+                    "rule": 1
+                  }
+                ]
+              }
+            ]
+          },
+          "policy_disposition": "plaintext",
+          "angstrom_word": 124,
+          "container_id_hex": "0102030405060708090a0b0c0d0e0f10",
+          "atom_ids": [
+            {
+              "wide": true,
+              "kid": 1,
+              "iv": 1
+            }
+          ],
+          "atom_only_sizes": true
+        },
+        "plaintext_hex": "30313233343536373839",
+        "expected_overhead": 20
+      },
+      {
+        "name": "wide-bin-zeroauth-sigil",
+        "mode": "angstrom",
+        "recipe": {
+          "profile": 48,
+          "recipient_public_hex": "0460fed4ba255a9d31c961eb74c6356d68c049b8923b61fa6ce669622e60f29fb67903fe1008b8bc99a41ae9e95628bc64f2f1b20c2d7e9f5177a3c294d4462299",
+          "recipient_private_hex": "c9afa9d845ba75166b5c215767b1d6934e50c3db36e89b127b8a622b120f6721",
+          "locator": {
+            "scheme": "https",
+            "key_id_class": 2,
+            "body_hex": "6b61732e6578616d706c652e636f6d2f6b61732f7631332f727770",
+            "key_id_hex": "0011223344556677"
+          },
+          "policy": {
+            "namespaces": [
+              {
+                "authority": "defense.local",
+                "attributes": [
+                  {
+                    "name": "classification",
+                    "values": [
+                      "secret"
+                    ],
+                    "rule": 1
+                  }
+                ]
+              }
+            ]
+          },
+          "policy_disposition": "plaintext",
+          "angstrom_word": 78,
+          "container_id_hex": "0102030405060708090a0b0c0d0e0f10",
+          "atom_ids": [
+            {
+              "wide": true,
+              "kid": 1,
+              "iv": 1
+            }
+          ],
+          "atom_only_sizes": true,
+          "zero_auth_container_mechanism": "parquet-v2",
+          "container_signer_public_hex": "03480011fd860eae308cc4291ee974eaa40ded6e99e1a51cca5d1e694fdb855afb",
+          "container_signature_hex": "14fb7011a513f1f20e8e7cc167e27f3d5fcb31aaa50760cec374c4d40139312f19d96856b30e9536fb52f224e399a5d2ce072b4e1d3bf73be8794e333ccf1f21"
+        },
+        "plaintext_hex": "30313233343536373839",
+        "expected_overhead": 10
+      },
+      {
+        "name": "wide-bin-tag32-sigil",
+        "mode": "angstrom",
+        "recipe": {
+          "profile": 48,
+          "recipient_public_hex": "0460fed4ba255a9d31c961eb74c6356d68c049b8923b61fa6ce669622e60f29fb67903fe1008b8bc99a41ae9e95628bc64f2f1b20c2d7e9f5177a3c294d4462299",
+          "recipient_private_hex": "c9afa9d845ba75166b5c215767b1d6934e50c3db36e89b127b8a622b120f6721",
+          "locator": {
+            "scheme": "https",
+            "key_id_class": 2,
+            "body_hex": "6b61732e6578616d706c652e636f6d2f6b61732f7631332f727770",
+            "key_id_hex": "0011223344556677"
+          },
+          "policy": {
+            "namespaces": [
+              {
+                "authority": "defense.local",
+                "attributes": [
+                  {
+                    "name": "classification",
+                    "values": [
+                      "secret"
+                    ],
+                    "rule": 1
+                  }
+                ]
+              }
+            ]
+          },
+          "policy_disposition": "plaintext",
+          "angstrom_word": 94,
+          "container_id_hex": "0102030405060708090a0b0c0d0e0f10",
+          "atom_ids": [
+            {
+              "wide": true,
+              "kid": 1,
+              "iv": 1
+            }
+          ],
+          "atom_only_sizes": true
+        },
+        "plaintext_hex": "30313233343536373839",
+        "expected_overhead": 14
+      },
+      {
+        "name": "wide-bin-tag64-sigil",
+        "mode": "angstrom",
+        "recipe": {
+          "profile": 48,
+          "recipient_public_hex": "0460fed4ba255a9d31c961eb74c6356d68c049b8923b61fa6ce669622e60f29fb67903fe1008b8bc99a41ae9e95628bc64f2f1b20c2d7e9f5177a3c294d4462299",
+          "recipient_private_hex": "c9afa9d845ba75166b5c215767b1d6934e50c3db36e89b127b8a622b120f6721",
+          "locator": {
+            "scheme": "https",
+            "key_id_class": 2,
+            "body_hex": "6b61732e6578616d706c652e636f6d2f6b61732f7631332f727770",
+            "key_id_hex": "0011223344556677"
+          },
+          "policy": {
+            "namespaces": [
+              {
+                "authority": "defense.local",
+                "attributes": [
+                  {
+                    "name": "classification",
+                    "values": [
+                      "secret"
+                    ],
+                    "rule": 1
+                  }
+                ]
+              }
+            ]
+          },
+          "policy_disposition": "plaintext",
+          "angstrom_word": 110,
+          "container_id_hex": "0102030405060708090a0b0c0d0e0f10",
+          "atom_ids": [
+            {
+              "wide": true,
+              "kid": 1,
+              "iv": 1
+            }
+          ],
+          "atom_only_sizes": true
+        },
+        "plaintext_hex": "30313233343536373839",
+        "expected_overhead": 18
+      },
+      {
+        "name": "wide-bin-tag96-sigil",
+        "mode": "angstrom",
+        "recipe": {
+          "profile": 48,
+          "recipient_public_hex": "0460fed4ba255a9d31c961eb74c6356d68c049b8923b61fa6ce669622e60f29fb67903fe1008b8bc99a41ae9e95628bc64f2f1b20c2d7e9f5177a3c294d4462299",
+          "recipient_private_hex": "c9afa9d845ba75166b5c215767b1d6934e50c3db36e89b127b8a622b120f6721",
+          "locator": {
+            "scheme": "https",
+            "key_id_class": 2,
+            "body_hex": "6b61732e6578616d706c652e636f6d2f6b61732f7631332f727770",
+            "key_id_hex": "0011223344556677"
+          },
+          "policy": {
+            "namespaces": [
+              {
+                "authority": "defense.local",
+                "attributes": [
+                  {
+                    "name": "classification",
+                    "values": [
+                      "secret"
+                    ],
+                    "rule": 1
+                  }
+                ]
+              }
+            ]
+          },
+          "policy_disposition": "plaintext",
+          "angstrom_word": 126,
+          "container_id_hex": "0102030405060708090a0b0c0d0e0f10",
+          "atom_ids": [
+            {
+              "wide": true,
+              "kid": 1,
+              "iv": 1
+            }
+          ],
+          "atom_only_sizes": true
+        },
+        "plaintext_hex": "30313233343536373839",
+        "expected_overhead": 22
+      },
+      {
+        "name": "narrow-str-zeroauth-sigil",
+        "mode": "angstrom",
+        "recipe": {
+          "profile": 48,
+          "recipient_public_hex": "0460fed4ba255a9d31c961eb74c6356d68c049b8923b61fa6ce669622e60f29fb67903fe1008b8bc99a41ae9e95628bc64f2f1b20c2d7e9f5177a3c294d4462299",
+          "recipient_private_hex": "c9afa9d845ba75166b5c215767b1d6934e50c3db36e89b127b8a622b120f6721",
+          "locator": {
+            "scheme": "https",
+            "key_id_class": 2,
+            "body_hex": "6b61732e6578616d706c652e636f6d2f6b61732f7631332f727770",
+            "key_id_hex": "0011223344556677"
+          },
+          "policy": {
+            "namespaces": [
+              {
+                "authority": "defense.local",
+                "attributes": [
+                  {
+                    "name": "classification",
+                    "values": [
+                      "secret"
+                    ],
+                    "rule": 1
+                  }
+                ]
+              }
+            ]
+          },
+          "policy_disposition": "plaintext",
+          "angstrom_word": 130,
+          "container_id_hex": "0102030405060708090a0b0c0d0e0f10",
+          "atom_ids": [
+            {
+              "value": 1
+            }
+          ],
+          "atom_only_sizes": true,
+          "zero_auth_container_mechanism": "parquet-v2",
+          "container_signer_public_hex": "03480011fd860eae308cc4291ee974eaa40ded6e99e1a51cca5d1e694fdb855afb",
+          "container_signature_hex": "14fb7011a513f1f20e8e7cc167e27f3d5fcb31aaa50760cec374c4d40139312f091e3ac402dc390384082af94e706e0b17376d2ca1375c7f60a2c1c98cd10325"
+        },
+        "plaintext_hex": "30313233343536373839",
+        "expected_overhead": 8
+      },
+      {
+        "name": "narrow-str-tag32-sigil",
+        "mode": "angstrom",
+        "recipe": {
+          "profile": 48,
+          "recipient_public_hex": "0460fed4ba255a9d31c961eb74c6356d68c049b8923b61fa6ce669622e60f29fb67903fe1008b8bc99a41ae9e95628bc64f2f1b20c2d7e9f5177a3c294d4462299",
+          "recipient_private_hex": "c9afa9d845ba75166b5c215767b1d6934e50c3db36e89b127b8a622b120f6721",
+          "locator": {
+            "scheme": "https",
+            "key_id_class": 2,
+            "body_hex": "6b61732e6578616d706c652e636f6d2f6b61732f7631332f727770",
+            "key_id_hex": "0011223344556677"
+          },
+          "policy": {
+            "namespaces": [
+              {
+                "authority": "defense.local",
+                "attributes": [
+                  {
+                    "name": "classification",
+                    "values": [
+                      "secret"
+                    ],
+                    "rule": 1
+                  }
+                ]
+              }
+            ]
+          },
+          "policy_disposition": "plaintext",
+          "angstrom_word": 146,
+          "container_id_hex": "0102030405060708090a0b0c0d0e0f10",
+          "atom_ids": [
+            {
+              "value": 1
+            }
+          ],
+          "atom_only_sizes": true
+        },
+        "plaintext_hex": "30313233343536373839",
+        "expected_overhead": 13
+      },
+      {
+        "name": "narrow-str-tag64-sigil",
+        "mode": "angstrom",
+        "recipe": {
+          "profile": 48,
+          "recipient_public_hex": "0460fed4ba255a9d31c961eb74c6356d68c049b8923b61fa6ce669622e60f29fb67903fe1008b8bc99a41ae9e95628bc64f2f1b20c2d7e9f5177a3c294d4462299",
+          "recipient_private_hex": "c9afa9d845ba75166b5c215767b1d6934e50c3db36e89b127b8a622b120f6721",
+          "locator": {
+            "scheme": "https",
+            "key_id_class": 2,
+            "body_hex": "6b61732e6578616d706c652e636f6d2f6b61732f7631332f727770",
+            "key_id_hex": "0011223344556677"
+          },
+          "policy": {
+            "namespaces": [
+              {
+                "authority": "defense.local",
+                "attributes": [
+                  {
+                    "name": "classification",
+                    "values": [
+                      "secret"
+                    ],
+                    "rule": 1
+                  }
+                ]
+              }
+            ]
+          },
+          "policy_disposition": "plaintext",
+          "angstrom_word": 162,
+          "container_id_hex": "0102030405060708090a0b0c0d0e0f10",
+          "atom_ids": [
+            {
+              "value": 1
+            }
+          ],
+          "atom_only_sizes": true
+        },
+        "plaintext_hex": "30313233343536373839",
+        "expected_overhead": 18
+      },
+      {
+        "name": "narrow-str-tag96-sigil",
+        "mode": "angstrom",
+        "recipe": {
+          "profile": 48,
+          "recipient_public_hex": "0460fed4ba255a9d31c961eb74c6356d68c049b8923b61fa6ce669622e60f29fb67903fe1008b8bc99a41ae9e95628bc64f2f1b20c2d7e9f5177a3c294d4462299",
+          "recipient_private_hex": "c9afa9d845ba75166b5c215767b1d6934e50c3db36e89b127b8a622b120f6721",
+          "locator": {
+            "scheme": "https",
+            "key_id_class": 2,
+            "body_hex": "6b61732e6578616d706c652e636f6d2f6b61732f7631332f727770",
+            "key_id_hex": "0011223344556677"
+          },
+          "policy": {
+            "namespaces": [
+              {
+                "authority": "defense.local",
+                "attributes": [
+                  {
+                    "name": "classification",
+                    "values": [
+                      "secret"
+                    ],
+                    "rule": 1
+                  }
+                ]
+              }
+            ]
+          },
+          "policy_disposition": "plaintext",
+          "angstrom_word": 178,
+          "container_id_hex": "0102030405060708090a0b0c0d0e0f10",
+          "atom_ids": [
+            {
+              "value": 1
+            }
+          ],
+          "atom_only_sizes": true
+        },
+        "plaintext_hex": "30313233343536373839",
+        "expected_overhead": 24
+      },
+      {
+        "name": "narrow-str-zeroauth-nosigil",
+        "mode": "angstrom",
+        "recipe": {
+          "profile": 48,
+          "recipient_public_hex": "0460fed4ba255a9d31c961eb74c6356d68c049b8923b61fa6ce669622e60f29fb67903fe1008b8bc99a41ae9e95628bc64f2f1b20c2d7e9f5177a3c294d4462299",
+          "recipient_private_hex": "c9afa9d845ba75166b5c215767b1d6934e50c3db36e89b127b8a622b120f6721",
+          "locator": {
+            "scheme": "https",
+            "key_id_class": 2,
+            "body_hex": "6b61732e6578616d706c652e636f6d2f6b61732f7631332f727770",
+            "key_id_hex": "0011223344556677"
+          },
+          "policy": {
+            "namespaces": [
+              {
+                "authority": "defense.local",
+                "attributes": [
+                  {
+                    "name": "classification",
+                    "values": [
+                      "secret"
+                    ],
+                    "rule": 1
+                  }
+                ]
+              }
+            ]
+          },
+          "policy_disposition": "plaintext",
+          "angstrom_word": 128,
+          "container_id_hex": "0102030405060708090a0b0c0d0e0f10",
+          "atom_ids": [
+            {
+              "value": 1
+            }
+          ],
+          "atom_only_sizes": true,
+          "zero_auth_container_mechanism": "parquet-v2",
+          "container_signer_public_hex": "03480011fd860eae308cc4291ee974eaa40ded6e99e1a51cca5d1e694fdb855afb",
+          "container_signature_hex": "14fb7011a513f1f20e8e7cc167e27f3d5fcb31aaa50760cec374c4d40139312f4d7859560232942e2bc2e8422ba561ed153bf5ca6f591c68059518f5fbc2623c"
+        },
+        "plaintext_hex": "30313233343536373839",
+        "expected_overhead": 6
+      },
+      {
+        "name": "narrow-str-tag32-nosigil",
+        "mode": "angstrom",
+        "recipe": {
+          "profile": 48,
+          "recipient_public_hex": "0460fed4ba255a9d31c961eb74c6356d68c049b8923b61fa6ce669622e60f29fb67903fe1008b8bc99a41ae9e95628bc64f2f1b20c2d7e9f5177a3c294d4462299",
+          "recipient_private_hex": "c9afa9d845ba75166b5c215767b1d6934e50c3db36e89b127b8a622b120f6721",
+          "locator": {
+            "scheme": "https",
+            "key_id_class": 2,
+            "body_hex": "6b61732e6578616d706c652e636f6d2f6b61732f7631332f727770",
+            "key_id_hex": "0011223344556677"
+          },
+          "policy": {
+            "namespaces": [
+              {
+                "authority": "defense.local",
+                "attributes": [
+                  {
+                    "name": "classification",
+                    "values": [
+                      "secret"
+                    ],
+                    "rule": 1
+                  }
+                ]
+              }
+            ]
+          },
+          "policy_disposition": "plaintext",
+          "angstrom_word": 144,
+          "container_id_hex": "0102030405060708090a0b0c0d0e0f10",
+          "atom_ids": [
+            {
+              "value": 1
+            }
+          ],
+          "atom_only_sizes": true
+        },
+        "plaintext_hex": "30313233343536373839",
+        "expected_overhead": 11
+      },
+      {
+        "name": "narrow-str-tag64-nosigil",
+        "mode": "angstrom",
+        "recipe": {
+          "profile": 48,
+          "recipient_public_hex": "0460fed4ba255a9d31c961eb74c6356d68c049b8923b61fa6ce669622e60f29fb67903fe1008b8bc99a41ae9e95628bc64f2f1b20c2d7e9f5177a3c294d4462299",
+          "recipient_private_hex": "c9afa9d845ba75166b5c215767b1d6934e50c3db36e89b127b8a622b120f6721",
+          "locator": {
+            "scheme": "https",
+            "key_id_class": 2,
+            "body_hex": "6b61732e6578616d706c652e636f6d2f6b61732f7631332f727770",
+            "key_id_hex": "0011223344556677"
+          },
+          "policy": {
+            "namespaces": [
+              {
+                "authority": "defense.local",
+                "attributes": [
+                  {
+                    "name": "classification",
+                    "values": [
+                      "secret"
+                    ],
+                    "rule": 1
+                  }
+                ]
+              }
+            ]
+          },
+          "policy_disposition": "plaintext",
+          "angstrom_word": 160,
+          "container_id_hex": "0102030405060708090a0b0c0d0e0f10",
+          "atom_ids": [
+            {
+              "value": 1
+            }
+          ],
+          "atom_only_sizes": true
+        },
+        "plaintext_hex": "30313233343536373839",
+        "expected_overhead": 16
+      },
+      {
+        "name": "narrow-str-tag96-nosigil",
+        "mode": "angstrom",
+        "recipe": {
+          "profile": 48,
+          "recipient_public_hex": "0460fed4ba255a9d31c961eb74c6356d68c049b8923b61fa6ce669622e60f29fb67903fe1008b8bc99a41ae9e95628bc64f2f1b20c2d7e9f5177a3c294d4462299",
+          "recipient_private_hex": "c9afa9d845ba75166b5c215767b1d6934e50c3db36e89b127b8a622b120f6721",
+          "locator": {
+            "scheme": "https",
+            "key_id_class": 2,
+            "body_hex": "6b61732e6578616d706c652e636f6d2f6b61732f7631332f727770",
+            "key_id_hex": "0011223344556677"
+          },
+          "policy": {
+            "namespaces": [
+              {
+                "authority": "defense.local",
+                "attributes": [
+                  {
+                    "name": "classification",
+                    "values": [
+                      "secret"
+                    ],
+                    "rule": 1
+                  }
+                ]
+              }
+            ]
+          },
+          "policy_disposition": "plaintext",
+          "angstrom_word": 176,
+          "container_id_hex": "0102030405060708090a0b0c0d0e0f10",
+          "atom_ids": [
+            {
+              "value": 1
+            }
+          ],
+          "atom_only_sizes": true
+        },
+        "plaintext_hex": "30313233343536373839",
+        "expected_overhead": 22
+      },
+      {
+        "name": "wide-str-zeroauth-sigil",
+        "mode": "angstrom",
+        "recipe": {
+          "profile": 48,
+          "recipient_public_hex": "0460fed4ba255a9d31c961eb74c6356d68c049b8923b61fa6ce669622e60f29fb67903fe1008b8bc99a41ae9e95628bc64f2f1b20c2d7e9f5177a3c294d4462299",
+          "recipient_private_hex": "c9afa9d845ba75166b5c215767b1d6934e50c3db36e89b127b8a622b120f6721",
+          "locator": {
+            "scheme": "https",
+            "key_id_class": 2,
+            "body_hex": "6b61732e6578616d706c652e636f6d2f6b61732f7631332f727770",
+            "key_id_hex": "0011223344556677"
+          },
+          "policy": {
+            "namespaces": [
+              {
+                "authority": "defense.local",
+                "attributes": [
+                  {
+                    "name": "classification",
+                    "values": [
+                      "secret"
+                    ],
+                    "rule": 1
+                  }
+                ]
+              }
+            ]
+          },
+          "policy_disposition": "plaintext",
+          "angstrom_word": 206,
+          "container_id_hex": "0102030405060708090a0b0c0d0e0f10",
+          "atom_ids": [
+            {
+              "wide": true,
+              "kid": 1,
+              "iv": 1
+            }
+          ],
+          "atom_only_sizes": true,
+          "zero_auth_container_mechanism": "parquet-v2",
+          "container_signer_public_hex": "03480011fd860eae308cc4291ee974eaa40ded6e99e1a51cca5d1e694fdb855afb",
+          "container_signature_hex": "14fb7011a513f1f20e8e7cc167e27f3d5fcb31aaa50760cec374c4d40139312f4e327e82002d337557669a396f50b5a1e545b6fbb7d61c6ae34e4ae4682ad75f"
+        },
+        "plaintext_hex": "30313233343536373839",
+        "expected_overhead": 10
+      },
+      {
+        "name": "wide-str-tag32-sigil",
+        "mode": "angstrom",
+        "recipe": {
+          "profile": 48,
+          "recipient_public_hex": "0460fed4ba255a9d31c961eb74c6356d68c049b8923b61fa6ce669622e60f29fb67903fe1008b8bc99a41ae9e95628bc64f2f1b20c2d7e9f5177a3c294d4462299",
+          "recipient_private_hex": "c9afa9d845ba75166b5c215767b1d6934e50c3db36e89b127b8a622b120f6721",
+          "locator": {
+            "scheme": "https",
+            "key_id_class": 2,
+            "body_hex": "6b61732e6578616d706c652e636f6d2f6b61732f7631332f727770",
+            "key_id_hex": "0011223344556677"
+          },
+          "policy": {
+            "namespaces": [
+              {
+                "authority": "defense.local",
+                "attributes": [
+                  {
+                    "name": "classification",
+                    "values": [
+                      "secret"
+                    ],
+                    "rule": 1
+                  }
+                ]
+              }
+            ]
+          },
+          "policy_disposition": "plaintext",
+          "angstrom_word": 222,
+          "container_id_hex": "0102030405060708090a0b0c0d0e0f10",
+          "atom_ids": [
+            {
+              "wide": true,
+              "kid": 1,
+              "iv": 1
+            }
+          ],
+          "atom_only_sizes": true
+        },
+        "plaintext_hex": "30313233343536373839",
+        "expected_overhead": 15
+      },
+      {
+        "name": "wide-str-tag64-sigil",
+        "mode": "angstrom",
+        "recipe": {
+          "profile": 48,
+          "recipient_public_hex": "0460fed4ba255a9d31c961eb74c6356d68c049b8923b61fa6ce669622e60f29fb67903fe1008b8bc99a41ae9e95628bc64f2f1b20c2d7e9f5177a3c294d4462299",
+          "recipient_private_hex": "c9afa9d845ba75166b5c215767b1d6934e50c3db36e89b127b8a622b120f6721",
+          "locator": {
+            "scheme": "https",
+            "key_id_class": 2,
+            "body_hex": "6b61732e6578616d706c652e636f6d2f6b61732f7631332f727770",
+            "key_id_hex": "0011223344556677"
+          },
+          "policy": {
+            "namespaces": [
+              {
+                "authority": "defense.local",
+                "attributes": [
+                  {
+                    "name": "classification",
+                    "values": [
+                      "secret"
+                    ],
+                    "rule": 1
+                  }
+                ]
+              }
+            ]
+          },
+          "policy_disposition": "plaintext",
+          "angstrom_word": 238,
+          "container_id_hex": "0102030405060708090a0b0c0d0e0f10",
+          "atom_ids": [
+            {
+              "wide": true,
+              "kid": 1,
+              "iv": 1
+            }
+          ],
+          "atom_only_sizes": true
+        },
+        "plaintext_hex": "30313233343536373839",
+        "expected_overhead": 20
+      },
+      {
+        "name": "wide-str-tag96-sigil",
+        "mode": "angstrom",
+        "recipe": {
+          "profile": 48,
+          "recipient_public_hex": "0460fed4ba255a9d31c961eb74c6356d68c049b8923b61fa6ce669622e60f29fb67903fe1008b8bc99a41ae9e95628bc64f2f1b20c2d7e9f5177a3c294d4462299",
+          "recipient_private_hex": "c9afa9d845ba75166b5c215767b1d6934e50c3db36e89b127b8a622b120f6721",
+          "locator": {
+            "scheme": "https",
+            "key_id_class": 2,
+            "body_hex": "6b61732e6578616d706c652e636f6d2f6b61732f7631332f727770",
+            "key_id_hex": "0011223344556677"
+          },
+          "policy": {
+            "namespaces": [
+              {
+                "authority": "defense.local",
+                "attributes": [
+                  {
+                    "name": "classification",
+                    "values": [
+                      "secret"
+                    ],
+                    "rule": 1
+                  }
+                ]
+              }
+            ]
+          },
+          "policy_disposition": "plaintext",
+          "angstrom_word": 254,
+          "container_id_hex": "0102030405060708090a0b0c0d0e0f10",
+          "atom_ids": [
+            {
+              "wide": true,
+              "kid": 1,
+              "iv": 1
+            }
+          ],
+          "atom_only_sizes": true
+        },
+        "plaintext_hex": "30313233343536373839",
+        "expected_overhead": 26
+      },
+      {
+        "name": "wide-str-zeroauth-nosigil",
+        "mode": "angstrom",
+        "recipe": {
+          "profile": 48,
+          "recipient_public_hex": "0460fed4ba255a9d31c961eb74c6356d68c049b8923b61fa6ce669622e60f29fb67903fe1008b8bc99a41ae9e95628bc64f2f1b20c2d7e9f5177a3c294d4462299",
+          "recipient_private_hex": "c9afa9d845ba75166b5c215767b1d6934e50c3db36e89b127b8a622b120f6721",
+          "locator": {
+            "scheme": "https",
+            "key_id_class": 2,
+            "body_hex": "6b61732e6578616d706c652e636f6d2f6b61732f7631332f727770",
+            "key_id_hex": "0011223344556677"
+          },
+          "policy": {
+            "namespaces": [
+              {
+                "authority": "defense.local",
+                "attributes": [
+                  {
+                    "name": "classification",
+                    "values": [
+                      "secret"
+                    ],
+                    "rule": 1
+                  }
+                ]
+              }
+            ]
+          },
+          "policy_disposition": "plaintext",
+          "angstrom_word": 204,
+          "container_id_hex": "0102030405060708090a0b0c0d0e0f10",
+          "atom_ids": [
+            {
+              "wide": true,
+              "kid": 1,
+              "iv": 1
+            }
+          ],
+          "atom_only_sizes": true,
+          "zero_auth_container_mechanism": "parquet-v2",
+          "container_signer_public_hex": "03480011fd860eae308cc4291ee974eaa40ded6e99e1a51cca5d1e694fdb855afb",
+          "container_signature_hex": "14fb7011a513f1f20e8e7cc167e27f3d5fcb31aaa50760cec374c4d40139312f307612b2c57cc5e5d4be8b8a3df2edb8dcc3cc167900ba3e5dd7fbefbc014ffc"
+        },
+        "plaintext_hex": "30313233343536373839",
+        "expected_overhead": 8
+      },
+      {
+        "name": "wide-str-tag32-nosigil",
+        "mode": "angstrom",
+        "recipe": {
+          "profile": 48,
+          "recipient_public_hex": "0460fed4ba255a9d31c961eb74c6356d68c049b8923b61fa6ce669622e60f29fb67903fe1008b8bc99a41ae9e95628bc64f2f1b20c2d7e9f5177a3c294d4462299",
+          "recipient_private_hex": "c9afa9d845ba75166b5c215767b1d6934e50c3db36e89b127b8a622b120f6721",
+          "locator": {
+            "scheme": "https",
+            "key_id_class": 2,
+            "body_hex": "6b61732e6578616d706c652e636f6d2f6b61732f7631332f727770",
+            "key_id_hex": "0011223344556677"
+          },
+          "policy": {
+            "namespaces": [
+              {
+                "authority": "defense.local",
+                "attributes": [
+                  {
+                    "name": "classification",
+                    "values": [
+                      "secret"
+                    ],
+                    "rule": 1
+                  }
+                ]
+              }
+            ]
+          },
+          "policy_disposition": "plaintext",
+          "angstrom_word": 220,
+          "container_id_hex": "0102030405060708090a0b0c0d0e0f10",
+          "atom_ids": [
+            {
+              "wide": true,
+              "kid": 1,
+              "iv": 1
+            }
+          ],
+          "atom_only_sizes": true
+        },
+        "plaintext_hex": "30313233343536373839",
+        "expected_overhead": 13
+      },
+      {
+        "name": "wide-str-tag64-nosigil",
+        "mode": "angstrom",
+        "recipe": {
+          "profile": 48,
+          "recipient_public_hex": "0460fed4ba255a9d31c961eb74c6356d68c049b8923b61fa6ce669622e60f29fb67903fe1008b8bc99a41ae9e95628bc64f2f1b20c2d7e9f5177a3c294d4462299",
+          "recipient_private_hex": "c9afa9d845ba75166b5c215767b1d6934e50c3db36e89b127b8a622b120f6721",
+          "locator": {
+            "scheme": "https",
+            "key_id_class": 2,
+            "body_hex": "6b61732e6578616d706c652e636f6d2f6b61732f7631332f727770",
+            "key_id_hex": "0011223344556677"
+          },
+          "policy": {
+            "namespaces": [
+              {
+                "authority": "defense.local",
+                "attributes": [
+                  {
+                    "name": "classification",
+                    "values": [
+                      "secret"
+                    ],
+                    "rule": 1
+                  }
+                ]
+              }
+            ]
+          },
+          "policy_disposition": "plaintext",
+          "angstrom_word": 236,
+          "container_id_hex": "0102030405060708090a0b0c0d0e0f10",
+          "atom_ids": [
+            {
+              "wide": true,
+              "kid": 1,
+              "iv": 1
+            }
+          ],
+          "atom_only_sizes": true
+        },
+        "plaintext_hex": "30313233343536373839",
+        "expected_overhead": 18
+      },
+      {
+        "name": "wide-str-tag96-nosigil",
+        "mode": "angstrom",
+        "recipe": {
+          "profile": 48,
+          "recipient_public_hex": "0460fed4ba255a9d31c961eb74c6356d68c049b8923b61fa6ce669622e60f29fb67903fe1008b8bc99a41ae9e95628bc64f2f1b20c2d7e9f5177a3c294d4462299",
+          "recipient_private_hex": "c9afa9d845ba75166b5c215767b1d6934e50c3db36e89b127b8a622b120f6721",
+          "locator": {
+            "scheme": "https",
+            "key_id_class": 2,
+            "body_hex": "6b61732e6578616d706c652e636f6d2f6b61732f7631332f727770",
+            "key_id_hex": "0011223344556677"
+          },
+          "policy": {
+            "namespaces": [
+              {
+                "authority": "defense.local",
+                "attributes": [
+                  {
+                    "name": "classification",
+                    "values": [
+                      "secret"
+                    ],
+                    "rule": 1
+                  }
+                ]
+              }
+            ]
+          },
+          "policy_disposition": "plaintext",
+          "angstrom_word": 252,
+          "container_id_hex": "0102030405060708090a0b0c0d0e0f10",
+          "atom_ids": [
+            {
+              "wide": true,
+              "kid": 1,
+              "iv": 1
+            }
+          ],
+          "atom_only_sizes": true
+        },
+        "plaintext_hex": "30313233343536373839",
+        "expected_overhead": 24
+      }
+    ]
+  },
+  "expect": {
+    "header_hex": "4c314d00300000100102030405060708090a0b0c0d0e0f10201b6b61732e6578616d706c652e636f6d2f6b61732f7631332f7277700011223344556677110031a10181a2016d646566656e73652e6c6f63616c0281a3016e636c617373696669636174696f6e02816673656372657403010b7bd1ee80f053269cd71df1fe6e2c6b02db2f98120b5e19602c08a30b0a6e3ea84bd61de06136e2d115b7c8d61d4b2e9a",
+    "atoms_hex": [
+      "00000001599e38397f32d929300c"
+    ],
+    "sizes": {
+      "header": 0,
+      "overhead": 4,
+      "total": 14
+    },
+    "info_hex": "4254444676313300100001ffff",
+    "binding_input_hex": "4c314d00300000100102030405060708090a0b0c0d0e0f10201b6b61732e6578616d706c652e636f6d2f6b61732f7631332f7277700011223344556677110031a10181a2016d646566656e73652e6c6f63616c0281a3016e636c617373696669636174696f6e0281667365637265740301",
+    "binding_hex": "0b7bd1ee80f053269cd71df1fe6e2c6b",
+    "cases": [
+      {
+        "name": "narrow-bin-tag32-nosigil",
+        "header_hex": "4c314d00300010100102030405060708090a0b0c0d0e0f10201b6b61732e6578616d706c652e636f6d2f6b61732f7631332f7277700011223344556677110031a10181a2016d646566656e73652e6c6f63616c0281a3016e636c617373696669636174696f6e0281667365637265740301ff3574141512e68f742fc3e3298b97d602db2f98120b5e19602c08a30b0a6e3ea84bd61de06136e2d115b7c8d61d4b2e9a",
+        "atoms_hex": [
+          "00000001ee484fc88b4e90456360e7b87b2d"
+        ],
+        "sizes": {
+          "header": 0,
+          "overhead": 8,
+          "total": 18
+        },
+        "info_hex": "4254444676313300100001ffff",
+        "binding_input_hex": "4c314d00300010100102030405060708090a0b0c0d0e0f10201b6b61732e6578616d706c652e636f6d2f6b61732f7631332f7277700011223344556677110031a10181a2016d646566656e73652e6c6f63616c0281a3016e636c617373696669636174696f6e0281667365637265740301",
+        "binding_hex": "ff3574141512e68f742fc3e3298b97d6"
+      },
+      {
+        "name": "narrow-bin-tag64-nosigil",
+        "header_hex": "4c314d00300020100102030405060708090a0b0c0d0e0f10201b6b61732e6578616d706c652e636f6d2f6b61732f7631332f7277700011223344556677110031a10181a2016d646566656e73652e6c6f63616c0281a3016e636c617373696669636174696f6e0281667365637265740301fa114b52377a3bc4919ab1c140cfc02b02db2f98120b5e19602c08a30b0a6e3ea84bd61de06136e2d115b7c8d61d4b2e9a",
+        "atoms_hex": [
+          "00000001ce88c9cedc28e7fe8f83cb83426b4073a342"
+        ],
+        "sizes": {
+          "header": 0,
+          "overhead": 12,
+          "total": 22
+        },
+        "info_hex": "4254444676313300100001ffff",
+        "binding_input_hex": "4c314d00300020100102030405060708090a0b0c0d0e0f10201b6b61732e6578616d706c652e636f6d2f6b61732f7631332f7277700011223344556677110031a10181a2016d646566656e73652e6c6f63616c0281a3016e636c617373696669636174696f6e0281667365637265740301",
+        "binding_hex": "fa114b52377a3bc4919ab1c140cfc02b"
+      },
+      {
+        "name": "narrow-bin-tag96-nosigil",
+        "header_hex": "4c314d00300030100102030405060708090a0b0c0d0e0f10201b6b61732e6578616d706c652e636f6d2f6b61732f7631332f7277700011223344556677110031a10181a2016d646566656e73652e6c6f63616c0281a3016e636c617373696669636174696f6e02816673656372657403016781e29308b0cc458b79004da18d32c902db2f98120b5e19602c08a30b0a6e3ea84bd61de06136e2d115b7c8d61d4b2e9a",
+        "atoms_hex": [
+          "00000001500aaaf072aa2ba167c86f9cb2827018a1ea3e6e029f"
+        ],
+        "sizes": {
+          "header": 0,
+          "overhead": 16,
+          "total": 26
+        },
+        "info_hex": "4254444676313300100001ffff",
+        "binding_input_hex": "4c314d00300030100102030405060708090a0b0c0d0e0f10201b6b61732e6578616d706c652e636f6d2f6b61732f7631332f7277700011223344556677110031a10181a2016d646566656e73652e6c6f63616c0281a3016e636c617373696669636174696f6e0281667365637265740301",
+        "binding_hex": "6781e29308b0cc458b79004da18d32c9"
+      },
+      {
+        "name": "narrow-bin-zeroauth-sigil",
+        "header_hex": "4c314d00300002100102030405060708090a0b0c0d0e0f10201b6b61732e6578616d706c652e636f6d2f6b61732f7631332f7277700011223344556677110031a10181a2016d646566656e73652e6c6f63616c0281a3016e636c617373696669636174696f6e02816673656372657403019c8319fddeee1ebbccdb17722d3ebcdd02db2f98120b5e19602c08a30b0a6e3ea84bd61de06136e2d115b7c8d61d4b2e9a",
+        "atoms_hex": [
+          "743a0000000117de5583ec8069b984d0"
+        ],
+        "sizes": {
+          "header": 0,
+          "overhead": 6,
+          "total": 16
+        },
+        "info_hex": "4254444676313300100001ffff",
+        "binding_input_hex": "4c314d00300002100102030405060708090a0b0c0d0e0f10201b6b61732e6578616d706c652e636f6d2f6b61732f7631332f7277700011223344556677110031a10181a2016d646566656e73652e6c6f63616c0281a3016e636c617373696669636174696f6e0281667365637265740301",
+        "binding_hex": "9c8319fddeee1ebbccdb17722d3ebcdd"
+      },
+      {
+        "name": "narrow-bin-tag32-sigil",
+        "header_hex": "4c314d00300012100102030405060708090a0b0c0d0e0f10201b6b61732e6578616d706c652e636f6d2f6b61732f7631332f7277700011223344556677110031a10181a2016d646566656e73652e6c6f63616c0281a3016e636c617373696669636174696f6e02816673656372657403013dd6a2915ec666e39ba781a5e792c69d02db2f98120b5e19602c08a30b0a6e3ea84bd61de06136e2d115b7c8d61d4b2e9a",
+        "atoms_hex": [
+          "743a00000001cd433a68d3c5c8fed0fc26335e1f"
+        ],
+        "sizes": {
+          "header": 0,
+          "overhead": 10,
+          "total": 20
+        },
+        "info_hex": "4254444676313300100001ffff",
+        "binding_input_hex": "4c314d00300012100102030405060708090a0b0c0d0e0f10201b6b61732e6578616d706c652e636f6d2f6b61732f7631332f7277700011223344556677110031a10181a2016d646566656e73652e6c6f63616c0281a3016e636c617373696669636174696f6e0281667365637265740301",
+        "binding_hex": "3dd6a2915ec666e39ba781a5e792c69d"
+      },
+      {
+        "name": "narrow-bin-tag64-sigil",
+        "header_hex": "4c314d00300022100102030405060708090a0b0c0d0e0f10201b6b61732e6578616d706c652e636f6d2f6b61732f7631332f7277700011223344556677110031a10181a2016d646566656e73652e6c6f63616c0281a3016e636c617373696669636174696f6e02816673656372657403015343e8483a993129aeadef1bcf16b14d02db2f98120b5e19602c08a30b0a6e3ea84bd61de06136e2d115b7c8d61d4b2e9a",
+        "atoms_hex": [
+          "743a0000000131055e62f2aa2568fc41342c9b3ce6786e71"
+        ],
+        "sizes": {
+          "header": 0,
+          "overhead": 14,
+          "total": 24
+        },
+        "info_hex": "4254444676313300100001ffff",
+        "binding_input_hex": "4c314d00300022100102030405060708090a0b0c0d0e0f10201b6b61732e6578616d706c652e636f6d2f6b61732f7631332f7277700011223344556677110031a10181a2016d646566656e73652e6c6f63616c0281a3016e636c617373696669636174696f6e0281667365637265740301",
+        "binding_hex": "5343e8483a993129aeadef1bcf16b14d"
+      },
+      {
+        "name": "narrow-bin-tag96-sigil",
+        "header_hex": "4c314d00300032100102030405060708090a0b0c0d0e0f10201b6b61732e6578616d706c652e636f6d2f6b61732f7631332f7277700011223344556677110031a10181a2016d646566656e73652e6c6f63616c0281a3016e636c617373696669636174696f6e0281667365637265740301b115bef93d5d28a02b74ff4163f7352f02db2f98120b5e19602c08a30b0a6e3ea84bd61de06136e2d115b7c8d61d4b2e9a",
+        "atoms_hex": [
+          "743a000000012ff8365411512a8344059cabcb8ee052d83b57492362"
+        ],
+        "sizes": {
+          "header": 0,
+          "overhead": 18,
+          "total": 28
+        },
+        "info_hex": "4254444676313300100001ffff",
+        "binding_input_hex": "4c314d00300032100102030405060708090a0b0c0d0e0f10201b6b61732e6578616d706c652e636f6d2f6b61732f7631332f7277700011223344556677110031a10181a2016d646566656e73652e6c6f63616c0281a3016e636c617373696669636174696f6e0281667365637265740301",
+        "binding_hex": "b115bef93d5d28a02b74ff4163f7352f"
+      },
+      {
+        "name": "wide-bin-zeroauth-nosigil",
+        "header_hex": "4c314d0030004c100102030405060708090a0b0c0d0e0f10201b6b61732e6578616d706c652e636f6d2f6b61732f7631332f7277700011223344556677110031a10181a2016d646566656e73652e6c6f63616c0281a3016e636c617373696669636174696f6e028166736563726574030178aedc26011fcd56c4d1625c29021e5d02db2f98120b5e19602c08a30b0a6e3ea84bd61de06136e2d115b7c8d61d4b2e9a",
+        "atoms_hex": [
+          "0000000100000001c1948649fe99f9324660"
+        ],
+        "sizes": {
+          "header": 0,
+          "overhead": 8,
+          "total": 18
+        },
+        "info_hex": "4254444676313300100001ffff",
+        "binding_input_hex": "4c314d0030004c100102030405060708090a0b0c0d0e0f10201b6b61732e6578616d706c652e636f6d2f6b61732f7631332f7277700011223344556677110031a10181a2016d646566656e73652e6c6f63616c0281a3016e636c617373696669636174696f6e0281667365637265740301",
+        "binding_hex": "78aedc26011fcd56c4d1625c29021e5d"
+      },
+      {
+        "name": "wide-bin-tag32-nosigil",
+        "header_hex": "4c314d0030005c100102030405060708090a0b0c0d0e0f10201b6b61732e6578616d706c652e636f6d2f6b61732f7631332f7277700011223344556677110031a10181a2016d646566656e73652e6c6f63616c0281a3016e636c617373696669636174696f6e02816673656372657403015f1c33ecc936a980da325c30ab756bbb02db2f98120b5e19602c08a30b0a6e3ea84bd61de06136e2d115b7c8d61d4b2e9a",
+        "atoms_hex": [
+          "000000010000000167e6d91a3304c6d5a4d47340bf3d"
+        ],
+        "sizes": {
+          "header": 0,
+          "overhead": 12,
+          "total": 22
+        },
+        "info_hex": "4254444676313300100001ffff",
+        "binding_input_hex": "4c314d0030005c100102030405060708090a0b0c0d0e0f10201b6b61732e6578616d706c652e636f6d2f6b61732f7631332f7277700011223344556677110031a10181a2016d646566656e73652e6c6f63616c0281a3016e636c617373696669636174696f6e0281667365637265740301",
+        "binding_hex": "5f1c33ecc936a980da325c30ab756bbb"
+      },
+      {
+        "name": "wide-bin-tag64-nosigil",
+        "header_hex": "4c314d0030006c100102030405060708090a0b0c0d0e0f10201b6b61732e6578616d706c652e636f6d2f6b61732f7631332f7277700011223344556677110031a10181a2016d646566656e73652e6c6f63616c0281a3016e636c617373696669636174696f6e028166736563726574030187800142b8a5acb2e7fbe27f93859db902db2f98120b5e19602c08a30b0a6e3ea84bd61de06136e2d115b7c8d61d4b2e9a",
+        "atoms_hex": [
+          "000000010000000185e5ea0a1f260d47a0134b90b7c77f4b71d5"
+        ],
+        "sizes": {
+          "header": 0,
+          "overhead": 16,
+          "total": 26
+        },
+        "info_hex": "4254444676313300100001ffff",
+        "binding_input_hex": "4c314d0030006c100102030405060708090a0b0c0d0e0f10201b6b61732e6578616d706c652e636f6d2f6b61732f7631332f7277700011223344556677110031a10181a2016d646566656e73652e6c6f63616c0281a3016e636c617373696669636174696f6e0281667365637265740301",
+        "binding_hex": "87800142b8a5acb2e7fbe27f93859db9"
+      },
+      {
+        "name": "wide-bin-tag96-nosigil",
+        "header_hex": "4c314d0030007c100102030405060708090a0b0c0d0e0f10201b6b61732e6578616d706c652e636f6d2f6b61732f7631332f7277700011223344556677110031a10181a2016d646566656e73652e6c6f63616c0281a3016e636c617373696669636174696f6e02816673656372657403010e62c956b665809155da3416855cdecf02db2f98120b5e19602c08a30b0a6e3ea84bd61de06136e2d115b7c8d61d4b2e9a",
+        "atoms_hex": [
+          "00000001000000012513d865b7e6fe9231f201b42b2602581a62b64839d6"
+        ],
+        "sizes": {
+          "header": 0,
+          "overhead": 20,
+          "total": 30
+        },
+        "info_hex": "4254444676313300100001ffff",
+        "binding_input_hex": "4c314d0030007c100102030405060708090a0b0c0d0e0f10201b6b61732e6578616d706c652e636f6d2f6b61732f7631332f7277700011223344556677110031a10181a2016d646566656e73652e6c6f63616c0281a3016e636c617373696669636174696f6e0281667365637265740301",
+        "binding_hex": "0e62c956b665809155da3416855cdecf"
+      },
+      {
+        "name": "wide-bin-zeroauth-sigil",
+        "header_hex": "4c314d0030004e100102030405060708090a0b0c0d0e0f10201b6b61732e6578616d706c652e636f6d2f6b61732f7631332f7277700011223344556677110031a10181a2016d646566656e73652e6c6f63616c0281a3016e636c617373696669636174696f6e0281667365637265740301d578c0ba5b34088b2c7060d83ecaebf502db2f98120b5e19602c08a30b0a6e3ea84bd61de06136e2d115b7c8d61d4b2e9a",
+        "atoms_hex": [
+          "543a00000001000000015cb2cd9659da5c03d897"
+        ],
+        "sizes": {
+          "header": 0,
+          "overhead": 10,
+          "total": 20
+        },
+        "info_hex": "4254444676313300100001ffff",
+        "binding_input_hex": "4c314d0030004e100102030405060708090a0b0c0d0e0f10201b6b61732e6578616d706c652e636f6d2f6b61732f7631332f7277700011223344556677110031a10181a2016d646566656e73652e6c6f63616c0281a3016e636c617373696669636174696f6e0281667365637265740301",
+        "binding_hex": "d578c0ba5b34088b2c7060d83ecaebf5"
+      },
+      {
+        "name": "wide-bin-tag32-sigil",
+        "header_hex": "4c314d0030005e100102030405060708090a0b0c0d0e0f10201b6b61732e6578616d706c652e636f6d2f6b61732f7631332f7277700011223344556677110031a10181a2016d646566656e73652e6c6f63616c0281a3016e636c617373696669636174696f6e02816673656372657403015f4dee76e11d4075e70eeae05968d53802db2f98120b5e19602c08a30b0a6e3ea84bd61de06136e2d115b7c8d61d4b2e9a",
+        "atoms_hex": [
+          "543a0000000100000001044ae08e7f72141ab9cb7c19eebe"
+        ],
+        "sizes": {
+          "header": 0,
+          "overhead": 14,
+          "total": 24
+        },
+        "info_hex": "4254444676313300100001ffff",
+        "binding_input_hex": "4c314d0030005e100102030405060708090a0b0c0d0e0f10201b6b61732e6578616d706c652e636f6d2f6b61732f7631332f7277700011223344556677110031a10181a2016d646566656e73652e6c6f63616c0281a3016e636c617373696669636174696f6e0281667365637265740301",
+        "binding_hex": "5f4dee76e11d4075e70eeae05968d538"
+      },
+      {
+        "name": "wide-bin-tag64-sigil",
+        "header_hex": "4c314d0030006e100102030405060708090a0b0c0d0e0f10201b6b61732e6578616d706c652e636f6d2f6b61732f7631332f7277700011223344556677110031a10181a2016d646566656e73652e6c6f63616c0281a3016e636c617373696669636174696f6e0281667365637265740301c7b9f427b85c0a330c1d7688d6ae6d0702db2f98120b5e19602c08a30b0a6e3ea84bd61de06136e2d115b7c8d61d4b2e9a",
+        "atoms_hex": [
+          "543a0000000100000001457c97595618245c3038f15fba29f8b24568"
+        ],
+        "sizes": {
+          "header": 0,
+          "overhead": 18,
+          "total": 28
+        },
+        "info_hex": "4254444676313300100001ffff",
+        "binding_input_hex": "4c314d0030006e100102030405060708090a0b0c0d0e0f10201b6b61732e6578616d706c652e636f6d2f6b61732f7631332f7277700011223344556677110031a10181a2016d646566656e73652e6c6f63616c0281a3016e636c617373696669636174696f6e0281667365637265740301",
+        "binding_hex": "c7b9f427b85c0a330c1d7688d6ae6d07"
+      },
+      {
+        "name": "wide-bin-tag96-sigil",
+        "header_hex": "4c314d0030007e100102030405060708090a0b0c0d0e0f10201b6b61732e6578616d706c652e636f6d2f6b61732f7631332f7277700011223344556677110031a10181a2016d646566656e73652e6c6f63616c0281a3016e636c617373696669636174696f6e0281667365637265740301ae1ea3e6aa2a55f7f3df229f661ea87502db2f98120b5e19602c08a30b0a6e3ea84bd61de06136e2d115b7c8d61d4b2e9a",
+        "atoms_hex": [
+          "543a0000000100000001d1066eb9de476f9b17c0440bf3caf1813c3644b23537"
+        ],
+        "sizes": {
+          "header": 0,
+          "overhead": 22,
+          "total": 32
+        },
+        "info_hex": "4254444676313300100001ffff",
+        "binding_input_hex": "4c314d0030007e100102030405060708090a0b0c0d0e0f10201b6b61732e6578616d706c652e636f6d2f6b61732f7631332f7277700011223344556677110031a10181a2016d646566656e73652e6c6f63616c0281a3016e636c617373696669636174696f6e0281667365637265740301",
+        "binding_hex": "ae1ea3e6aa2a55f7f3df229f661ea875"
+      },
+      {
+        "name": "narrow-str-zeroauth-sigil",
+        "header_hex": "4c314d00300082100102030405060708090a0b0c0d0e0f10201b6b61732e6578616d706c652e636f6d2f6b61732f7631332f7277700011223344556677110031a10181a2016d646566656e73652e6c6f63616c0281a3016e636c617373696669636174696f6e0281667365637265740301ef8d1e0357648e01df262bbb6765862a02db2f98120b5e19602c08a30b0a6e3ea84bd61de06136e2d115b7c8d61d4b2e9a",
+        "atoms_hex": [
+          "743a423a516e384e756e416e7a3262517167"
+        ],
+        "sizes": {
+          "header": 0,
+          "overhead": 8,
+          "total": 18
+        },
+        "info_hex": "4254444676313300100001ffff",
+        "binding_input_hex": "4c314d00300082100102030405060708090a0b0c0d0e0f10201b6b61732e6578616d706c652e636f6d2f6b61732f7631332f7277700011223344556677110031a10181a2016d646566656e73652e6c6f63616c0281a3016e636c617373696669636174696f6e0281667365637265740301",
+        "binding_hex": "ef8d1e0357648e01df262bbb6765862a"
+      },
+      {
+        "name": "narrow-str-tag32-sigil",
+        "header_hex": "4c314d00300092100102030405060708090a0b0c0d0e0f10201b6b61732e6578616d706c652e636f6d2f6b61732f7631332f7277700011223344556677110031a10181a2016d646566656e73652e6c6f63616c0281a3016e636c617373696669636174696f6e02816673656372657403017e34cd879d64f4648ebb85c33d6d0c3902db2f98120b5e19602c08a30b0a6e3ea84bd61de06136e2d115b7c8d61d4b2e9a",
+        "atoms_hex": [
+          "743a423a414863357a614256486c4d436339526d686538"
+        ],
+        "sizes": {
+          "header": 0,
+          "overhead": 13,
+          "total": 23
+        },
+        "info_hex": "4254444676313300100001ffff",
+        "binding_input_hex": "4c314d00300092100102030405060708090a0b0c0d0e0f10201b6b61732e6578616d706c652e636f6d2f6b61732f7631332f7277700011223344556677110031a10181a2016d646566656e73652e6c6f63616c0281a3016e636c617373696669636174696f6e0281667365637265740301",
+        "binding_hex": "7e34cd879d64f4648ebb85c33d6d0c39"
+      },
+      {
+        "name": "narrow-str-tag64-sigil",
+        "header_hex": "4c314d003000a2100102030405060708090a0b0c0d0e0f10201b6b61732e6578616d706c652e636f6d2f6b61732f7631332f7277700011223344556677110031a10181a2016d646566656e73652e6c6f63616c0281a3016e636c617373696669636174696f6e02816673656372657403013f5d530eb6483e714c4fccdbd761a60502db2f98120b5e19602c08a30b0a6e3ea84bd61de06136e2d115b7c8d61d4b2e9a",
+        "atoms_hex": [
+          "743a423a49374c4c416468674653372b42726e6958623772344a6e53"
+        ],
+        "sizes": {
+          "header": 0,
+          "overhead": 18,
+          "total": 28
+        },
+        "info_hex": "4254444676313300100001ffff",
+        "binding_input_hex": "4c314d003000a2100102030405060708090a0b0c0d0e0f10201b6b61732e6578616d706c652e636f6d2f6b61732f7631332f7277700011223344556677110031a10181a2016d646566656e73652e6c6f63616c0281a3016e636c617373696669636174696f6e0281667365637265740301",
+        "binding_hex": "3f5d530eb6483e714c4fccdbd761a605"
+      },
+      {
+        "name": "narrow-str-tag96-sigil",
+        "header_hex": "4c314d003000b2100102030405060708090a0b0c0d0e0f10201b6b61732e6578616d706c652e636f6d2f6b61732f7631332f7277700011223344556677110031a10181a2016d646566656e73652e6c6f63616c0281a3016e636c617373696669636174696f6e0281667365637265740301c1e7a91d07e14255926aea41c26dcabe02db2f98120b5e19602c08a30b0a6e3ea84bd61de06136e2d115b7c8d61d4b2e9a",
+        "atoms_hex": [
+          "743a423a497354786a327a416c3839594246416f7a4c30726a694357484f68765777"
+        ],
+        "sizes": {
+          "header": 0,
+          "overhead": 24,
+          "total": 34
+        },
+        "info_hex": "4254444676313300100001ffff",
+        "binding_input_hex": "4c314d003000b2100102030405060708090a0b0c0d0e0f10201b6b61732e6578616d706c652e636f6d2f6b61732f7631332f7277700011223344556677110031a10181a2016d646566656e73652e6c6f63616c0281a3016e636c617373696669636174696f6e0281667365637265740301",
+        "binding_hex": "c1e7a91d07e14255926aea41c26dcabe"
+      },
+      {
+        "name": "narrow-str-zeroauth-nosigil",
+        "header_hex": "4c314d00300080100102030405060708090a0b0c0d0e0f10201b6b61732e6578616d706c652e636f6d2f6b61732f7631332f7277700011223344556677110031a10181a2016d646566656e73652e6c6f63616c0281a3016e636c617373696669636174696f6e0281667365637265740301712f7d2545b227ad22e149bb16bca24e02db2f98120b5e19602c08a30b0a6e3ea84bd61de06136e2d115b7c8d61d4b2e9a",
+        "atoms_hex": [
+          "423a6c746f5050696e6e436b712b5567"
+        ],
+        "sizes": {
+          "header": 0,
+          "overhead": 6,
+          "total": 16
+        },
+        "info_hex": "4254444676313300100001ffff",
+        "binding_input_hex": "4c314d00300080100102030405060708090a0b0c0d0e0f10201b6b61732e6578616d706c652e636f6d2f6b61732f7631332f7277700011223344556677110031a10181a2016d646566656e73652e6c6f63616c0281a3016e636c617373696669636174696f6e0281667365637265740301",
+        "binding_hex": "712f7d2545b227ad22e149bb16bca24e"
+      },
+      {
+        "name": "narrow-str-tag32-nosigil",
+        "header_hex": "4c314d00300090100102030405060708090a0b0c0d0e0f10201b6b61732e6578616d706c652e636f6d2f6b61732f7631332f7277700011223344556677110031a10181a2016d646566656e73652e6c6f63616c0281a3016e636c617373696669636174696f6e02816673656372657403011ae7c28aeba157b942d3adb136a7c40502db2f98120b5e19602c08a30b0a6e3ea84bd61de06136e2d115b7c8d61d4b2e9a",
+        "atoms_hex": [
+          "423a75387974556a306c38597275746c356953464d"
+        ],
+        "sizes": {
+          "header": 0,
+          "overhead": 11,
+          "total": 21
+        },
+        "info_hex": "4254444676313300100001ffff",
+        "binding_input_hex": "4c314d00300090100102030405060708090a0b0c0d0e0f10201b6b61732e6578616d706c652e636f6d2f6b61732f7631332f7277700011223344556677110031a10181a2016d646566656e73652e6c6f63616c0281a3016e636c617373696669636174696f6e0281667365637265740301",
+        "binding_hex": "1ae7c28aeba157b942d3adb136a7c405"
+      },
+      {
+        "name": "narrow-str-tag64-nosigil",
+        "header_hex": "4c314d003000a0100102030405060708090a0b0c0d0e0f10201b6b61732e6578616d706c652e636f6d2f6b61732f7631332f7277700011223344556677110031a10181a2016d646566656e73652e6c6f63616c0281a3016e636c617373696669636174696f6e02816673656372657403017c401fee23dbec0d9b020010af9de09902db2f98120b5e19602c08a30b0a6e3ea84bd61de06136e2d115b7c8d61d4b2e9a",
+        "atoms_hex": [
+          "423a6e43625a646b496a463544586e4f324e4b774c3042666a2f"
+        ],
+        "sizes": {
+          "header": 0,
+          "overhead": 16,
+          "total": 26
+        },
+        "info_hex": "4254444676313300100001ffff",
+        "binding_input_hex": "4c314d003000a0100102030405060708090a0b0c0d0e0f10201b6b61732e6578616d706c652e636f6d2f6b61732f7631332f7277700011223344556677110031a10181a2016d646566656e73652e6c6f63616c0281a3016e636c617373696669636174696f6e0281667365637265740301",
+        "binding_hex": "7c401fee23dbec0d9b020010af9de099"
+      },
+      {
+        "name": "narrow-str-tag96-nosigil",
+        "header_hex": "4c314d003000b0100102030405060708090a0b0c0d0e0f10201b6b61732e6578616d706c652e636f6d2f6b61732f7631332f7277700011223344556677110031a10181a2016d646566656e73652e6c6f63616c0281a3016e636c617373696669636174696f6e028166736563726574030199e2f10fd490dc8a1980266731539a8202db2f98120b5e19602c08a30b0a6e3ea84bd61de06136e2d115b7c8d61d4b2e9a",
+        "atoms_hex": [
+          "423a457450524a316c4946336b307a4657357955524e7a4f32663363474b3551"
+        ],
+        "sizes": {
+          "header": 0,
+          "overhead": 22,
+          "total": 32
+        },
+        "info_hex": "4254444676313300100001ffff",
+        "binding_input_hex": "4c314d003000b0100102030405060708090a0b0c0d0e0f10201b6b61732e6578616d706c652e636f6d2f6b61732f7631332f7277700011223344556677110031a10181a2016d646566656e73652e6c6f63616c0281a3016e636c617373696669636174696f6e0281667365637265740301",
+        "binding_hex": "99e2f10fd490dc8a1980266731539a82"
+      },
+      {
+        "name": "wide-str-zeroauth-sigil",
+        "header_hex": "4c314d003000ce100102030405060708090a0b0c0d0e0f10201b6b61732e6578616d706c652e636f6d2f6b61732f7631332f7277700011223344556677110031a10181a2016d646566656e73652e6c6f63616c0281a3016e636c617373696669636174696f6e02816673656372657403017d8db03bdd5c8dfecda338d4cf78818902db2f98120b5e19602c08a30b0a6e3ea84bd61de06136e2d115b7c8d61d4b2e9a",
+        "atoms_hex": [
+          "543a423a423a6b726b412f624e59504937524467"
+        ],
+        "sizes": {
+          "header": 0,
+          "overhead": 10,
+          "total": 20
+        },
+        "info_hex": "4254444676313300100001ffff",
+        "binding_input_hex": "4c314d003000ce100102030405060708090a0b0c0d0e0f10201b6b61732e6578616d706c652e636f6d2f6b61732f7631332f7277700011223344556677110031a10181a2016d646566656e73652e6c6f63616c0281a3016e636c617373696669636174696f6e0281667365637265740301",
+        "binding_hex": "7d8db03bdd5c8dfecda338d4cf788189"
+      },
+      {
+        "name": "wide-str-tag32-sigil",
+        "header_hex": "4c314d003000de100102030405060708090a0b0c0d0e0f10201b6b61732e6578616d706c652e636f6d2f6b61732f7631332f7277700011223344556677110031a10181a2016d646566656e73652e6c6f63616c0281a3016e636c617373696669636174696f6e0281667365637265740301f1278b8d38b4f1ebea12effce4d1e34d02db2f98120b5e19602c08a30b0a6e3ea84bd61de06136e2d115b7c8d61d4b2e9a",
+        "atoms_hex": [
+          "543a423a423a667a684d50705047665552497449436f4f6f73"
+        ],
+        "sizes": {
+          "header": 0,
+          "overhead": 15,
+          "total": 25
+        },
+        "info_hex": "4254444676313300100001ffff",
+        "binding_input_hex": "4c314d003000de100102030405060708090a0b0c0d0e0f10201b6b61732e6578616d706c652e636f6d2f6b61732f7631332f7277700011223344556677110031a10181a2016d646566656e73652e6c6f63616c0281a3016e636c617373696669636174696f6e0281667365637265740301",
+        "binding_hex": "f1278b8d38b4f1ebea12effce4d1e34d"
+      },
+      {
+        "name": "wide-str-tag64-sigil",
+        "header_hex": "4c314d003000ee100102030405060708090a0b0c0d0e0f10201b6b61732e6578616d706c652e636f6d2f6b61732f7631332f7277700011223344556677110031a10181a2016d646566656e73652e6c6f63616c0281a3016e636c617373696669636174696f6e0281667365637265740301d296cc1a5d5f159f91637c5524f9a73002db2f98120b5e19602c08a30b0a6e3ea84bd61de06136e2d115b7c8d61d4b2e9a",
+        "atoms_hex": [
+          "543a423a423a584b6d70697533696c44782b5a3279565a714d7733416f75"
+        ],
+        "sizes": {
+          "header": 0,
+          "overhead": 20,
+          "total": 30
+        },
+        "info_hex": "4254444676313300100001ffff",
+        "binding_input_hex": "4c314d003000ee100102030405060708090a0b0c0d0e0f10201b6b61732e6578616d706c652e636f6d2f6b61732f7631332f7277700011223344556677110031a10181a2016d646566656e73652e6c6f63616c0281a3016e636c617373696669636174696f6e0281667365637265740301",
+        "binding_hex": "d296cc1a5d5f159f91637c5524f9a730"
+      },
+      {
+        "name": "wide-str-tag96-sigil",
+        "header_hex": "4c314d003000fe100102030405060708090a0b0c0d0e0f10201b6b61732e6578616d706c652e636f6d2f6b61732f7631332f7277700011223344556677110031a10181a2016d646566656e73652e6c6f63616c0281a3016e636c617373696669636174696f6e0281667365637265740301875d0efd0ab1d861472c9c98048ea50a02db2f98120b5e19602c08a30b0a6e3ea84bd61de06136e2d115b7c8d61d4b2e9a",
+        "atoms_hex": [
+          "543a423a423a674c424b6d50506744364374306235727957564969336f6543464b563677"
+        ],
+        "sizes": {
+          "header": 0,
+          "overhead": 26,
+          "total": 36
+        },
+        "info_hex": "4254444676313300100001ffff",
+        "binding_input_hex": "4c314d003000fe100102030405060708090a0b0c0d0e0f10201b6b61732e6578616d706c652e636f6d2f6b61732f7631332f7277700011223344556677110031a10181a2016d646566656e73652e6c6f63616c0281a3016e636c617373696669636174696f6e0281667365637265740301",
+        "binding_hex": "875d0efd0ab1d861472c9c98048ea50a"
+      },
+      {
+        "name": "wide-str-zeroauth-nosigil",
+        "header_hex": "4c314d003000cc100102030405060708090a0b0c0d0e0f10201b6b61732e6578616d706c652e636f6d2f6b61732f7631332f7277700011223344556677110031a10181a2016d646566656e73652e6c6f63616c0281a3016e636c617373696669636174696f6e028166736563726574030160458e46d5e15a7b1846a5826f2ca47702db2f98120b5e19602c08a30b0a6e3ea84bd61de06136e2d115b7c8d61d4b2e9a",
+        "atoms_hex": [
+          "423a423a36364b38364e54324c5254367077"
+        ],
+        "sizes": {
+          "header": 0,
+          "overhead": 8,
+          "total": 18
+        },
+        "info_hex": "4254444676313300100001ffff",
+        "binding_input_hex": "4c314d003000cc100102030405060708090a0b0c0d0e0f10201b6b61732e6578616d706c652e636f6d2f6b61732f7631332f7277700011223344556677110031a10181a2016d646566656e73652e6c6f63616c0281a3016e636c617373696669636174696f6e0281667365637265740301",
+        "binding_hex": "60458e46d5e15a7b1846a5826f2ca477"
+      },
+      {
+        "name": "wide-str-tag32-nosigil",
+        "header_hex": "4c314d003000dc100102030405060708090a0b0c0d0e0f10201b6b61732e6578616d706c652e636f6d2f6b61732f7631332f7277700011223344556677110031a10181a2016d646566656e73652e6c6f63616c0281a3016e636c617373696669636174696f6e02816673656372657403018a5563e0a4d2f4d78735382bc857949b02db2f98120b5e19602c08a30b0a6e3ea84bd61de06136e2d115b7c8d61d4b2e9a",
+        "atoms_hex": [
+          "423a423a766441476459467a4b3975417439515463626f"
+        ],
+        "sizes": {
+          "header": 0,
+          "overhead": 13,
+          "total": 23
+        },
+        "info_hex": "4254444676313300100001ffff",
+        "binding_input_hex": "4c314d003000dc100102030405060708090a0b0c0d0e0f10201b6b61732e6578616d706c652e636f6d2f6b61732f7631332f7277700011223344556677110031a10181a2016d646566656e73652e6c6f63616c0281a3016e636c617373696669636174696f6e0281667365637265740301",
+        "binding_hex": "8a5563e0a4d2f4d78735382bc857949b"
+      },
+      {
+        "name": "wide-str-tag64-nosigil",
+        "header_hex": "4c314d003000ec100102030405060708090a0b0c0d0e0f10201b6b61732e6578616d706c652e636f6d2f6b61732f7631332f7277700011223344556677110031a10181a2016d646566656e73652e6c6f63616c0281a3016e636c617373696669636174696f6e02816673656372657403013b5af1aae399d07e055cb40d3a8b3ffb02db2f98120b5e19602c08a30b0a6e3ea84bd61de06136e2d115b7c8d61d4b2e9a",
+        "atoms_hex": [
+          "423a423a436c792b776d63504b4e6d63366b616c6e702f2f2f31486b"
+        ],
+        "sizes": {
+          "header": 0,
+          "overhead": 18,
+          "total": 28
+        },
+        "info_hex": "4254444676313300100001ffff",
+        "binding_input_hex": "4c314d003000ec100102030405060708090a0b0c0d0e0f10201b6b61732e6578616d706c652e636f6d2f6b61732f7631332f7277700011223344556677110031a10181a2016d646566656e73652e6c6f63616c0281a3016e636c617373696669636174696f6e0281667365637265740301",
+        "binding_hex": "3b5af1aae399d07e055cb40d3a8b3ffb"
+      },
+      {
+        "name": "wide-str-tag96-nosigil",
+        "header_hex": "4c314d003000fc100102030405060708090a0b0c0d0e0f10201b6b61732e6578616d706c652e636f6d2f6b61732f7631332f7277700011223344556677110031a10181a2016d646566656e73652e6c6f63616c0281a3016e636c617373696669636174696f6e0281667365637265740301dd4b9ff6a86a6693395f652c3a81438102db2f98120b5e19602c08a30b0a6e3ea84bd61de06136e2d115b7c8d61d4b2e9a",
+        "atoms_hex": [
+          "423a423a754944586d584b6d4c776c366f733355423837473346536275614d543251"
+        ],
+        "sizes": {
+          "header": 0,
+          "overhead": 24,
+          "total": 34
+        },
+        "info_hex": "4254444676313300100001ffff",
+        "binding_input_hex": "4c314d003000fc100102030405060708090a0b0c0d0e0f10201b6b61732e6578616d706c652e636f6d2f6b61732f7631332f7277700011223344556677110031a10181a2016d646566656e73652e6c6f63616c0281a3016e636c617373696669636174696f6e0281667365637265740301",
+        "binding_hex": "dd4b9ff6a86a6693395f652c3a814381"
+      }
+    ]
+  },
+  "notes": "Test-only key material (CONF-39). Anchors §8.9.1-8.9.4 and the 8 B narrow-binary angstrom-32 overhead that §11.8's decision tree turns on."
+}

@@ -1,0 +1,64 @@
+{
+  "schema": "btdf-vector/1",
+  "id": "sealed-section-rewrite-refused",
+  "kind": "reject",
+  "description": "Attempting to rewrite a sealed policy (0x21) in place fails closed with ErrSealedSectionImmutable and emits zero bytes; rewriting a cleartext policy (0x11) succeeds with unchanged K_bind and byte-identical payload (KS-25, KS-26).",
+  "classes": [
+    "core-r",
+    "core-w"
+  ],
+  "covers": [
+    "KS-25",
+    "KS-26"
+  ],
+  "input": {
+    "object_hex": "4c314d0010201b6b61732e6578616d706c652e636f6d2f6b61732f7631332f72777000112233445566772100410aa4266afb5121e7afc2e75382149cc4bd72ef72ef7f2090155f4466f38f24d9e977b7e9b4537a9b5b3a9797a49e6ae75c5e99d187f6bbb09b2fd94883a035b9cc4a5c0c174ec2632a71e95c260740663702db2f98120b5e19602c08a30b0a6e3ea84bd61de06136e2d115b7c8d61d4b2e9a00001c2b3dff5bd9974a3b1e7d0fafde4407753f7dfc011d5f90209d95d7f5",
+    "recipient_private_hex": "c9afa9d845ba75166b5c215767b1d6934e50c3db36e89b127b8a622b120f6721",
+    "rewrite_policy": {
+      "namespaces": [
+        {
+          "authority": "defense.local",
+          "attributes": [
+            {
+              "name": "classification",
+              "values": [
+                "unclassified"
+              ],
+              "rule": 1
+            }
+          ]
+        }
+      ]
+    },
+    "cases": [
+      {
+        "name": "cleartext-policy-rewrite-succeeds",
+        "input": {
+          "object_hex": "4c314d0010201b6b61732e6578616d706c652e636f6d2f6b61732f7631332f7277700011223344556677110031a10181a2016d646566656e73652e6c6f63616c0281a3016e636c617373696669636174696f6e0281667365637265740301a28fa5fc260fcc20b04380c45f9f7f7602db2f98120b5e19602c08a30b0a6e3ea84bd61de06136e2d115b7c8d61d4b2e9a00001c3035e55cc4824935173551bad3490b7fb29619cd3bab688051c86e95",
+          "recipient_private_hex": "c9afa9d845ba75166b5c215767b1d6934e50c3db36e89b127b8a622b120f6721",
+          "rewrite_policy": {
+            "namespaces": [
+              {
+                "authority": "defense.local",
+                "attributes": [
+                  {
+                    "name": "classification",
+                    "values": [
+                      "unclassified"
+                    ],
+                    "rule": 1
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "expect": {
+    "error": "ErrSealedSectionImmutable",
+    "stage": "parse"
+  },
+  "notes": "Primary refuses sealed policy rewrite (even keyless); companion verifies cleartext rewrite leaves payload byte-identical."
+}

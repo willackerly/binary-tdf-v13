@@ -1,0 +1,47 @@
+{
+  "schema": "btdf-vector/1",
+  "id": "nano-per-frame-plaintext-cap",
+  "kind": "reject",
+  "description": "SP 800-38D §5.2.1.1 per-invocation plaintext cap (2^39-256 bits = 68,719,476,704 B) is accepted; one byte over is refused at seal and rejected at open with ErrFraming without allocating 64 GiB.",
+  "classes": [
+    "nano-r",
+    "nano-w"
+  ],
+  "covers": [
+    "appendix-b:nano-per-frame-plaintext-cap"
+  ],
+  "input": {
+    "header_hex": "4c314d0023201b6b61732e6578616d706c652e636f6d2f6b61732f7631332f7277700011223344556677110031a10181a2016d646566656e73652e6c6f63616c0281a3016e636c617373696669636174696f6e0281667365637265740301cf7d28d00e529373633f833c18f7287e02db2f98120b5e19602c08a30b0a6e3ea84bd61de06136e2d115b7c8d61d4b2e9a",
+    "frames_hex": [
+      "0000000ffffffff9000000000000000100000000000000000000000000000000"
+    ],
+    "recipient_private_hex": "c9afa9d845ba75166b5c215767b1d6934e50c3db36e89b127b8a622b120f6721",
+    "lift_max_frame_len": true,
+    "cases": [
+      {
+        "name": "writer-cap-exact-2p39-minus-256-bits-accepted",
+        "input": {
+          "header_hex": "4c314d0023201b6b61732e6578616d706c652e636f6d2f6b61732f7631332f7277700011223344556677110031a10181a2016d646566656e73652e6c6f63616c0281a3016e636c617373696669636174696f6e0281667365637265740301cf7d28d00e529373633f833c18f7287e02db2f98120b5e19602c08a30b0a6e3ea84bd61de06136e2d115b7c8d61d4b2e9a",
+          "nano_action": "check_plaintext_cap",
+          "declared_plaintext_len": 68719476704
+        }
+      },
+      {
+        "name": "writer-cap-one-byte-over-refused",
+        "input": {
+          "header_hex": "4c314d0023201b6b61732e6578616d706c652e636f6d2f6b61732f7631332f7277700011223344556677110031a10181a2016d646566656e73652e6c6f63616c0281a3016e636c617373696669636174696f6e0281667365637265740301cf7d28d00e529373633f833c18f7287e02db2f98120b5e19602c08a30b0a6e3ea84bd61de06136e2d115b7c8d61d4b2e9a",
+          "nano_action": "check_plaintext_cap",
+          "declared_plaintext_len": 68719476705
+        },
+        "expect_error": "ErrFraming",
+        "expect_stage": "parse"
+      }
+    ]
+  },
+  "expect": {
+    "error": "ErrFraming",
+    "error_detail_contains": "SN-37",
+    "stage": "parse"
+  },
+  "notes": "Test-only key material (CONF-39). Verified via declared 8-byte wire frame length with MaxFrameLen lifted so SN-37 binds directly without a 64 GiB allocation."
+}

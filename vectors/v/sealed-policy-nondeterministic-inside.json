@@ -1,0 +1,23 @@
+{
+  "schema": "btdf-vector/1",
+  "id": "sealed-policy-nondeterministic-inside",
+  "kind": "reject",
+  "description": "A sealed policy (0x21) whose decrypted plaintext CBOR has out-of-order map keys passes header parse and binding verification, then fails at stage decrypt with ErrNonDeterministicCBOR (PB-25, PB-26).",
+  "classes": [
+    "core-r",
+    "core-w"
+  ],
+  "covers": [
+    "PB-25",
+    "PB-26"
+  ],
+  "input": {
+    "object_hex": "4c314d0010201b6b61732e6578616d706c652e636f6d2f6b61732f7631332f72777000112233445566772100410aa4266afb5121e7afc2e75382149cc4bd72ef72ef7f22ff74b24366e58530d5fe17ade3b75c0b69542f9b97b78f778b33a7a0cc191b3541c7052554931a9d1f191a6fe869132873a29a440ad0b5d5fc7602db2f98120b5e19602c08a30b0a6e3ea84bd61de06136e2d115b7c8d61d4b2e9a0000193135f342c8920539143e18afcba48c723c3aaa1e354d854bc0",
+    "recipient_private_hex": "c9afa9d845ba75166b5c215767b1d6934e50c3db36e89b127b8a622b120f6721"
+  },
+  "expect": {
+    "error": "ErrNonDeterministicCBOR",
+    "stage": "decrypt"
+  },
+  "notes": "Exercises step 6 of the open order: validating decrypted sealed-section CBOR."
+}

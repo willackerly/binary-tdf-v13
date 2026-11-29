@@ -1,0 +1,66 @@
+{
+  "schema": "btdf-vector/1",
+  "id": "angstrom/profile-word-in-derivation",
+  "kind": "reject",
+  "description": "Mutating the angstrom profile word (including flipping TAG_PROFILE 1->0 or ALLOC_MASK 0->1 even with recomputed header binding) changes K_atomroot (OF-16), so every atom fails to open rather than returning plaintext.",
+  "classes": [
+    "angstrom-r",
+    "angstrom-w"
+  ],
+  "covers": [
+    "OF-16"
+  ],
+  "input": {
+    "header_hex": "4c314d00300014100102030405060708090a0b0c0d0e0f10201b6b61732e6578616d706c652e636f6d2f6b61732f7631332f7277700011223344556677110031a10181a2016d646566656e73652e6c6f63616c0281a3016e636c617373696669636174696f6e0281667365637265740301081ee29b59b122b83f3fd2c4f2313b5702db2f98120b5e19602c08a30b0a6e3ea84bd61de06136e2d115b7c8d61d4b2e9a",
+    "atoms_hex": [
+      "00000001b11f4ccd920cc9003f74ba1c88c45446d599329c"
+    ],
+    "recipient_private_hex": "c9afa9d845ba75166b5c215767b1d6934e50c3db36e89b127b8a622b120f6721",
+    "cases": [
+      {
+        "name": "flip-tag-profile-1-to-0-rebound-refused",
+        "input": {
+          "header_hex": "4c314d00300000100102030405060708090a0b0c0d0e0f10201b6b61732e6578616d706c652e636f6d2f6b61732f7631332f7277700011223344556677110031a10181a2016d646566656e73652e6c6f63616c0281a3016e636c617373696669636174696f6e02816673656372657403010b7bd1ee80f053269cd71df1fe6e2c6b02db2f98120b5e19602c08a30b0a6e3ea84bd61de06136e2d115b7c8d61d4b2e9a",
+          "atoms_hex": [
+            "00000001b11f4ccd920cc9003f74ba1c88c45446d599329c"
+          ],
+          "recipient_private_hex": "c9afa9d845ba75166b5c215767b1d6934e50c3db36e89b127b8a622b120f6721"
+        },
+        "expect_error": "ErrZeroAuthNotPermitted",
+        "expect_stage": "parse"
+      },
+      {
+        "name": "flip-tag-profile-1-to-0-binding-mismatch",
+        "input": {
+          "header_hex": "4c314d00300000100102030405060708090a0b0c0d0e0f10201b6b61732e6578616d706c652e636f6d2f6b61732f7631332f7277700011223344556677110031a10181a2016d646566656e73652e6c6f63616c0281a3016e636c617373696669636174696f6e0281667365637265740301ff3574141512e68f742fc3e3298b97d602db2f98120b5e19602c08a30b0a6e3ea84bd61de06136e2d115b7c8d61d4b2e9a",
+          "atoms_hex": [
+            "00000001b11f4ccd920cc9003f74ba1c88c45446d599329c"
+          ],
+          "recipient_private_hex": "c9afa9d845ba75166b5c215767b1d6934e50c3db36e89b127b8a622b120f6721",
+          "zero_auth_permitted_for": "parquet-v2",
+          "container_signer_public_hex": "03480011fd860eae308cc4291ee974eaa40ded6e99e1a51cca5d1e694fdb855afb",
+          "container_signature_hex": "14fb7011a513f1f20e8e7cc167e27f3d5fcb31aaa50760cec374c4d40139312f30913af4e3e3bb97e1a12a45a3c6b5488482345bfd0b9f0cf22fec8702ffebde"
+        },
+        "expect_error": "ErrPolicyBindingMismatch",
+        "expect_stage": "binding"
+      },
+      {
+        "name": "flip-tag-profile-1-to-2-rebound-integrity-fail",
+        "input": {
+          "header_hex": "4c314d00300020100102030405060708090a0b0c0d0e0f10201b6b61732e6578616d706c652e636f6d2f6b61732f7631332f7277700011223344556677110031a10181a2016d646566656e73652e6c6f63616c0281a3016e636c617373696669636174696f6e0281667365637265740301fa114b52377a3bc4919ab1c140cfc02b02db2f98120b5e19602c08a30b0a6e3ea84bd61de06136e2d115b7c8d61d4b2e9a",
+          "atoms_hex": [
+            "00000001b11f4ccd920cc9003f74ba1c88c45446d599329c"
+          ],
+          "recipient_private_hex": "c9afa9d845ba75166b5c215767b1d6934e50c3db36e89b127b8a622b120f6721"
+        },
+        "expect_error": "ErrAtomIntegrity",
+        "expect_stage": "decrypt"
+      }
+    ]
+  },
+  "expect": {
+    "error": "ErrAtomIntegrity",
+    "stage": "decrypt"
+  },
+  "notes": "Test-only key material (CONF-39). Primary mutates ALLOC_MASK 0->1 under KEY_MODE=0 with recomputed binding so only OF-16's inclusion of the profile word in K_atomroot causes ErrAtomIntegrity; companions cover TAG_PROFILE 1->0 and 1->2."
+}

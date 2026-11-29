@@ -1,0 +1,42 @@
+{
+  "schema": "btdf-vector/1",
+  "id": "sealed-section-minimum-length",
+  "kind": "reject",
+  "description": "Sealed section bodies of length 0 and 16 are rejected at parse with ErrTruncated before any body_len - 16 subtraction; length 17 (1-byte plaintext + 16-byte tag) is accepted (KS-24a, OF-11).",
+  "classes": [
+    "core-r",
+    "core-w"
+  ],
+  "covers": [
+    "KS-24a",
+    "OF-11",
+    "OF-40"
+  ],
+  "input": {
+    "object_hex": "4c314d0010201b6b61732e6578616d706c652e636f6d2f6b61732f7631332f72777000112233445566772100000000000000000000000000000000000002db2f98120b5e19602c08a30b0a6e3ea84bd61de06136e2d115b7c8d61d4b2e9a0000163135f342c892053a123ec382c654e0002c616676ec27",
+    "recipient_private_hex": "c9afa9d845ba75166b5c215767b1d6934e50c3db36e89b127b8a622b120f6721",
+    "cases": [
+      {
+        "name": "sealed-body-len-16",
+        "input": {
+          "object_hex": "4c314d0010201b6b61732e6578616d706c652e636f6d2f6b61732f7631332f7277700011223344556677210010000000000000000000000000000000000000000000000000000000000000000002db2f98120b5e19602c08a30b0a6e3ea84bd61de06136e2d115b7c8d61d4b2e9a0000163135f342c892053a123ec382c654e0002c616676ec27",
+          "recipient_private_hex": "c9afa9d845ba75166b5c215767b1d6934e50c3db36e89b127b8a622b120f6721"
+        },
+        "expect_error": "ErrTruncated",
+        "expect_stage": "parse"
+      },
+      {
+        "name": "sealed-body-len-17-accepted",
+        "input": {
+          "object_hex": "4c314d0810201b6b61732e6578616d706c652e636f6d2f6b61732f7631332f7277700011223344556677110031a10181a2016d646566656e73652e6c6f63616c0281a3016e636c617373696669636174696f6e02816673656372657403015100112d5b9cff37589f942ddfd0f71e80d0d5d2b99ee4a460df4990ea77091c5f2c9d4a02db2f98120b5e19602c08a30b0a6e3ea84bd61de06136e2d115b7c8d61d4b2e9a0000152e35fc039cc10538109c65fe5dd84b097698517a85",
+          "recipient_private_hex": "c9afa9d845ba75166b5c215767b1d6934e50c3db36e89b127b8a622b120f6721"
+        }
+      }
+    ]
+  },
+  "expect": {
+    "error": "ErrTruncated",
+    "stage": "parse"
+  },
+  "notes": "Primary tests length 0; companion cases test length 16 (refused) and exact minimum 17 (accepted)."
+}

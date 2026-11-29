@@ -1,0 +1,87 @@
+{
+  "schema": "btdf-vector/1",
+  "id": "ks-crossimpl-go-to-webcrypto",
+  "kind": "derive",
+  "description": "Cross-implementation Suite 0 golden vector: recipient key, 33-byte wire enc, 13-byte purpose statement, 32-byte object_secret, and all seven 32-byte exporter subkeys reproduced identically by WebCrypto-only recipients.",
+  "classes": [
+    "core-r",
+    "core-w"
+  ],
+  "covers": [
+    "KS-1",
+    "KS-4",
+    "KS-21",
+    "KS-35",
+    "CONF-24"
+  ],
+  "input": {
+    "recipe": {
+      "op": "full_schedule",
+      "recipient_private_hex": "c9afa9d845ba75166b5c215767b1d6934e50c3db36e89b127b8a622b120f6721",
+      "ephemeral_scalar_hex": "4f3c5f2b8a1e0d9c7b6a5948372615043e2d1c0b9a8877665544332211009988",
+      "container_id_hex": "30313233343536373839616263646566",
+      "angstrom_word": 48
+    }
+  },
+  "expect": {
+    "outputs": [
+      {
+        "name": "info",
+        "hex": "4254444676313300100001ffff"
+      },
+      {
+        "name": "enc_wire",
+        "hex": "02db2f98120b5e19602c08a30b0a6e3ea84bd61de06136e2d115b7c8d61d4b2e9a"
+      },
+      {
+        "name": "enc_uncompressed",
+        "hex": "04db2f98120b5e19602c08a30b0a6e3ea84bd61de06136e2d115b7c8d61d4b2e9a4bcba78d21245eeed4ed5dfef8f0e60b34da5ce6cf37e848e6889952ddba6d70"
+      },
+      {
+        "name": "object_secret",
+        "hex": "26cfdf8ab88b757514b879a502a4b0799358cb8757bdb00fcc03300ce0851650"
+      },
+      {
+        "name": "k_payload",
+        "hex": "6e884908031fcdc05d4f815a38c6ebaf99bd02c820c10280092bac34ed565331"
+      },
+      {
+        "name": "k_bind",
+        "hex": "a0eff26acd833dced4f2490d44af168084863fc801da274780ebc7053c34d703"
+      },
+      {
+        "name": "k_policy",
+        "hex": "5fc8ad6ebdb11343a5877490c90a84d05b563b34b4e6d3b93c84848014ef7146"
+      },
+      {
+        "name": "k_metadata",
+        "hex": "7a23528e365a431e625fe5a493ddc828f966391f2cd54a44fed50b81c9dc6673"
+      },
+      {
+        "name": "k_keyaccess",
+        "hex": "e50d27c8e62f313c5c19f560ef589fc19a54929589c111a55a4978ef527d3f03"
+      },
+      {
+        "name": "k_atomroot",
+        "hex": "ee717028954d0e59eb0fb212b6b08cafa344bb0c327214290923d1842daa4883"
+      },
+      {
+        "name": "k_bare",
+        "hex": "3de4526f6888829d0526559e24b95a110800be150cc9a5324b8ddc8e3c998fa3"
+      }
+    ],
+    "distinct": [
+      [
+        "object_secret",
+        "k_payload",
+        "k_bind",
+        "k_policy",
+        "k_metadata",
+        "k_keyaccess",
+        "k_atomroot",
+        "k_bare"
+      ]
+    ]
+  },
+  "notes": "Test-only key material (CONF-39). Verified across independent server and WebCrypto implementations."
+}

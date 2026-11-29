@@ -1,0 +1,51 @@
+{
+  "schema": "btdf-vector/1",
+  "id": "angstrom/scan-bound",
+  "kind": "reject",
+  "description": "A 7-character narrow identifier with no colon and a 7-character wide second field with no colon each fail with ErrAtomScanBound after at most 7 bytes; an unterminated body fails with ErrAtomTooLarge at ANG-13's derived bound (87,398 chars for angstrom-96).",
+  "classes": [
+    "angstrom-r",
+    "angstrom-w"
+  ],
+  "covers": [
+    "appendix-b:angstrom/scan-bound"
+  ],
+  "input": {
+    "header_hex": "4c314d003000b2100102030405060708090a0b0c0d0e0f10201b6b61732e6578616d706c652e636f6d2f6b61732f7631332f7277700011223344556677110031a10181a2016d646566656e73652e6c6f63616c0281a3016e636c617373696669636174696f6e0281667365637265740301c1e7a91d07e14255926aea41c26dcabe02db2f98120b5e19602c08a30b0a6e3ea84bd61de06136e2d115b7c8d61d4b2e9a",
+    "atoms_hex": [
+      "743a42424242424242616263646566313233343536"
+    ],
+    "recipient_private_hex": "c9afa9d845ba75166b5c215767b1d6934e50c3db36e89b127b8a622b120f6721",
+    "cases": [
+      {
+        "name": "wide-second-field-7-chars-no-colon",
+        "input": {
+          "header_hex": "4c314d003000fe100102030405060708090a0b0c0d0e0f10201b6b61732e6578616d706c652e636f6d2f6b61732f7631332f7277700011223344556677110031a10181a2016d646566656e73652e6c6f63616c0281a3016e636c617373696669636174696f6e0281667365637265740301353accc90d00357ab0ae7abceaf5c10a0261de344041cea042258a328e5d005b7b9fa5b665fbbf8432022fc2eeb88d77f9",
+          "atoms_hex": [
+            "543a423a42424242424242616263646566313233343536"
+          ],
+          "recipient_private_hex": "c9afa9d845ba75166b5c215767b1d6934e50c3db36e89b127b8a622b120f6721"
+        },
+        "expect_error": "ErrAtomScanBound",
+        "expect_stage": "parse"
+      },
+      {
+        "name": "unterminated-body-exceeds-derived-scan-bound",
+        "input": {
+          "header_hex": "4c314d003000b2100102030405060708090a0b0c0d0e0f10201b6b61732e6578616d706c652e636f6d2f6b61732f7631332f7277700011223344556677110031a10181a2016d646566656e73652e6c6f63616c0281a3016e636c617373696669636174696f6e0281667365637265740301c1e7a91d07e14255926aea41c26dcabe02db2f98120b5e19602c08a30b0a6e3ea84bd61de06136e2d115b7c8d61d4b2e9a",
+          "recipient_private_hex": "c9afa9d845ba75166b5c215767b1d6934e50c3db36e89b127b8a622b120f6721",
+          "atom_prefix_hex": "743a423a",
+          "atom_body_repeat_char": "A",
+          "atom_body_repeat_len": 87399
+        },
+        "expect_error": "ErrAtomTooLarge",
+        "expect_stage": "parse"
+      }
+    ]
+  },
+  "expect": {
+    "error": "ErrAtomScanBound",
+    "stage": "parse"
+  },
+  "notes": "Test-only key material (CONF-39). Pins ANG-12 (7-byte identifier scan window) and ANG-13 (derived body scan bound)."
+}

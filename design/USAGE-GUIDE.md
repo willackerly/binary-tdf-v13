@@ -1,4 +1,4 @@
-# Binary TDF v13 (`L1M`) — Profile Selection, Wire Caps & Operational Gotchas
+# Binary TDF v13 (`L1M`) — Usage Guide, Profile Selection & Production Checklist
 
 Non-normative guidance for architects and implementers choosing Binary TDF v13 modes, profiles, and deployment boundaries.
 
@@ -8,9 +8,11 @@ Non-normative guidance for architects and implementers choosing Binary TDF v13 m
 
 ## Rule #1: Choose the Least Restrictive Profile That Fits Your Budget (`A56`)
 
-**Core doctrine:** Always start with the **least restrictive** mode and profile whose per-unit wire overhead fits your byte budget. Prematurely optimizing for 4–9 fewer bytes per unit locks your deployment into tighter length ceilings, smaller counter spaces, truncated-tag operational rules, or class-key caps — forcing a format migration later when files exceed 16 MiB, streams pass 16.7 million frames, or tables grow past 65,536 rows.
+**Core principle:** Start with the **least restrictive** mode and profile whose per-unit wire overhead fits your byte budget. Choosing generous length fields, wide frame counters, and full 96-/128-bit tags up front leaves headroom as files exceed 16 MiB, streams pass 16.7 million frames, or tables grow past 65,536 rows — avoiding avoidable format migrations later.
 
-Step down to a tighter profile only when you have **measured** that the extra bytes exceed your storage or wire budget **and** your system enforces every precondition of that tighter profile.
+Step down to a tighter profile only when you have **measured** that saving 4–9 bytes per unit genuinely matters for your storage or wire budget and your system enforces the tighter profile's preconditions.
+
+**HPKE Suite selection:** Both **Suite 0 (`DHKEM(P-256, HKDF-SHA256)`, 33 B `enc`, default)** and **Suite 1 (`DHKEM(P-384, HKDF-SHA384)`, 49 B `enc`)** are mandatory to implement and covered by published conformance vectors. **Suite 2 (`MLKEM768-P256` hybrid)** remains reserved and MUST be rejected by name (`KS-2`).
 
 ### Profile Selection Matrix
 
@@ -53,28 +55,43 @@ See also the wire-shape illustrations in [`figures/fig3-narrow-wide-ids.svg`](fi
 
 ---
 
-## Operational Gotchas & Wire Invariants
+## In-Web Key Reuse & Session Lifecycle
 
-### 1. `ANG-24` — Zero AAD Means Field Names Are Not Bound to Atoms
-Angstrom passes **zero Additional Authenticated Data** in every profile (`ANG-24`). If two fields inside the same container share a key class (for example, two attributes on one XML element or two keys in one JSON object), swapping their wire atoms passes tag verification silently.
-- **Mitigation (choose one):**
+Because AES-GCM requires strictly unique `(key, nonce)` pairs, browser key-reuse rules depend on **who minted the key** and **whether the key is used for encrypting or decrypting** (`KS-15`, `SN-27`–`SN-36`):
+
+| Mode / Case | Allowed in Browser? | Rule & Rationale |
+|---|---|---|
+| **Standard (`S1` / `S2`)** | **Fresh ephemeral key per object (no reuse)** | `S1` and `S2` use fixed counter `1` with zero wire IV (`SN-11d`). Each object draws a fresh ephemeral HPKE keypair (`KS-13`) — zero client state, safe across tabs and reloads (`KS-15`). |
+| **Nano (`N1`–`N4`) / Angstrom — *within* one live tab/session you minted** | **Yes (in-memory only)** | When a tab mints its own ephemeral HPKE keypair and pairs the derived key with a private, strictly monotonic in-memory counter, it can safely seal frames or atoms for the lifetime of that live session with zero KAS round-trips. |
+| **Nano / Angstrom — *across* page reloads, tab restores, or multiple tabs** | **No — rotate on reload (`SN-36`)** | Browser storage (`localStorage`, `IndexedDB`) has no fsync guarantee and cannot prevent two tabs from loading the same persisted counter (`SN-29`–`SN-32`). Per `SN-36`, mint a fresh header on reload (~0.3 ms local ECDH against the cached KAS public key, zero KAS call). |
+| **Encrypting with a *re-hydrated* or KAS-unwrapped key** | **Not allowed** | The client does not own the counter history of a key it did not mint during the current live session (`SN-31`, `SN-33`). Treat re-hydrated / KAS-released keys as **decrypt-only**. |
+| **Reusing a KAS-released key for *decryption* (reading)** | **Yes** | Caching a verified `(header, K_payload)` or `(header, K_atomroot)` in memory to open frames or atoms statelessly and out of order (`SN-28`) has no nonce-reuse hazard within session/policy TTL. Keep decryption bound to the verified header (`SN-27`). |
+
+**Platform guardrail:** Browser implementations SHOULD import reader keys as non-extractable keys with decrypt-only usage, and keep any in-session writer key non-extractable with encrypt-only usage inside a closure alongside its private monotonic counter (never serialized to storage or shared across tabs). Cross-restart resume with durable reserve-ahead counters (`§7.5` `SN-30`–`SN-35`, `ANG-17`) belongs on server/native runtimes with verified fsync semantics.
+
+---
+
+## Production Checklist & Wire Invariants
+
+### 1. `ANG-24` — Binding Field Names to Angstrom Atoms
+Angstrom passes **zero Additional Authenticated Data** in every profile (`ANG-24`). If two fields inside the same container share a key class (for example, two attributes on one XML element or two keys in one JSON object), swapping their wire atoms would pass tag verification unless field identity is bound:
+- **Recommended patterns (choose one):**
   1. **Bind field identity inside the encrypted plaintext** — e.g., serialize `{"k":"<field>","v":<value>}` (or a compact binary tuple `[field_id, value]`) before sealing, and assert `k == expected_field` after opening.
   2. **Assign a dedicated class per field** so swapping atoms across fields fails authentication under a different `K_class`.
 
 ### 2. `ANG-26a` — 4-Byte Plaintext Floor (`ErrAtomTooSmall`)
-Every Angstrom atom MUST have plaintext length **`P ≥ 4` bytes** (`C = P`). Shorter values (single-byte flags, 2-letter country codes, short integers) fail closed at both seal and open with `ErrAtomTooSmall` (`ANG-26a`).
-- Using the self-describing `{"k":"<field>","v":...}` envelope from Gotcha #1 satisfies both `ANG-24` (preventing field swaps) and `ANG-26a` (staying above the 4-byte floor) in one step.
+Every Angstrom atom MUST have plaintext length **`P ≥ 4` bytes** (`C = P`). Shorter values (single-byte flags, 2-letter country codes, short integers) return `ErrAtomTooSmall` at both seal and open (`ANG-26a`).
+- Using the self-describing `{"k":"<field>","v":...}` envelope from item #1 satisfies both `ANG-24` and `ANG-26a` in one step.
 
-### 3. `ANG-5d` — 65,536-Atom Per-Class Cap & Narrow Class-0 Skip (`ANG-15`)
+### 3. `ANG-5d` — 65,536-Atom Per-Class Cap & Narrow Class-0 Index (`ANG-15`)
 Under `KEY_MODE = 1` (class-keyed) with `angstrom-64` (`TAG_PROFILE = 2`), **`ANG-5d` caps each class key at `65,536` atoms** (`ErrAtomSpaceExhausted` at both seal and open before key derivation):
 - **Wide encodings (`ENCODING ∈ {1, 3}`):** `KID ≥ 1` and `1 ≤ IV ≤ 65,536` → **`65,536` atoms per class**.
 - **Narrow encodings (`ENCODING ∈ {0, 2}`):** composed identifier `0` (`class = 0, counter = 0`) is reserved by `ANG-15` (`ErrAtomValueReserved`). Consequently, **narrow class `0` holds `65,535` atoms** (`1 .. 65,535`), while every class `c > 0` holds **`65,536` atoms** (`0 .. 65,535`).
 - **Design guidance:** Choose **`angstrom-96`** when 12 B tags fit your budget — it carries no SP 800-38D Appendix C invocation cap and is **exempt from `ANG-5d`**. When using `angstrom-64` for bulk workloads whose cardinality may exceed 65,536 atoms, rotate automatically to a fresh class at the boundary (`A49`).
 
-### 4. Stateless vs. Stateful Writer Boundary (`§7.5`, `ANG-17`, `SN-29`) & Short-Tag Runtime Support (`§8.8`)
-- **Ephemeral or untrusted clients (such as browser tabs) MUST ONLY write stateless Standard mode (`S1` / `S2`).** Each Standard object draws a fresh ephemeral HPKE key pair (`KS-13`) and encrypts one payload under the fixed nonce `00 01 ‖ I2OSP(1, 10)` (`SN-11d`). No durable counter state is required.
-- **Stateful modes — Nano (`N1`–`N4`) and Angstrom (`0x30`) — MUST run on writers with durable reserve-ahead counter storage** (`§7.5` `SN-30`–`SN-36`, `ANG-17`). A crash, tab reload, or duplicate writer process that reuses a counter causes AES-GCM nonce reuse, leaking the GHASH subkey and plaintext XOR across the stream or class. Two concurrent writers MUST NEVER share one Nano `K_payload` (`SN-29`).
-- **Short-tag capability in browser/platform crypto engines (`§8.8`):** `tagLength = 96` and `128` are universally supported, whereas `tagLength = 32` and `64` are not guaranteed across every runtime and MUST be probed rather than assumed. Readers MUST fail closed if the runtime lacks short-tag support — never fall back to returning unverified plaintext. Choosing `angstrom-96` avoids this class of runtime incompatibility entirely.
+### 4. Durable Resume (`§7.5`, `ANG-17`, `SN-29`) & Short-Tag Runtime Support (`§8.8`)
+- **Cross-restart Nano and Angstrom resume** requires durable reserve-ahead counter storage (`§7.5` `SN-30`–`SN-35`, `ANG-17`). Two concurrent writers MUST NEVER share one Nano `K_payload` (`SN-29`). Where durable fsync semantics cannot be guaranteed (such as browser tabs), rotate on restart (`SN-36`) or use stateless Standard mode (`S1`/`S2`) as described in **In-Web Key Reuse & Session Lifecycle** above.
+- **Short-tag capability in browser/platform crypto engines (`§8.8`):** `tagLength = 96` and `128` are universally supported, whereas `tagLength = 32` and `64` depend on the runtime and MUST be probed rather than assumed. Readers MUST fail closed if the runtime lacks short-tag support — never fall back to returning unverified plaintext. Defaulting to `angstrom-96` avoids this class of runtime incompatibility entirely.
 
 ### 5. `SN-23` — Unterminated vs. Terminated Collections & `SN-28` Lossy Delivery
 Nano headers carry no "terminated" wire bit; whether a stream expects a final frame is a **reader-construction contract** (`SN-23`):

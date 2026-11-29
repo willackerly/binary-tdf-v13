@@ -1,0 +1,96 @@
+{
+  "schema": "btdf-vector/1",
+  "id": "suite1-p384-key-schedule",
+  "kind": "derive",
+  "description": "Suite 1 (DHKEM(P-384, HKDF-SHA384), HKDF-SHA384, export-only): pins 49-byte compressed wire enc, 97-byte uncompressed enc, info=4254444676313300110002ffff, 48-byte exporter_secret, and all seven 32-byte subkeys per KS-4, pairwise distinct.",
+  "classes": [
+    "core-r",
+    "core-w"
+  ],
+  "covers": [
+    "KS-1",
+    "KS-4",
+    "KS-5",
+    "KS-10",
+    "KS-21",
+    "KS-35",
+    "CONF-24"
+  ],
+  "input": {
+    "recipe": {
+      "op": "full_schedule",
+      "suite": 1,
+      "recipient_private_hex": "2b7e151628aed2a6abf7158809cf4f3c762e7160f38b4da56a784d9045190cfe3a4b5c6d7e8f90a1b2c3d4e5f6071829",
+      "ephemeral_scalar_hex": "1a2b3c4d5e6f708192a3b4c5d6e7f809112233445566778899aabbccddeeff000f1e2d3c4b5a69788796a5b4c3d2e1f0",
+      "container_id_hex": "30313233343536373839616263646566",
+      "angstrom_word": 48
+    }
+  },
+  "expect": {
+    "outputs": [
+      {
+        "name": "info",
+        "hex": "4254444676313300110002ffff"
+      },
+      {
+        "name": "enc_wire",
+        "hex": "022071ce7a60a646867b17a055c21c4f266d7aa8c39e7de0cda77eeb0c37e42de1584730e595ce855de5dea651fcd30793"
+      },
+      {
+        "name": "enc_uncompressed",
+        "hex": "042071ce7a60a646867b17a055c21c4f266d7aa8c39e7de0cda77eeb0c37e42de1584730e595ce855de5dea651fcd3079387ac4001043ae118c831ae88a838dd438c561f1b36e385817dc5ee99e24d2ae4a2f246c872ff77edb18d4c66fc93acf6"
+      },
+      {
+        "name": "object_secret",
+        "hex": "2cf87bea63a6d6979886be585ebc658d3d438deb166e562a2b9c8a624d5d19e3d66592dca2dc6a76f0b24a1579a1bb52"
+      },
+      {
+        "name": "k_payload",
+        "hex": "c9107e58072591da9bf33f5ba00ced5570db5d30368477aff44fe00c2554ac45"
+      },
+      {
+        "name": "k_bind",
+        "hex": "0e11c95bdfab8f6b597fdb204ce7d67caa64df0e8d2e27c5043f7392f64c8680"
+      },
+      {
+        "name": "k_policy",
+        "hex": "f158218de12a5e48cdb0ee85a291b9e9ebf40f3274fe84a91b48607d61f65fff"
+      },
+      {
+        "name": "k_metadata",
+        "hex": "91efb7c2e57f6a2fa107f5e77bc90da49e94176887b36dc7d038c798a98bea9d"
+      },
+      {
+        "name": "k_keyaccess",
+        "hex": "6d1b7978e68c529b7a5bcfcea05f8e3c9afd017ea8985de62b4246c3adcaf8a5"
+      },
+      {
+        "name": "k_atomroot",
+        "hex": "8c98387fef6c93459db1223d2ff8e45a455a4ff1a9c9a2a7d84d91c7024bda0e"
+      },
+      {
+        "name": "k_bare",
+        "hex": "c12dd5c85d10f68e4e684985546216ef40c6548212c38fe9dfe943112aaad9db"
+      }
+    ],
+    "distinct": [
+      [
+        "k_payload",
+        "k_bind",
+        "k_policy",
+        "k_metadata",
+        "k_keyaccess",
+        "k_atomroot",
+        "k_bare"
+      ]
+    ],
+    "must_not_equal": [
+      {
+        "field": "info",
+        "hex": "4254444676313300100001ffff",
+        "why": "hardcoded Suite 0 purpose statement instead of Suite 1 (0x0011 / 0x0002)"
+      }
+    ]
+  },
+  "notes": "Test-only P-384 key material (CONF-39). Every exported subkey is 32 bytes (KS-4) while exporter_secret is Nh=48 bytes."
+}

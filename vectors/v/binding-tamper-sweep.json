@@ -1,0 +1,63 @@
+{
+  "schema": "btdf-vector/1",
+  "id": "binding-tamper-sweep",
+  "kind": "reject",
+  "description": "Five binding tamper cases — policy body, metadata body, key-access body, descriptor octet, and section length boundary — each fail at stage binding with ErrPolicyBindingMismatch before any payload AEAD open (PB-3, PB-4, CONF-23).",
+  "classes": [
+    "core-r",
+    "core-w"
+  ],
+  "covers": [
+    "PB-3",
+    "PB-4",
+    "PB-8",
+    "CONF-23"
+  ],
+  "input": {
+    "object_hex": "4c314d1810201b6b61732e6578616d706c652e636f6d2f6b61732f7631332f7277700011223344556677110031a10181a2016d646566656e73652e6c6f63616c0281a3016e636c617373696669636174696f6e0281667365637265730301410015a1017273616d652d7061796c6f61642d736861706571001d81a3011002536b61732d616c742e6578616d706c652e636f6d034201026803c62642cbc4cec1a5282fce743f4202db2f98120b5e19602c08a30b0a6e3ea84bd61de06136e2d115b7c8d61d4b2e9a0000183631ff5ec88405240c3519bab49b9c7318b32931bf483d9e",
+    "recipient_private_hex": "c9afa9d845ba75166b5c215767b1d6934e50c3db36e89b127b8a622b120f6721",
+    "cases": [
+      {
+        "name": "metadata-body-tamper",
+        "input": {
+          "object_hex": "4c314d1810201b6b61732e6578616d706c652e636f6d2f6b61732f7631332f7277700011223344556677110031a10181a2016d646566656e73652e6c6f63616c0281a3016e636c617373696669636174696f6e0281667365637265740301410015a1017274616d652d7061796c6f61642d736861706571001d81a3011002536b61732d616c742e6578616d706c652e636f6d034201026803c62642cbc4cec1a5282fce743f4202db2f98120b5e19602c08a30b0a6e3ea84bd61de06136e2d115b7c8d61d4b2e9a0000183631ff5ec88405240c3519bab49b9c7318b32931bf483d9e",
+          "recipient_private_hex": "c9afa9d845ba75166b5c215767b1d6934e50c3db36e89b127b8a622b120f6721"
+        },
+        "expect_error": "ErrPolicyBindingMismatch",
+        "expect_stage": "binding"
+      },
+      {
+        "name": "key-access-body-tamper",
+        "input": {
+          "object_hex": "4c314d1810201b6b61732e6578616d706c652e636f6d2f6b61732f7631332f7277700011223344556677110031a10181a2016d646566656e73652e6c6f63616c0281a3016e636c617373696669636174696f6e0281667365637265740301410015a1017273616d652d7061796c6f61642d736861706571001d81a3011002536b61732d616c742e6578616d706c652e636f6d034201036803c62642cbc4cec1a5282fce743f4202db2f98120b5e19602c08a30b0a6e3ea84bd61de06136e2d115b7c8d61d4b2e9a0000183631ff5ec88405240c3519bab49b9c7318b32931bf483d9e",
+          "recipient_private_hex": "c9afa9d845ba75166b5c215767b1d6934e50c3db36e89b127b8a622b120f6721"
+        },
+        "expect_error": "ErrPolicyBindingMismatch",
+        "expect_stage": "binding"
+      },
+      {
+        "name": "descriptor-octet-tamper",
+        "input": {
+          "object_hex": "4c314d1810201b6b61732e6578616d706c652e636f6d2f6b61732f7631332f7277700011223344556677110031a10181a2016d646566656e73652e6c6f63616c0281a3016e636c617373696669636174696f6e0281667365637265740301510015a1017273616d652d7061796c6f61642d736861706571001d81a3011002536b61732d616c742e6578616d706c652e636f6d034201026803c62642cbc4cec1a5282fce743f4202db2f98120b5e19602c08a30b0a6e3ea84bd61de06136e2d115b7c8d61d4b2e9a0000183631ff5ec88405240c3519bab49b9c7318b32931bf483d9e",
+          "recipient_private_hex": "c9afa9d845ba75166b5c215767b1d6934e50c3db36e89b127b8a622b120f6721"
+        },
+        "expect_error": "ErrPolicyBindingMismatch",
+        "expect_stage": "binding"
+      },
+      {
+        "name": "length-field-boundary-tamper",
+        "input": {
+          "object_hex": "4c314d0810201b6b61732e6578616d706c652e636f6d2f6b61732f7631332f72777000112233445566772100400aa4266afb5121e7afc2e75382149cc4bd72ef72ef7f2090155f4466f38f24d9e977b7e9b4537a9b5b3a9797a49e6ae75c5e99d187f6bbb09b2fd94883a035b9510026cc2c5afbd8ff2a0c2dfa4042aae0f59ab6a6a22b432b107a29c7eecc69a24fbcd4c038cb30ca59de95534619e1e602501abd047bd69a02db2f98120b5e19602c08a30b0a6e3ea84bd61de06136e2d115b7c8d61d4b2e9a0000152e35fc03de9e41310fbf8b8fb646dd05ba0658cfae",
+          "recipient_private_hex": "c9afa9d845ba75166b5c215767b1d6934e50c3db36e89b127b8a622b120f6721"
+        },
+        "expect_error": "ErrPolicyBindingMismatch",
+        "expect_stage": "binding"
+      }
+    ]
+  },
+  "expect": {
+    "error": "ErrPolicyBindingMismatch",
+    "stage": "binding"
+  },
+  "notes": "All five cases pass CONF-23 zeroed-ciphertext re-run with zero AEAD open attempts."
+}

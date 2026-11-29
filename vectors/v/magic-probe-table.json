@@ -1,0 +1,105 @@
+{
+  "schema": "btdf-vector/1",
+  "id": "magic-probe-table",
+  "kind": "reject",
+  "description": "Three-byte magic probe classifies L1L, L2L, and PK\\x03\\x04 as PROTECTED-BUT-UNSUPPORTED (ErrLegacyFormatUnsupported on read and write), non-magic and 2-byte prefix 4c31 as UNPROTECTED (ErrNotBinaryTDF), and L1M as v13 (OF-3, OF-4).",
+  "classes": [
+    "core-r",
+    "core-w"
+  ],
+  "covers": [
+    "OF-3",
+    "OF-4",
+    "OF-40"
+  ],
+  "input": {
+    "object_hex": "4c314c0000",
+    "recipient_private_hex": "c9afa9d845ba75166b5c215767b1d6934e50c3db36e89b127b8a622b120f6721",
+    "cases": [
+      {
+        "name": "probe-l2l-legacy",
+        "input": {
+          "object_hex": "4c324c0000",
+          "recipient_private_hex": "c9afa9d845ba75166b5c215767b1d6934e50c3db36e89b127b8a622b120f6721"
+        },
+        "expect_error": "ErrLegacyFormatUnsupported",
+        "expect_stage": "parse"
+      },
+      {
+        "name": "probe-pk0304-ztdf",
+        "input": {
+          "object_hex": "504b0304ff",
+          "recipient_private_hex": "c9afa9d845ba75166b5c215767b1d6934e50c3db36e89b127b8a622b120f6721"
+        },
+        "expect_error": "ErrLegacyFormatUnsupported",
+        "expect_stage": "parse"
+      },
+      {
+        "name": "probe-unprotected-hello",
+        "input": {
+          "object_hex": "68656c6c6f",
+          "recipient_private_hex": "c9afa9d845ba75166b5c215767b1d6934e50c3db36e89b127b8a622b120f6721"
+        },
+        "expect_error": "ErrNotBinaryTDF",
+        "expect_stage": "parse"
+      },
+      {
+        "name": "probe-two-byte-prefix-4c31",
+        "input": {
+          "object_hex": "4c31",
+          "recipient_private_hex": "c9afa9d845ba75166b5c215767b1d6934e50c3db36e89b127b8a622b120f6721"
+        },
+        "expect_error": "ErrNotBinaryTDF",
+        "expect_stage": "parse"
+      },
+      {
+        "name": "write-refuses-l2l-plaintext",
+        "input": {
+          "creation_recipe": {
+            "profile": 16,
+            "recipient_public_hex": "0460fed4ba255a9d31c961eb74c6356d68c049b8923b61fa6ce669622e60f29fb67903fe1008b8bc99a41ae9e95628bc64f2f1b20c2d7e9f5177a3c294d4462299",
+            "recipient_private_hex": "c9afa9d845ba75166b5c215767b1d6934e50c3db36e89b127b8a622b120f6721",
+            "locator": {
+              "scheme": "https",
+              "key_id_class": 2,
+              "body_hex": "6b61732e6578616d706c652e636f6d2f6b61732f7631332f727770",
+              "key_id_hex": "0011223344556677"
+            },
+            "policy": {
+              "namespaces": [
+                {
+                  "authority": "defense.local",
+                  "attributes": [
+                    {
+                      "name": "classification",
+                      "values": [
+                        "secret"
+                      ],
+                      "rule": 1
+                    }
+                  ]
+                }
+              ]
+            },
+            "policy_disposition": "plaintext"
+          },
+          "creation_plaintext_hex": "4c324c0000"
+        },
+        "expect_error": "ErrLegacyFormatUnsupported",
+        "expect_stage": "parse"
+      },
+      {
+        "name": "probe-l1m-accepted",
+        "input": {
+          "object_hex": "4c314d0010201b6b61732e6578616d706c652e636f6d2f6b61732f7631332f7277700011223344556677110031a10181a2016d646566656e73652e6c6f63616c0281a3016e636c617373696669636174696f6e0281667365637265740301a28fa5fc260fcc20b04380c45f9f7f7602db2f98120b5e19602c08a30b0a6e3ea84bd61de06136e2d115b7c8d61d4b2e9a0000143222fd4cc8db473c1661332faa4667f79f246470",
+          "recipient_private_hex": "c9afa9d845ba75166b5c215767b1d6934e50c3db36e89b127b8a622b120f6721"
+        }
+      }
+    ]
+  },
+  "expect": {
+    "error": "ErrLegacyFormatUnsupported",
+    "stage": "parse"
+  },
+  "notes": "Tests full magic probe classification table on both read and write paths."
+}

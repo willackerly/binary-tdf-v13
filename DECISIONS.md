@@ -173,9 +173,9 @@ bytes.
 
 | id | suite | status |
 |---|---|---|
-| 0 | DHKEM(P-256) + HKDF-SHA256 + export-only | **mandatory to implement** |
-| 1 | DHKEM(P-384) + HKDF-SHA384 + export-only | reserved — the P-384 tenant case |
-| 2 | MLKEM768-P256 hybrid + HKDF-SHA256 + export-only | reserved — post-quantum |
+| 0 | DHKEM(P-256) + HKDF-SHA256 + export-only | **mandatory to implement** (default) |
+| 1 | DHKEM(P-384) + HKDF-SHA384 + export-only | **mandatory to implement** — the P-384 / CNSA 1.0 tenant case (promoted from reserved) |
+| 2 | MLKEM768-P256 hybrid + HKDF-SHA256 + export-only | reserved — post-quantum; reject by name |
 | 3–7 | — | reserved; reject |
 
 The selector protects itself: flipping the bits makes the reader reconstruct a

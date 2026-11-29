@@ -1,0 +1,82 @@
+{
+  "schema": "btdf-vector/1",
+  "id": "ks-webcrypto-hkdf-negative",
+  "kind": "derive",
+  "description": "Pinned Suite 0 exporter subkeys MUST NOT equal the outputs of a naive one-shot HKDF(salt=empty, ikm=dh|exporter_secret, info=label) construction (KS-17, KS-21, CONF-21).",
+  "classes": [
+    "core-r",
+    "core-w"
+  ],
+  "covers": [
+    "KS-17",
+    "KS-21",
+    "CONF-21"
+  ],
+  "input": {
+    "recipe": {
+      "op": "export",
+      "recipient_private_hex": "c9afa9d845ba75166b5c215767b1d6934e50c3db36e89b127b8a622b120f6721",
+      "enc_hex": "02db2f98120b5e19602c08a30b0a6e3ea84bd61de06136e2d115b7c8d61d4b2e9a",
+      "exports": [
+        {
+          "name": "k_payload",
+          "label": "nanotdf:v13:aead-key"
+        },
+        {
+          "name": "k_bind",
+          "label": "nanotdf:v13:policy-binding"
+        },
+        {
+          "name": "k_policy",
+          "label": "nanotdf:v13:policy-key"
+        }
+      ]
+    }
+  },
+  "expect": {
+    "outputs": [
+      {
+        "name": "k_payload",
+        "hex": "6e884908031fcdc05d4f815a38c6ebaf99bd02c820c10280092bac34ed565331"
+      },
+      {
+        "name": "k_bind",
+        "hex": "a0eff26acd833dced4f2490d44af168084863fc801da274780ebc7053c34d703"
+      },
+      {
+        "name": "k_policy",
+        "hex": "5fc8ad6ebdb11343a5877490c90a84d05b563b34b4e6d3b93c84848014ef7146"
+      }
+    ],
+    "distinct": [
+      [
+        "k_payload",
+        "k_bind",
+        "k_policy"
+      ]
+    ],
+    "must_not_equal": [
+      {
+        "field": "k_payload",
+        "hex": "e2b797d67633173dfa182f1cba209f8081b9278e01676844cec82ac45b0349de",
+        "why": "naive one-shot WebCrypto HKDF directly over raw ECDH secret instead of RFC 9180 HPKE schedule"
+      },
+      {
+        "field": "k_payload",
+        "hex": "d71e87824f8f2cf253007a8ce9c50dfe5d03256eeb42bd12f5290ed5e44829a6",
+        "why": "naive one-shot WebCrypto HKDF over exporter_secret without RFC 9180 LabeledExtract/LabeledExpand framing"
+      },
+      {
+        "field": "k_bind",
+        "hex": "3323bed35ef26a3127bf5b0a2606a357a30e23514cf0dc06e126ee6f593e4e79",
+        "why": "naive one-shot WebCrypto HKDF over raw ECDH secret for K_bind"
+      },
+      {
+        "field": "k_bind",
+        "hex": "3698e13d4fb159010bf54798360ac5f4956fb4cb3e161c246a04f68bd08d6134",
+        "why": "naive one-shot WebCrypto HKDF over exporter_secret for K_bind"
+      }
+    ]
+  },
+  "notes": "Test-only key material (CONF-39). Pins exact outputs of naive fused-HKDF mistakes in must_not_equal."
+}

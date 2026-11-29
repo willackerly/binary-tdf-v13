@@ -1,0 +1,38 @@
+{
+  "schema": "btdf-vector/1",
+  "id": "nano-resume-reserve-before-seal-ordering",
+  "kind": "behavioural",
+  "description": "An instrumented durable counter store records every reservation write strictly before the first seal consuming it across mint, mid-stream re-reservation, and restart resume.",
+  "classes": [
+    "nano-r",
+    "nano-w"
+  ],
+  "covers": [
+    "appendix-b:nano-resume-reserve-before-seal-ordering"
+  ],
+  "input": {
+    "scenario": "nano-resume-reserve-before-seal-ordering"
+  },
+  "expect": {
+    "scenario": "nano-resume-reserve-before-seal-ordering",
+    "events": [
+      "reserve:3",
+      "seal:1",
+      "reserve:4",
+      "seal:2",
+      "reserve:6",
+      "seal:4"
+    ],
+    "counters": {
+      "asymmetric_ops": 1,
+      "key_service_calls": 0,
+      "kdf_calls": 0,
+      "aead_ops": 3,
+      "aead_open_attempts": 0,
+      "cbor_decodes": 0,
+      "network_calls": 0,
+      "durable_writes": 3
+    }
+  },
+  "notes": "Pins SN-30 / SN-34 reserve-ahead ordering; catches checkpoint-after-use anti-patterns."
+}

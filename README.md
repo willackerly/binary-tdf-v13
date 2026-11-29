@@ -72,14 +72,14 @@ Every angstrom container fixes one tag length across all its atoms — never per
 
 *Need text formats (JSON, XML, CoT)?* String shapes encode the identifier as minimal-length base64-int plus unpadded base64 ciphertext+tag (e.g., `t:B:<19 chars>` = `23 B` for a 10-byte `angstrom-32` value; `14 B+` stays inside `2×`). *Need > 4 billion atoms?* Wide shapes use an 8-byte `KID ‖ IV` identifier (`+4 B`). See [narrow/wide splits](design/figures/fig3-narrow-wide-ids.svg), [identifier-to-nonce](design/figures/fig4-id-to-nonce.svg), and [text-form layout](design/figures/fig5-text-form.svg).
 
-### Choosing the Least Restrictive Profile (`A56`)
+### Recommended Starting Profiles (`A56`)
 
-**Default rule: choose the least restrictive mode and profile whose byte overhead fits your budget** — so growing payloads, longer streams, or larger tables never force a painful format migration later:
+Start with the least restrictive mode and profile whose overhead fits your byte budget, and step down only when tighter per-unit framing is measured to matter:
 
-- **Standalone objects & stateless clients (e.g., browser tabs):** Start at **Standard `S2`** (`0x11`, 24 B framing, 16 B tag, 8 B length) if payloads could ever exceed 16 MiB, or **`S1`** (`0x10`, 15 B framing, 12 B tag, ≤ 16 MiB). Both are stateless (fresh ephemeral HPKE key per object); stateful Nano and Angstrom writers belong server-side with durable reserve-ahead counters (`§7.5`, `ANG-17`).
-- **Streams under one policy:** Start at **Nano `N3`** (`0x22`, 27 B/frame, 16 B tag, `4.29B` frames) — or **`N4`** (`0x23`, 32 B/frame) for >16 MiB frames. Step down to **`N1`** (`0x20`, 18 B/frame, `16,777,215` frame cap `SN-13`) only when saving 9 B/frame genuinely matters.
-- **Sub-object cells (Parquet, JSON, XML, CoT):** Start at **`angstrom-96`** (`TAG_PROFILE = 3`, 12 B tag: 16 B narrow / 20 B wide binary) — zero `ANG-27` failure-counting mediator, full `65,536 B` atom cap, no `ANG-5d` 65,536-atom per-class cap, and universal 96-bit GCM support. Step down to **`angstrom-64`** (8 B tag, `32,768 B` cap `ANG-26`, `65,536` atoms/class `ANG-5d`, `ANG-27` mediator) or **`angstrom-32`** (4 B tag, `32 B` cap, per-atom keys only `ANG-5b`) only when 4–8 fewer bytes per cell is strictly required.
-- **Complete caps & operational gotchas** (`ANG-24` no-AAD field swaps, `ANG-26a` 4-byte floor, `ANG-5d`/`ANG-15` class caps, `SN-23` termination, `PB-20` lowercase policy charset, `OF-30` unauthenticated inspection): [**`design/USAGE-GUIDE.md`**](design/USAGE-GUIDE.md).
+- **Standalone objects & stateless clients (e.g., browser tabs):** **Standard `S2`** (`0x11`, 24 B framing, 16 B tag, 8 B length) for unbounded payload sizes, or **`S1`** (`0x10`, 15 B framing, 12 B tag, ≤ 16 MiB). Fresh ephemeral key per object, zero client state.
+- **Streams under one policy:** **Nano `N3`** (`0x22`, 27 B/frame, 16 B tag, `4.29B` frames) or **`N4`** (`0x23`, 32 B/frame, >16 MiB frames); **`N1`** (`0x20`, 18 B/frame) is available when saving 9 B/frame matters.
+- **Sub-object cells (Parquet, JSON, XML, CoT):** **`angstrom-96`** (`TAG_PROFILE = 3`, 12 B tag: 16 B narrow / 20 B wide binary, universal 96-bit GCM support); **`angstrom-64`** (8 B tag) and **`angstrom-32`** (4 B tag, ≤ 32 B cells) are available when tighter per-cell overhead is required.
+- See [**`design/USAGE-GUIDE.md`**](design/USAGE-GUIDE.md) for the complete profile matrix, wire limits, browser key-reuse lifecycle, and production checklist.
 
 ---
 
@@ -102,8 +102,8 @@ Every v13 object begins with the exact same 5-byte fixed preamble (`"L1M"` + bin
 
 | Job | Mechanism | Spec |
 |---|---|---|
-| Key agreement | HPKE base mode, export-only; **Suite 0** = `DHKEM(P-256, HKDF-SHA256)` *(mandatory)* | §3.2 |
-| Ephemeral public key | 33-byte compressed SEC1 P-256 point (`0x02` / `0x03`) | §3.4 |
+| Key agreement | HPKE base mode, export-only; **Suite 0** = `DHKEM(P-256, HKDF-SHA256)` *(mandatory, default)* and **Suite 1** = `DHKEM(P-384, HKDF-SHA384)` *(mandatory)* | §3.2 |
+| Ephemeral public key | Compressed SEC1 point (`0x02` / `0x03`): 33 B (Suite 0) or 49 B (Suite 1) | §3.4 |
 | Payload / frame / atom AEAD | AES-256-GCM (96- or 128-bit tags in Standard/Nano; 32/64/96-bit in Angstrom) | §7, §8.7 |
 | Key separation | Seven labeled 32-byte HPKE exporter subkeys (`payload`, `policy`, `metadata`, `key-access`, `binding`, `atom root`, `bare` [blocked]) | §3.6 |
 | Policy encoding & binding | Deterministic CBOR (RFC 8949 §4.2.1); 16-byte `HMAC-SHA256` over `HeaderPrefixAndSections` | §5, §6 |
@@ -124,7 +124,7 @@ Every v13 object begins with the exact same 5-byte fixed preamble (`"L1M"` + bin
 | [`SPEC-v13.md`](SPEC-v13.md) | The normative wire specification (§1–§10 implementable today) |
 | [`DECISIONS.md`](DECISIONS.md) | Ratified decisions that **bind** the specification |
 | [`vectors/`](vectors/) | Language-independent conformance suite (`FORMAT.md`, `MANIFEST.json`, `v/`) |
-| [`design/USAGE-GUIDE.md`](design/USAGE-GUIDE.md) | *(Non-normative)* Least-restrictive profile selection (`A56`), exact wire caps, and operational gotchas |
+| [`design/USAGE-GUIDE.md`](design/USAGE-GUIDE.md) | *(Non-normative)* Profile selection (`A56`), wire limits, browser key-reuse lifecycle, and production checklist |
 | [`design/`](design/) | Non-normative design rationale, concept inventory, SVG figures, and spikes |
 
 **Authority order:** **`DECISIONS.md` wins** over stale prose in `SPEC-v13.md`. **The conformance vectors win over both** — any byte disagreement between prose and a vector is a specification defect (`SPEC-v13` §12.1).
@@ -139,7 +139,7 @@ Three things you must know before shipping anything:
 
 1. **§11 (bare / FPE profile) is BLOCKED and MUST NOT SHIP** pending SP 800-38G Rev 1 status.
 2. **Angstrom `zero-auth` (`TAG_PROFILE = 0`) is registered but withheld from v1** (`ANG-35`). Short-tag `angstrom-64` enforces a `32,768 B` ciphertext cap (`ANG-26`) and `65,536` atoms per class key under `KEY_MODE = 1` (`ANG-5d`). For bulk writers with unknown class cardinality `> 65,536` atoms, the ratified SDK default is `KEY_MODE = 1` with automatic `NewClass()` rotation at `65,536` atoms (or `TAG_PROFILE = 3` / `angstrom-96` when 12 B tags are acceptable and single-class addressing is desired).
-3. **The vector suite is incomplete, and says so machine-readably.** The specification requires **188** vectors; **79** exist today and **109** are *declared holes* in [`vectors/MANIFEST.json`](vectors/MANIFEST.json) (77 remaining core rows, 28 `U3` bare-profile rows, 4 `OPEN-9` angstrom-string rows). Passing today's suite verifies the deterministic-CBOR anchors, Tier 1 interop paths (key schedule, framing and refusal order, standard S1/S2, nano N1/N3), Tier 2 Angstrom and short-tag safety, and verify-only writer signatures — closing the remaining holes is active work.
+3. **The core conformance vector suite is complete (`0` core gaps), and external blockers are declared machine-readably.** The specification requires **192** vectors; **160** are published today (covering 100% of core Groups A–J, including both mandatory suites `P-256` and `P-384`, Standard, Nano, Angstrom, Bundles, behavioural checks, and verify-only writer signatures) and **32** are *declared holes* in [`vectors/MANIFEST.json`](vectors/MANIFEST.json) — exclusively the two §B.1-permitted external blockers (**28** `U3` bare-profile rows and **4** `OPEN-9` angstrom-string rows).
 
 ---
 
@@ -150,7 +150,7 @@ Read in this order:
 2. **`DECISIONS.md`** — whenever something in the prose looks surprising; the decision explains why.
 3. **`vectors/FORMAT.md`** — language-independent suite format. A Go, Rust, TypeScript, Java, C#, Swift, or Python harness must be able to run the suite without reading any implementation (`CONF-10`).
 
-**Suites:** Suite **0 (P-256)** is mandatory. Suite **1 (P-384)** is reserved (not emitted, rejected by name) until its conformance vectors publish. Suite **2 (ML-KEM hybrid)** is reserved and **not adopted** (MUST NOT be represented as FIPS-enforced).
+**Suites:** Both **Suite 0 (`P-256`, default)** and **Suite 1 (`P-384`)** are mandatory to implement and covered by published conformance vectors. **Suite 2 (`MLKEM768-P256` hybrid)** is reserved, MUST be rejected by name (`KS-2`), and is **not adopted** (MUST NOT be represented as FIPS-enforced).
 
 ---
 

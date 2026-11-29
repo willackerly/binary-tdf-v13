@@ -274,14 +274,16 @@ reader-only implementation reports `reader-conformant`, never `conformant`
   the vector** and **MUST NOT** fall back to a system entropy source. One that
   consumes **fewer** also fails. (CONF-18)
 
-**The registry is closed at one entry:**
+**The registry is closed at two entries:**
 
 | name | length | consumed by |
 |---|---|---|
-| `hpke-ephemeral-scalar` | 32 bytes | the sender-side `Encap` of SPEC-v13 §3.5 |
+| `hpke-ephemeral-scalar` | 32 bytes | the sender-side `Encap` of SPEC-v13 §3.5 for suite 0 (P-256) |
+| `hpke-ephemeral-scalar-p384` | 48 bytes | the sender-side `Encap` of SPEC-v13 §3.5 for suite 1 (P-384) |
 
-A `seal` vector for a standard-mode object in suite 0 carries **exactly one**
-entropy entry (CONF-19). A seed is only meaningful together with its expansion
+A `seal` vector for a standard-mode object carries **exactly one** entropy entry
+(`hpke-ephemeral-scalar` for suite 0; `hpke-ephemeral-scalar-p384` for suite 1)
+(CONF-19). A seed is only meaningful together with its expansion
 function and draw order, and both live in code — which is exactly what CONF-10
 forbids a vector from depending on. Pinning the draws directly also turns the
 draw *count* into an assertion: v13 uses the deterministic IV construction

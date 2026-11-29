@@ -1,0 +1,321 @@
+{
+  "schema": "btdf-vector/1",
+  "id": "profile-framing-widths",
+  "kind": "seal",
+  "description": "Exact framing widths for all six Standard and Nano profiles: S1=15 B (3+0+12), S2=24 B (8+0+16), N1=18 B (3+3+12), N2=23 B (8+3+12), N3=27 B (3+8+16), N4=32 B (8+8+16) (OF-15).",
+  "classes": [
+    "core-r",
+    "core-w"
+  ],
+  "covers": [
+    "OF-15",
+    "OF-6",
+    "CONF-20"
+  ],
+  "entropy": [
+    {
+      "name": "hpke-ephemeral-scalar",
+      "hex": "4f3c5f2b8a1e0d9c7b6a5948372615043e2d1c0b9a8877665544332211009988"
+    }
+  ],
+  "input": {
+    "mode": "standard",
+    "recipe": {
+      "profile": 16,
+      "recipient_public_hex": "0460fed4ba255a9d31c961eb74c6356d68c049b8923b61fa6ce669622e60f29fb67903fe1008b8bc99a41ae9e95628bc64f2f1b20c2d7e9f5177a3c294d4462299",
+      "recipient_private_hex": "c9afa9d845ba75166b5c215767b1d6934e50c3db36e89b127b8a622b120f6721",
+      "locator": {
+        "scheme": "https",
+        "key_id_class": 2,
+        "body_hex": "6b61732e6578616d706c652e636f6d2f6b61732f7631332f727770",
+        "key_id_hex": "0011223344556677"
+      },
+      "policy": {
+        "namespaces": [
+          {
+            "authority": "defense.local",
+            "attributes": [
+              {
+                "name": "classification",
+                "values": [
+                  "secret"
+                ],
+                "rule": 1
+              }
+            ]
+          }
+        ]
+      },
+      "policy_disposition": "plaintext"
+    },
+    "plaintext_hex": "6672616d696e672d7377656570",
+    "cases": [
+      {
+        "name": "S2-24B",
+        "mode": "standard",
+        "recipe": {
+          "profile": 17,
+          "recipient_public_hex": "0460fed4ba255a9d31c961eb74c6356d68c049b8923b61fa6ce669622e60f29fb67903fe1008b8bc99a41ae9e95628bc64f2f1b20c2d7e9f5177a3c294d4462299",
+          "recipient_private_hex": "c9afa9d845ba75166b5c215767b1d6934e50c3db36e89b127b8a622b120f6721",
+          "locator": {
+            "scheme": "https",
+            "key_id_class": 2,
+            "body_hex": "6b61732e6578616d706c652e636f6d2f6b61732f7631332f727770",
+            "key_id_hex": "0011223344556677"
+          },
+          "policy": {
+            "namespaces": [
+              {
+                "authority": "defense.local",
+                "attributes": [
+                  {
+                    "name": "classification",
+                    "values": [
+                      "secret"
+                    ],
+                    "rule": 1
+                  }
+                ]
+              }
+            ]
+          },
+          "policy_disposition": "plaintext"
+        },
+        "plaintext_hex": "6672616d696e672d7377656570",
+        "expected_framing_overhead": 24
+      },
+      {
+        "name": "N1-18B",
+        "mode": "nano",
+        "recipe": {
+          "profile": 32,
+          "recipient_public_hex": "0460fed4ba255a9d31c961eb74c6356d68c049b8923b61fa6ce669622e60f29fb67903fe1008b8bc99a41ae9e95628bc64f2f1b20c2d7e9f5177a3c294d4462299",
+          "recipient_private_hex": "c9afa9d845ba75166b5c215767b1d6934e50c3db36e89b127b8a622b120f6721",
+          "locator": {
+            "scheme": "https",
+            "key_id_class": 2,
+            "body_hex": "6b61732e6578616d706c652e636f6d2f6b61732f7631332f727770",
+            "key_id_hex": "0011223344556677"
+          },
+          "policy": {
+            "namespaces": [
+              {
+                "authority": "defense.local",
+                "attributes": [
+                  {
+                    "name": "classification",
+                    "values": [
+                      "secret"
+                    ],
+                    "rule": 1
+                  }
+                ]
+              }
+            ]
+          },
+          "policy_disposition": "plaintext"
+        },
+        "plaintexts_hex": [
+          "6672616d696e672d7377656570"
+        ],
+        "expected_framing_overhead": 18
+      },
+      {
+        "name": "N2-23B",
+        "mode": "nano",
+        "recipe": {
+          "profile": 33,
+          "recipient_public_hex": "0460fed4ba255a9d31c961eb74c6356d68c049b8923b61fa6ce669622e60f29fb67903fe1008b8bc99a41ae9e95628bc64f2f1b20c2d7e9f5177a3c294d4462299",
+          "recipient_private_hex": "c9afa9d845ba75166b5c215767b1d6934e50c3db36e89b127b8a622b120f6721",
+          "locator": {
+            "scheme": "https",
+            "key_id_class": 2,
+            "body_hex": "6b61732e6578616d706c652e636f6d2f6b61732f7631332f727770",
+            "key_id_hex": "0011223344556677"
+          },
+          "policy": {
+            "namespaces": [
+              {
+                "authority": "defense.local",
+                "attributes": [
+                  {
+                    "name": "classification",
+                    "values": [
+                      "secret"
+                    ],
+                    "rule": 1
+                  }
+                ]
+              }
+            ]
+          },
+          "policy_disposition": "plaintext"
+        },
+        "plaintexts_hex": [
+          "6672616d696e672d7377656570"
+        ],
+        "expected_framing_overhead": 23
+      },
+      {
+        "name": "N3-27B",
+        "mode": "nano",
+        "recipe": {
+          "profile": 34,
+          "recipient_public_hex": "0460fed4ba255a9d31c961eb74c6356d68c049b8923b61fa6ce669622e60f29fb67903fe1008b8bc99a41ae9e95628bc64f2f1b20c2d7e9f5177a3c294d4462299",
+          "recipient_private_hex": "c9afa9d845ba75166b5c215767b1d6934e50c3db36e89b127b8a622b120f6721",
+          "locator": {
+            "scheme": "https",
+            "key_id_class": 2,
+            "body_hex": "6b61732e6578616d706c652e636f6d2f6b61732f7631332f727770",
+            "key_id_hex": "0011223344556677"
+          },
+          "policy": {
+            "namespaces": [
+              {
+                "authority": "defense.local",
+                "attributes": [
+                  {
+                    "name": "classification",
+                    "values": [
+                      "secret"
+                    ],
+                    "rule": 1
+                  }
+                ]
+              }
+            ]
+          },
+          "policy_disposition": "plaintext"
+        },
+        "plaintexts_hex": [
+          "6672616d696e672d7377656570"
+        ],
+        "expected_framing_overhead": 27
+      },
+      {
+        "name": "N4-32B",
+        "mode": "nano",
+        "recipe": {
+          "profile": 35,
+          "recipient_public_hex": "0460fed4ba255a9d31c961eb74c6356d68c049b8923b61fa6ce669622e60f29fb67903fe1008b8bc99a41ae9e95628bc64f2f1b20c2d7e9f5177a3c294d4462299",
+          "recipient_private_hex": "c9afa9d845ba75166b5c215767b1d6934e50c3db36e89b127b8a622b120f6721",
+          "locator": {
+            "scheme": "https",
+            "key_id_class": 2,
+            "body_hex": "6b61732e6578616d706c652e636f6d2f6b61732f7631332f727770",
+            "key_id_hex": "0011223344556677"
+          },
+          "policy": {
+            "namespaces": [
+              {
+                "authority": "defense.local",
+                "attributes": [
+                  {
+                    "name": "classification",
+                    "values": [
+                      "secret"
+                    ],
+                    "rule": 1
+                  }
+                ]
+              }
+            ]
+          },
+          "policy_disposition": "plaintext"
+        },
+        "plaintexts_hex": [
+          "6672616d696e672d7377656570"
+        ],
+        "expected_framing_overhead": 32
+      }
+    ]
+  },
+  "expect": {
+    "object_hex": "4c314d0010201b6b61732e6578616d706c652e636f6d2f6b61732f7631332f7277700011223344556677110031a10181a2016d646566656e73652e6c6f63616c0281a3016e636c617373696669636174696f6e0281667365637265740301a28fa5fc260fcc20b04380c45f9f7f7602db2f98120b5e19602c08a30b0a6e3ea84bd61de06136e2d115b7c8d61d4b2e9a0000192422f343c4984f7a082719afcf2a87675c5b91f1baf57ce82c",
+    "header_hex": "4c314d0010201b6b61732e6578616d706c652e636f6d2f6b61732f7631332f7277700011223344556677110031a10181a2016d646566656e73652e6c6f63616c0281a3016e636c617373696669636174696f6e0281667365637265740301a28fa5fc260fcc20b04380c45f9f7f7602db2f98120b5e19602c08a30b0a6e3ea84bd61de06136e2d115b7c8d61d4b2e9a",
+    "sizes": {
+      "header": 143,
+      "overhead": 158,
+      "total": 171
+    },
+    "info_hex": "4254444676313300100001ffff",
+    "binding_input_hex": "4c314d0010201b6b61732e6578616d706c652e636f6d2f6b61732f7631332f7277700011223344556677110031a10181a2016d646566656e73652e6c6f63616c0281a3016e636c617373696669636174696f6e0281667365637265740301",
+    "binding_hex": "a28fa5fc260fcc20b04380c45f9f7f76",
+    "cases": [
+      {
+        "name": "S2-24B",
+        "object_hex": "4c314d0011201b6b61732e6578616d706c652e636f6d2f6b61732f7631332f7277700011223344556677110031a10181a2016d646566656e73652e6c6f63616c0281a3016e636c617373696669636174696f6e02816673656372657403015a41e4c31d09be4771edb9a1a3ac1e6302db2f98120b5e19602c08a30b0a6e3ea84bd61de06136e2d115b7c8d61d4b2e9a000000000000001d2422f343c4984f7a082719afcf2a87675c5b91f1baf57ce82ca0f11e74",
+        "header_hex": "4c314d0011201b6b61732e6578616d706c652e636f6d2f6b61732f7631332f7277700011223344556677110031a10181a2016d646566656e73652e6c6f63616c0281a3016e636c617373696669636174696f6e02816673656372657403015a41e4c31d09be4771edb9a1a3ac1e6302db2f98120b5e19602c08a30b0a6e3ea84bd61de06136e2d115b7c8d61d4b2e9a",
+        "sizes": {
+          "header": 143,
+          "overhead": 167,
+          "total": 180
+        },
+        "info_hex": "4254444676313300100001ffff",
+        "binding_input_hex": "4c314d0011201b6b61732e6578616d706c652e636f6d2f6b61732f7631332f7277700011223344556677110031a10181a2016d646566656e73652e6c6f63616c0281a3016e636c617373696669636174696f6e0281667365637265740301",
+        "binding_hex": "5a41e4c31d09be4771edb9a1a3ac1e63"
+      },
+      {
+        "name": "N1-18B",
+        "header_hex": "4c314d0020201b6b61732e6578616d706c652e636f6d2f6b61732f7631332f7277700011223344556677110031a10181a2016d646566656e73652e6c6f63616c0281a3016e636c617373696669636174696f6e0281667365637265740301683efee7471ca9138f37bb7c9e3d8e5502db2f98120b5e19602c08a30b0a6e3ea84bd61de06136e2d115b7c8d61d4b2e9a",
+        "frames_hex": [
+          "00001c00000152ff351b2aa93e8f4269b6beff439caa70007242053c11388c"
+        ],
+        "sizes": {
+          "header": 143,
+          "overhead": 161,
+          "total": 174
+        },
+        "info_hex": "4254444676313300100001ffff",
+        "binding_input_hex": "4c314d0020201b6b61732e6578616d706c652e636f6d2f6b61732f7631332f7277700011223344556677110031a10181a2016d646566656e73652e6c6f63616c0281a3016e636c617373696669636174696f6e0281667365637265740301",
+        "binding_hex": "683efee7471ca9138f37bb7c9e3d8e55"
+      },
+      {
+        "name": "N2-23B",
+        "header_hex": "4c314d0021201b6b61732e6578616d706c652e636f6d2f6b61732f7631332f7277700011223344556677110031a10181a2016d646566656e73652e6c6f63616c0281a3016e636c617373696669636174696f6e02816673656372657403013c5474af2c20fc7aa118db1506fe656e02db2f98120b5e19602c08a30b0a6e3ea84bd61de06136e2d115b7c8d61d4b2e9a",
+        "frames_hex": [
+          "000000000000001c00000152ff351b2aa93e8f4269b6beff439caa70007242053c11388c"
+        ],
+        "sizes": {
+          "header": 143,
+          "overhead": 166,
+          "total": 179
+        },
+        "info_hex": "4254444676313300100001ffff",
+        "binding_input_hex": "4c314d0021201b6b61732e6578616d706c652e636f6d2f6b61732f7631332f7277700011223344556677110031a10181a2016d646566656e73652e6c6f63616c0281a3016e636c617373696669636174696f6e0281667365637265740301",
+        "binding_hex": "3c5474af2c20fc7aa118db1506fe656e"
+      },
+      {
+        "name": "N3-27B",
+        "header_hex": "4c314d0022201b6b61732e6578616d706c652e636f6d2f6b61732f7631332f7277700011223344556677110031a10181a2016d646566656e73652e6c6f63616c0281a3016e636c617373696669636174696f6e0281667365637265740301a5d523f5dfc0eb1e111af94d0ccbf1fb02db2f98120b5e19602c08a30b0a6e3ea84bd61de06136e2d115b7c8d61d4b2e9a",
+        "frames_hex": [
+          "000025000000000000000152ff351b2aa93e8f4269b6beff439caa70007242053c11388c37862c5d"
+        ],
+        "sizes": {
+          "header": 143,
+          "overhead": 170,
+          "total": 183
+        },
+        "info_hex": "4254444676313300100001ffff",
+        "binding_input_hex": "4c314d0022201b6b61732e6578616d706c652e636f6d2f6b61732f7631332f7277700011223344556677110031a10181a2016d646566656e73652e6c6f63616c0281a3016e636c617373696669636174696f6e0281667365637265740301",
+        "binding_hex": "a5d523f5dfc0eb1e111af94d0ccbf1fb"
+      },
+      {
+        "name": "N4-32B",
+        "header_hex": "4c314d0023201b6b61732e6578616d706c652e636f6d2f6b61732f7631332f7277700011223344556677110031a10181a2016d646566656e73652e6c6f63616c0281a3016e636c617373696669636174696f6e0281667365637265740301cf7d28d00e529373633f833c18f7287e02db2f98120b5e19602c08a30b0a6e3ea84bd61de06136e2d115b7c8d61d4b2e9a",
+        "frames_hex": [
+          "0000000000000025000000000000000152ff351b2aa93e8f4269b6beff439caa70007242053c11388c37862c5d"
+        ],
+        "sizes": {
+          "header": 143,
+          "overhead": 175,
+          "total": 188
+        },
+        "info_hex": "4254444676313300100001ffff",
+        "binding_input_hex": "4c314d0023201b6b61732e6578616d706c652e636f6d2f6b61732f7631332f7277700011223344556677110031a10181a2016d646566656e73652e6c6f63616c0281a3016e636c617373696669636174696f6e0281667365637265740301",
+        "binding_hex": "cf7d28d00e529373633f833c18f7287e"
+      }
+    ]
+  },
+  "notes": "Test-only key material (CONF-39). Primary is S1 (15 B framing); five companion cases cover S2 and N1..N4."
+}

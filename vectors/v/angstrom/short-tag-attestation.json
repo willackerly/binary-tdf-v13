@@ -1,0 +1,49 @@
+{
+  "schema": "btdf-vector/1",
+  "id": "angstrom/short-tag-attestation",
+  "kind": "reject",
+  "description": "Constructing an angstrom-32 or angstrom-64 sealer without an explicit per-call mediator attestation fails with ErrShortTagUnmediated; supplying the attestation succeeds.",
+  "classes": [
+    "angstrom-r",
+    "angstrom-w"
+  ],
+  "covers": [
+    "ANG-27"
+  ],
+  "input": {
+    "angstrom_action": "seal_short_tag",
+    "angstrom_word": 16,
+    "cases": [
+      {
+        "name": "angstrom-64-without-mediator-attestation",
+        "input": {
+          "angstrom_action": "seal_short_tag",
+          "angstrom_word": 32
+        },
+        "expect_error": "ErrShortTagUnmediated",
+        "expect_stage": "parse"
+      },
+      {
+        "name": "angstrom-32-with-explicit-attestation-succeeds",
+        "input": {
+          "angstrom_action": "seal_short_tag",
+          "angstrom_word": 16,
+          "with_attestation": true
+        }
+      },
+      {
+        "name": "angstrom-64-with-explicit-attestation-succeeds",
+        "input": {
+          "angstrom_action": "seal_short_tag",
+          "angstrom_word": 32,
+          "with_attestation": true
+        }
+      }
+    ]
+  },
+  "expect": {
+    "error": "ErrShortTagUnmediated",
+    "stage": "parse"
+  },
+  "notes": "Test-only key material (CONF-39). Pins ANG-27: refusal is the default posture with no configuration default."
+}

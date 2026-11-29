@@ -2,8 +2,18 @@
   "schema": "btdf-manifest/1",
   "suite_version": 1,
   "format": "BTDFv13",
-  "suite_sha256": "e9d771b8587db8e181fc9adb8a8806a90424f209de2a4dff15cd90bdb5d26f20",
+  "suite_sha256": "d6497a2d0b56119a89eb0043bd657739b73b40ad83ef5e99a709ff36280bdc14",
   "vectors": [
+    {
+      "id": "absent-vs-empty-section",
+      "file": "v/absent-vs-empty-section.json",
+      "kind": "seal",
+      "classes": [
+        "core-r",
+        "core-w"
+      ],
+      "sha256": "6d3040667f0ade0dd1ef5eb9f1f3198ebefdfc0b3bc643f54ab18dd6ea7ead46"
+    },
     {
       "id": "angstrom/angstrom32-length-cap",
       "file": "v/angstrom/angstrom32-length-cap.json",
@@ -63,6 +73,16 @@
         "angstrom-w"
       ],
       "sha256": "d853961aed500d370b2699daa2f5c0570a90eebea3dce0201db012bd467d0e48"
+    },
+    {
+      "id": "angstrom/atom-transplant-zero-auth",
+      "file": "v/angstrom/atom-transplant-zero-auth.json",
+      "kind": "open",
+      "classes": [
+        "angstrom-r",
+        "angstrom-w"
+      ],
+      "sha256": "184910109a6b37ee0e4c20e170556e25771952891384a7c8daad8a8d73e9f54e"
     },
     {
       "id": "angstrom/atom-under-4-bytes",
@@ -135,6 +155,16 @@
       "sha256": "4f137e17c99a21bf1402651b8fdb8e0336350ad9775ced0bafcd3efaa74601da"
     },
     {
+      "id": "angstrom/dense-sequential-allocation",
+      "file": "v/angstrom/dense-sequential-allocation.json",
+      "kind": "seal",
+      "classes": [
+        "angstrom-r",
+        "angstrom-w"
+      ],
+      "sha256": "c888053b300cfcfbb289487196fc98eb78e65b73962c74e67db6c44ef20843ec"
+    },
+    {
       "id": "angstrom/header-trailing-data",
       "file": "v/angstrom/header-trailing-data.json",
       "kind": "reject",
@@ -143,6 +173,16 @@
         "angstrom-w"
       ],
       "sha256": "f958de80e2ec943e145e295f6bc2407c291834dbe9f232e0e9ba598ad8593f45"
+    },
+    {
+      "id": "angstrom/overhead-cip-a",
+      "file": "v/angstrom/overhead-cip-a.json",
+      "kind": "seal",
+      "classes": [
+        "angstrom-r",
+        "angstrom-w"
+      ],
+      "sha256": "35f6d74efda22cd6ab0c099924eade29812a01604381562dfba83db13aa17285"
     },
     {
       "id": "angstrom/per-atom-key",
@@ -165,6 +205,16 @@
       "sha256": "5c6ee3e7d9742251de1b45a6249be352f02dee666cd3cee7b2ef6071673c1599"
     },
     {
+      "id": "angstrom/profile-word-in-derivation",
+      "file": "v/angstrom/profile-word-in-derivation.json",
+      "kind": "reject",
+      "classes": [
+        "angstrom-r",
+        "angstrom-w"
+      ],
+      "sha256": "bd39664558813dd4a66e6e7401c6aea2f4534599aa5665e1093faf358ee9645f"
+    },
+    {
       "id": "angstrom/reject-cipher-ctr",
       "file": "v/angstrom/reject-cipher-ctr.json",
       "kind": "reject",
@@ -183,6 +233,36 @@
         "angstrom-w"
       ],
       "sha256": "da86683aa4efdc9a7818812bea6f5ae8374ed62f2365f198220e1d6a26c7fe77"
+    },
+    {
+      "id": "angstrom/scan-bound",
+      "file": "v/angstrom/scan-bound.json",
+      "kind": "reject",
+      "classes": [
+        "angstrom-r",
+        "angstrom-w"
+      ],
+      "sha256": "eddce039df15fdaf1a92ec45f6aca105a75927f574ce8b82193995475a201915"
+    },
+    {
+      "id": "angstrom/short-tag-attestation",
+      "file": "v/angstrom/short-tag-attestation.json",
+      "kind": "reject",
+      "classes": [
+        "angstrom-r",
+        "angstrom-w"
+      ],
+      "sha256": "7924c65c5451ed43ed4d862deb50a4ef03a39ffc887698f9b3833cbe130e9791"
+    },
+    {
+      "id": "angstrom/sigil-defaults",
+      "file": "v/angstrom/sigil-defaults.json",
+      "kind": "seal",
+      "classes": [
+        "angstrom-r",
+        "angstrom-w"
+      ],
+      "sha256": "1914abdb588cb546db49f7bd92fb6c22f0f56bcc2292a721ff0d9e6fb7f410b5"
     },
     {
       "id": "angstrom/sniff-trap-binary",
@@ -235,6 +315,26 @@
       "sha256": "0d6136020abc1eb63037439968229ede6fd811449e55a10bef6dbde6be33929b"
     },
     {
+      "id": "angstrom/zero-auth-reader-refusal",
+      "file": "v/angstrom/zero-auth-reader-refusal.json",
+      "kind": "reject",
+      "classes": [
+        "angstrom-r",
+        "angstrom-w"
+      ],
+      "sha256": "7a17f9d65f60afc6178218bd84992e3172405b7107068c56bb88197340e2d6cc"
+    },
+    {
+      "id": "angstrom/zero-auth-refusal",
+      "file": "v/angstrom/zero-auth-refusal.json",
+      "kind": "reject",
+      "classes": [
+        "angstrom-r",
+        "angstrom-w"
+      ],
+      "sha256": "0a198af5dc1365c077d69dfc054dd38fa6dfd6e61849f6058dcac9a1497e2dc2"
+    },
+    {
       "id": "binding-absent-sections-zero-bytes",
       "file": "v/binding-absent-sections-zero-bytes.json",
       "kind": "seal",
@@ -265,6 +365,16 @@
       "sha256": "a47f67e8b6d005c5c299a340f6d727a45e35aab92c20b6aa3c277b11566180fd"
     },
     {
+      "id": "binding-error-not-collapsed",
+      "file": "v/binding-error-not-collapsed.json",
+      "kind": "reject",
+      "classes": [
+        "core-r",
+        "core-w"
+      ],
+      "sha256": "31587780ec30f99313da6dfd17968f634237593afc3b71eb9e684cce0cad8278"
+    },
+    {
       "id": "binding-input-header-prefix-and-sections",
       "file": "v/binding-input-header-prefix-and-sections.json",
       "kind": "seal",
@@ -285,6 +395,16 @@
       "sha256": "64edd606f71766f71fe647b669be0fa89e615ba0df3cd8a6c50f0696a691c34d"
     },
     {
+      "id": "binding-tamper-sweep",
+      "file": "v/binding-tamper-sweep.json",
+      "kind": "reject",
+      "classes": [
+        "core-r",
+        "core-w"
+      ],
+      "sha256": "7a1a5301b3e1f3279b1345bd6d3029ab655b5a39994f1f5d705e3ee7341067c5"
+    },
+    {
       "id": "binding-verified-before-plaintext",
       "file": "v/binding-verified-before-plaintext.json",
       "kind": "reject",
@@ -295,6 +415,36 @@
       "sha256": "20ae50cc55e5cdfea0c9b545339d39424a31e74943fc62e304f9a6cb50b02734"
     },
     {
+      "id": "bundle-binding-required",
+      "file": "v/bundle-binding-required.json",
+      "kind": "reject",
+      "classes": [
+        "bundle-r",
+        "bundle-w"
+      ],
+      "sha256": "87e46de5b7ed3c51f898efcab3daf7f23322a15a650ec233905f27eb3645cd9f"
+    },
+    {
+      "id": "bundle-roundtrip",
+      "file": "v/bundle-roundtrip.json",
+      "kind": "seal",
+      "classes": [
+        "bundle-r",
+        "bundle-w"
+      ],
+      "sha256": "ddfa29243b99c1c34f069c983c744f51467d7879fd2ac8527d7da57dd06bff21"
+    },
+    {
+      "id": "bundle-signature-required",
+      "file": "v/bundle-signature-required.json",
+      "kind": "reject",
+      "classes": [
+        "bundle-r",
+        "bundle-w"
+      ],
+      "sha256": "70316f4f20f0bd4f4f9c0265785ede2ca5bd0b8bbfe4fce8c34dbc10e3c34dd6"
+    },
+    {
       "id": "canonical-standard-s1-offsets",
       "file": "v/canonical-standard-s1-offsets.json",
       "kind": "seal",
@@ -303,6 +453,16 @@
         "core-w"
       ],
       "sha256": "f908755a16c6d4ee7c912cacf9d5bda78571c0d1a635375101796deb4163253e"
+    },
+    {
+      "id": "canonical-standard-s1-pep-offsets",
+      "file": "v/canonical-standard-s1-pep-offsets.json",
+      "kind": "seal",
+      "classes": [
+        "core-r",
+        "core-w"
+      ],
+      "sha256": "1762b417292b7b61fe73a124e9488f70ddd923df6ae91fce3de2f41b9f496998"
     },
     {
       "id": "cbor-det-24-neg1",
@@ -335,6 +495,16 @@
       "sha256": "a840f1940d083795b324d315613e33d0cf1d814c23a66e29d52c3e4691b3e604"
     },
     {
+      "id": "hierarchy-missing-order-rejected",
+      "file": "v/hierarchy-missing-order-rejected.json",
+      "kind": "reject",
+      "classes": [
+        "core-r",
+        "core-w"
+      ],
+      "sha256": "1fcff6965696ebbe0fec9c7a2df4a9271d5053e39e100164b867a0da0ed2bfc7"
+    },
+    {
       "id": "hierarchy-order-preserved",
       "file": "v/hierarchy-order-preserved.json",
       "kind": "seal",
@@ -355,6 +525,26 @@
       "sha256": "e5b6a8af860678f87386f3d083dd24e597a592cff4488f416608e726dca98a4d"
     },
     {
+      "id": "hpke-rfc9180-a31-kem",
+      "file": "v/hpke-rfc9180-a31-kem.json",
+      "kind": "derive",
+      "classes": [
+        "core-r",
+        "core-w"
+      ],
+      "sha256": "3a3300479603333509c91e7b70a35ae2b0576e636cbef74495ba12ca4342f173"
+    },
+    {
+      "id": "inspect-unauthenticated",
+      "file": "v/inspect-unauthenticated.json",
+      "kind": "open",
+      "classes": [
+        "core-r",
+        "core-w"
+      ],
+      "sha256": "e7b4ddcb9c15811007186826fd1ff9c76a2876322fcb21e8efd49e29002c8c71"
+    },
+    {
       "id": "key-access-entry-schema",
       "file": "v/key-access-entry-schema.json",
       "kind": "encode",
@@ -363,6 +553,36 @@
         "core-w"
       ],
       "sha256": "ac4163f7cc612672f140cae81338e3268ff2d9c3232d83e7cd61905c2cd5c0d1"
+    },
+    {
+      "id": "kid-exact-width-no-trimming",
+      "file": "v/kid-exact-width-no-trimming.json",
+      "kind": "seal",
+      "classes": [
+        "core-r",
+        "core-w"
+      ],
+      "sha256": "88ae719f0748e5af69a53a58ce211ab9bd15d88d164d77ff8c6940a9a1195562"
+    },
+    {
+      "id": "ks-crossimpl-go-to-webcrypto",
+      "file": "v/ks-crossimpl-go-to-webcrypto.json",
+      "kind": "derive",
+      "classes": [
+        "core-r",
+        "core-w"
+      ],
+      "sha256": "cda9a2e5ae8e40c09779ed4e0dcb6b0fb4d1f8d49af0f5d593fa5997e9607e58"
+    },
+    {
+      "id": "ks-ephemeral-freshness",
+      "file": "v/ks-ephemeral-freshness.json",
+      "kind": "seal",
+      "classes": [
+        "core-r",
+        "core-w"
+      ],
+      "sha256": "975425547ff488f29d9993d1d486fceafde31c3743cd3a77fe24a87d08f83dfd"
     },
     {
       "id": "ks-sender-recipient-agree",
@@ -385,6 +605,86 @@
       "sha256": "c51a58f93936f875c02ed30d5460599e358e629c22b5942a9a0134c94f5191f0"
     },
     {
+      "id": "ks-webcrypto-hkdf-negative",
+      "file": "v/ks-webcrypto-hkdf-negative.json",
+      "kind": "derive",
+      "classes": [
+        "core-r",
+        "core-w"
+      ],
+      "sha256": "a5b20f6bb01a5477bceb46a35053b45bc13731299d4c124c31b3709d520f8eb4"
+    },
+    {
+      "id": "locator-body-spelling-rules",
+      "file": "v/locator-body-spelling-rules.json",
+      "kind": "reject",
+      "classes": [
+        "core-r",
+        "core-w"
+      ],
+      "sha256": "cf13e263cf65ab20c83cbb68e5396c45809957c7da3d15a03d5f5908af955975"
+    },
+    {
+      "id": "locator-none-biconditional",
+      "file": "v/locator-none-biconditional.json",
+      "kind": "reject",
+      "classes": [
+        "core-r",
+        "core-w"
+      ],
+      "sha256": "81b3518f3e02c961bc3d7ecd796ab4b44f966cd6f8c5d9cc53d7d5aaa152bec3"
+    },
+    {
+      "id": "locator-reference-resolves-to-triple",
+      "file": "v/locator-reference-resolves-to-triple.json",
+      "kind": "open",
+      "classes": [
+        "core-r",
+        "core-w"
+      ],
+      "sha256": "d2927c7d68c16086d296f806edbd794e9d3fcefb8078acdacd070e5eeef00ea1"
+    },
+    {
+      "id": "locator-scheme-and-kid-class-reserved",
+      "file": "v/locator-scheme-and-kid-class-reserved.json",
+      "kind": "reject",
+      "classes": [
+        "core-r",
+        "core-w"
+      ],
+      "sha256": "e71897bdf78b748c06cf3e9385f87bb4463cd7abd6c61c10bf110f5de927fb6b"
+    },
+    {
+      "id": "magic-probe-table",
+      "file": "v/magic-probe-table.json",
+      "kind": "reject",
+      "classes": [
+        "core-r",
+        "core-w"
+      ],
+      "sha256": "5eb4b585998f01b55963aa9937fb5b702a11d26891ee6192eb10d627a500b306"
+    },
+    {
+      "id": "multi-authority-refused",
+      "file": "v/multi-authority-refused.json",
+      "kind": "reject",
+      "classes": [
+        "core-r",
+        "core-w"
+      ],
+      "sha256": "ef745d9b4d6d82a8c06a61dfbb2f54303b3811ece8145aa4b5758f7a8673f291"
+    },
+    {
+      "id": "nano-amortization-pinned",
+      "file": "v/nano-amortization-pinned.json",
+      "kind": "seal",
+      "classes": [
+        "nano-r",
+        "nano-w"
+      ],
+      "sha256": "1f3f10a331d8c6d41b4d0b7af3dbdccde0920c81c7f6365125b32ba95d8349ef"
+    },
+    {
       "id": "nano-binding-verified-before-any-frame",
       "file": "v/nano-binding-verified-before-any-frame.json",
       "kind": "reject",
@@ -393,6 +693,16 @@
         "nano-w"
       ],
       "sha256": "cd24d724c31a72b713dd97ff9dbdd589664de3e777bddb0f7991dd772c055cbb"
+    },
+    {
+      "id": "nano-ceiling-exhaustion",
+      "file": "v/nano-ceiling-exhaustion.json",
+      "kind": "seal",
+      "classes": [
+        "nano-r",
+        "nano-w"
+      ],
+      "sha256": "d8e8c8190092e766998949c41c59830488153d74e429e75a6507dfff3895af7a"
     },
     {
       "id": "nano-counter-big-endian-256",
@@ -415,6 +725,16 @@
       "sha256": "14382a61beb6b2f5ede8e9e5243fb249c62293e73e91e92cf76c83aca6d5949f"
     },
     {
+      "id": "nano-empty-aad",
+      "file": "v/nano-empty-aad.json",
+      "kind": "seal",
+      "classes": [
+        "nano-r",
+        "nano-w"
+      ],
+      "sha256": "36dd6be76900347260c5f5636c166072c7c2f17fa17ece65c5389c27756ec1e8"
+    },
+    {
       "id": "nano-final-frame-flag",
       "file": "v/nano-final-frame-flag.json",
       "kind": "seal",
@@ -435,6 +755,16 @@
       "sha256": "83dc05c8456fa36eb1ee401f835c36d05bded8d292679941247444a6f3f8d163"
     },
     {
+      "id": "nano-frame-length-excludes-itself",
+      "file": "v/nano-frame-length-excludes-itself.json",
+      "kind": "seal",
+      "classes": [
+        "nano-r",
+        "nano-w"
+      ],
+      "sha256": "4a2338e6abcf05f184d43d103054aee4cbaa96031adc7742fa7cd32cf22182ae"
+    },
+    {
       "id": "nano-frames-bound-to-header-by-key",
       "file": "v/nano-frames-bound-to-header-by-key.json",
       "kind": "reject",
@@ -443,6 +773,86 @@
         "nano-w"
       ],
       "sha256": "854875fad8193fd6d4fb5a1753548f603c7f54417dcdf70f9600e94eb78151f4"
+    },
+    {
+      "id": "nano-framing-tamper-desync",
+      "file": "v/nano-framing-tamper-desync.json",
+      "kind": "reject",
+      "classes": [
+        "nano-r",
+        "nano-w"
+      ],
+      "sha256": "cc04be6941f7bb5773d57790d75b6b7fdc29783745e411baf9813840aa5f6675"
+    },
+    {
+      "id": "nano-key-failure-state-permanent",
+      "file": "v/nano-key-failure-state-permanent.json",
+      "kind": "behavioural",
+      "classes": [
+        "nano-r",
+        "nano-w"
+      ],
+      "sha256": "3661a41442fe0120265a62110d678d1cf3f1c2829412d22e3fea6c418bf7bf44"
+    },
+    {
+      "id": "nano-per-frame-plaintext-cap",
+      "file": "v/nano-per-frame-plaintext-cap.json",
+      "kind": "reject",
+      "classes": [
+        "nano-r",
+        "nano-w"
+      ],
+      "sha256": "f9817db81aa832db9d96500ee1bba7f923d8795be09841ce899426ced1600579"
+    },
+    {
+      "id": "nano-per-frame-work-budget",
+      "file": "v/nano-per-frame-work-budget.json",
+      "kind": "behavioural",
+      "classes": [
+        "nano-r",
+        "nano-w"
+      ],
+      "sha256": "939c7ade4cfe4123bc2fe2ba5a6c31c23f75da937c51dada230a5f621b85a462"
+    },
+    {
+      "id": "nano-reader-two-attempt-order",
+      "file": "v/nano-reader-two-attempt-order.json",
+      "kind": "behavioural",
+      "classes": [
+        "nano-r",
+        "nano-w"
+      ],
+      "sha256": "2ffd2f6bc2a3533e242caf6b96a890111b531db97113921847f356bf0aa0c833"
+    },
+    {
+      "id": "nano-resume-highwater-zero-fails-closed",
+      "file": "v/nano-resume-highwater-zero-fails-closed.json",
+      "kind": "reject",
+      "classes": [
+        "nano-r",
+        "nano-w"
+      ],
+      "sha256": "4b5c9777150faf2f2b33e590ea400527a3f65ae64a0db1f9b9b6729b8638bb37"
+    },
+    {
+      "id": "nano-resume-reserve-before-seal-ordering",
+      "file": "v/nano-resume-reserve-before-seal-ordering.json",
+      "kind": "behavioural",
+      "classes": [
+        "nano-r",
+        "nano-w"
+      ],
+      "sha256": "d919be7c1f3961a6825fd17f2518aaa255f21f5ad7556462556e88b2cab4abde"
+    },
+    {
+      "id": "nano-stateless-out-of-order-open",
+      "file": "v/nano-stateless-out-of-order-open.json",
+      "kind": "open",
+      "classes": [
+        "nano-r",
+        "nano-w"
+      ],
+      "sha256": "7bfd2401566c0484e342eb801dbe19d4ff2c893dcc3d22ddb2a25ccb3e69d268"
     },
     {
       "id": "nano-truncation-detected",
@@ -455,6 +865,166 @@
       "sha256": "249e211e75c7e8e95e853553d745f650fb04ffa337c6d3375835a0b15c5d4b52"
     },
     {
+      "id": "nano-two-writers-disjoint-counters",
+      "file": "v/nano-two-writers-disjoint-counters.json",
+      "kind": "behavioural",
+      "classes": [
+        "nano-r",
+        "nano-w"
+      ],
+      "sha256": "655caa21fb00e89fc99ec8f8fced0e397e16f72e6e640d4b9268009315d4a08d"
+    },
+    {
+      "id": "overhead-angstrom-hdr-inline-sealed",
+      "file": "v/overhead-angstrom-hdr-inline-sealed.json",
+      "kind": "seal",
+      "classes": [
+        "angstrom-r",
+        "angstrom-w"
+      ],
+      "sha256": "f884dcfdec7565bd8d7fbcf3800483e9bd1d802981971a648c5738532fad8948"
+    },
+    {
+      "id": "overhead-angstrom-hdr-ref-ref",
+      "file": "v/overhead-angstrom-hdr-ref-ref.json",
+      "kind": "seal",
+      "classes": [
+        "angstrom-r",
+        "angstrom-w"
+      ],
+      "sha256": "4e22eef84989365acb883164e00f44bed88f07bfd1c47b8df2e289161eb3d104"
+    },
+    {
+      "id": "overhead-bundle-cip1-plain-dict",
+      "file": "v/overhead-bundle-cip1-plain-dict.json",
+      "kind": "seal",
+      "classes": [
+        "bundle-r",
+        "bundle-w"
+      ],
+      "sha256": "bdb79583b53128171882936d0c4b84e051ffc796e395e095153149aa4716894f"
+    },
+    {
+      "id": "overhead-bundle-cip1-sig-idx",
+      "file": "v/overhead-bundle-cip1-sig-idx.json",
+      "kind": "open",
+      "classes": [
+        "bundle-r",
+        "bundle-w"
+      ],
+      "sha256": "758cd2b302c10360788605bd5a4eba83ec8237195786fbb6bd921c56362a3870"
+    },
+    {
+      "id": "overhead-bundle-cip1-sig-inline",
+      "file": "v/overhead-bundle-cip1-sig-inline.json",
+      "kind": "open",
+      "classes": [
+        "bundle-r",
+        "bundle-w"
+      ],
+      "sha256": "0a7409f529fe283aa8dde958913d21b4af44a96bcae973b908f778e9046abe5c"
+    },
+    {
+      "id": "overhead-nano-n1-frame",
+      "file": "v/overhead-nano-n1-frame.json",
+      "kind": "seal",
+      "classes": [
+        "nano-r",
+        "nano-w"
+      ],
+      "sha256": "1a85686def11039d44fb0349e5468cb81640be1c77430e7016332adbe0d41be2"
+    },
+    {
+      "id": "overhead-nano-n1-hdr-inline-sealed",
+      "file": "v/overhead-nano-n1-hdr-inline-sealed.json",
+      "kind": "seal",
+      "classes": [
+        "nano-r",
+        "nano-w"
+      ],
+      "sha256": "626025abe1b78bf3b0ed8890927467a5de1350dd895946bb5ecb4d24d1c240ca"
+    },
+    {
+      "id": "overhead-nano-n1-hdr-ref-ref",
+      "file": "v/overhead-nano-n1-hdr-ref-ref.json",
+      "kind": "seal",
+      "classes": [
+        "nano-r",
+        "nano-w"
+      ],
+      "sha256": "7e13deb0fb121d7a8070d52d53f0241111574e7aaab7a36d49a42929d3cb5898"
+    },
+    {
+      "id": "overhead-nano-n2-frame",
+      "file": "v/overhead-nano-n2-frame.json",
+      "kind": "seal",
+      "classes": [
+        "nano-r",
+        "nano-w"
+      ],
+      "sha256": "01e2291345eeb5e53148bc280e87f167656e59996b4e5f456f1dbe522e970c04"
+    },
+    {
+      "id": "overhead-nano-n3-frame",
+      "file": "v/overhead-nano-n3-frame.json",
+      "kind": "seal",
+      "classes": [
+        "nano-r",
+        "nano-w"
+      ],
+      "sha256": "8a94bb37d17abc07b535c5a294139404c7b7b7707d373f4ec7ad9837791219cd"
+    },
+    {
+      "id": "overhead-nano-n4-frame",
+      "file": "v/overhead-nano-n4-frame.json",
+      "kind": "seal",
+      "classes": [
+        "nano-r",
+        "nano-w"
+      ],
+      "sha256": "b72a759445c3c4aa0246bf5638f32b69bdbcfeff23a52148c586c63835e69b56"
+    },
+    {
+      "id": "overhead-std-s1-inline-plain",
+      "file": "v/overhead-std-s1-inline-plain.json",
+      "kind": "seal",
+      "classes": [
+        "core-r",
+        "core-w"
+      ],
+      "sha256": "28594e5008bafaf3bd2a57c45a7d09750cbead665a923bb46267be37e16ccd61"
+    },
+    {
+      "id": "overhead-std-s1-inline-sealed",
+      "file": "v/overhead-std-s1-inline-sealed.json",
+      "kind": "seal",
+      "classes": [
+        "core-r",
+        "core-w"
+      ],
+      "sha256": "c38c7c786d20aaf884e8d7936db3de1aaef086e2cb4aae3af29559b3537c4540"
+    },
+    {
+      "id": "overhead-std-s1-ref-ref",
+      "file": "v/overhead-std-s1-ref-ref.json",
+      "kind": "seal",
+      "classes": [
+        "core-r",
+        "core-w"
+      ],
+      "sha256": "e32d8607501a8559bbd2f15b684ec183a900fbb14b561ce9b929f91eae1d221d"
+    },
+    {
+      "id": "overhead-std-s2-inline-sealed",
+      "file": "v/overhead-std-s2-inline-sealed.json",
+      "kind": "seal",
+      "classes": [
+        "core-r",
+        "core-w"
+      ],
+      "sha256": "c4b6909fc1963e978c1236be5f612a03e0916f3b22abe94af6084f4e96456ebb"
+    },
+    {
       "id": "point-compress-roundtrip",
       "file": "v/point-compress-roundtrip.json",
       "kind": "derive",
@@ -463,6 +1033,16 @@
         "core-w"
       ],
       "sha256": "62a3a7e85c4906ff302b708a9581477ef3c2bc0ab2219c3bc77ee0343b81704a"
+    },
+    {
+      "id": "policy-bounds",
+      "file": "v/policy-bounds.json",
+      "kind": "reject",
+      "classes": [
+        "core-r",
+        "core-w"
+      ],
+      "sha256": "6da758028a4be093516e34588a0f5733f16ffda23d1d02db3ed8349a264794af"
     },
     {
       "id": "policy-cip1-byte-pinned",
@@ -485,6 +1065,16 @@
       "sha256": "3a720a679d8e16f7e34cacd914125942b1b9fece5fef877fd4a08c3eff2a286a"
     },
     {
+      "id": "policy-normalized-form-required",
+      "file": "v/policy-normalized-form-required.json",
+      "kind": "reject",
+      "classes": [
+        "core-r",
+        "core-w"
+      ],
+      "sha256": "61e3109e05cb14abe3de1a709d6eaa187c5391eb22bf6866d476169189c917a8"
+    },
+    {
       "id": "policy-rule-mandatory",
       "file": "v/policy-rule-mandatory.json",
       "kind": "reject",
@@ -493,6 +1083,16 @@
         "core-w"
       ],
       "sha256": "fd4cea29b7eea7835aa75774a5ef80a16740d5c651a539945ba0a6bc5e433924"
+    },
+    {
+      "id": "policy-unknown-field-rejected",
+      "file": "v/policy-unknown-field-rejected.json",
+      "kind": "reject",
+      "classes": [
+        "core-r",
+        "core-w"
+      ],
+      "sha256": "353bc9b780107cc91dea4aa877001b51ff529d223030e18d8456e7fcb5a5b049"
     },
     {
       "id": "presence-bit-swap-rejected",
@@ -505,6 +1105,16 @@
       "sha256": "bcc0cf300c17bb7aac86bf8d37041f54b21b80ca0569aeb457804418d8e1fdcc"
     },
     {
+      "id": "presence-flag-clear-metadata",
+      "file": "v/presence-flag-clear-metadata.json",
+      "kind": "reject",
+      "classes": [
+        "core-r",
+        "core-w"
+      ],
+      "sha256": "e01fba7ead64baf07dab7b4820fcf65f04b480779007f37fc7abf2a17f5c7d04"
+    },
+    {
       "id": "presence-flag-set-absent-metadata",
       "file": "v/presence-flag-set-absent-metadata.json",
       "kind": "reject",
@@ -513,6 +1123,16 @@
         "core-w"
       ],
       "sha256": "d8845466d929b02f383fde6d9976e5e964620bc180140a8241db19812b746621"
+    },
+    {
+      "id": "profile-framing-widths",
+      "file": "v/profile-framing-widths.json",
+      "kind": "seal",
+      "classes": [
+        "core-r",
+        "core-w"
+      ],
+      "sha256": "58baf9933c220080c8f9cf1993fe7f10d34e5258c30a38756e6006b2cb57a518"
     },
     {
       "id": "purpose-statement-bytes",
@@ -525,6 +1145,36 @@
       "sha256": "59d157b36188c104d762e3ecaa58d743c1e6e70676d10cf1f95530011af5111a"
     },
     {
+      "id": "reclassify-same-payload-two-headers",
+      "file": "v/reclassify-same-payload-two-headers.json",
+      "kind": "seal",
+      "classes": [
+        "core-r",
+        "core-w"
+      ],
+      "sha256": "b98a96f0c84caa4782f63b4c3f215f66f6383f49a56af89baef24e0ff5071c3b"
+    },
+    {
+      "id": "reference-content-address",
+      "file": "v/reference-content-address.json",
+      "kind": "open",
+      "classes": [
+        "core-r",
+        "core-w"
+      ],
+      "sha256": "80467e51f290b7c2b26b9d5be8a9e84b5b8e2595f542e7a3585035326223d46b"
+    },
+    {
+      "id": "reference-length-and-offline",
+      "file": "v/reference-length-and-offline.json",
+      "kind": "reject",
+      "classes": [
+        "core-r",
+        "core-w"
+      ],
+      "sha256": "ba43bf1dcae10e755276872637cd9c7490d152de9dbe05dadea7a8cfdbc7802b"
+    },
+    {
       "id": "reject-binding-and-tag-both-wrong",
       "file": "v/reject-binding-and-tag-both-wrong.json",
       "kind": "reject",
@@ -535,6 +1185,16 @@
       "sha256": "988bf68db47b7c6a423f5039e576bc904c03203d8ebf55e8fdf88122ee4f60db"
     },
     {
+      "id": "reject-enc-invalid",
+      "file": "v/reject-enc-invalid.json",
+      "kind": "reject",
+      "classes": [
+        "core-r",
+        "core-w"
+      ],
+      "sha256": "eaf438bdf9c8709607c8731feeeb09aeb2f15833c30b417580a5272e17aab54a"
+    },
+    {
       "id": "reject-ephemeral-parity-flip",
       "file": "v/reject-ephemeral-parity-flip.json",
       "kind": "reject",
@@ -543,6 +1203,16 @@
         "core-w"
       ],
       "sha256": "90d4654bab9b060bc7e2fa3db3f8d42f73771089cddf668f49e4b6f5c1a322f4"
+    },
+    {
+      "id": "reject-key-access-malformed",
+      "file": "v/reject-key-access-malformed.json",
+      "kind": "reject",
+      "classes": [
+        "core-r",
+        "core-w"
+      ],
+      "sha256": "c3c1a9a0fb0046b3f26ce761efc4347aada319f65c42cdde70f2c38a56f2ad28"
     },
     {
       "id": "reject-legacy-magic-l1l",
@@ -615,6 +1285,16 @@
       "sha256": "ff8555b586df4be6b607d94aacf9758835a1e94f9389678d440d3034858e901a"
     },
     {
+      "id": "reject-policy-tag-float-indef-null",
+      "file": "v/reject-policy-tag-float-indef-null.json",
+      "kind": "reject",
+      "classes": [
+        "core-r",
+        "core-w"
+      ],
+      "sha256": "99aa946eeaf57c81f7771cde82c728c91ca3a8849014a95b0aa1cad06ab5177d"
+    },
+    {
       "id": "reject-policy-uppercase-fqn",
       "file": "v/reject-policy-uppercase-fqn.json",
       "kind": "reject",
@@ -645,14 +1325,14 @@
       "sha256": "a5af13f41dea3ff8da6c4031ce364e3715ba5cdb028a3e2b04ad6f9a76f44080"
     },
     {
-      "id": "reject-suite-1-unimplemented",
-      "file": "v/reject-suite-1-unimplemented.json",
+      "id": "reject-suite-2-unimplemented",
+      "file": "v/reject-suite-2-unimplemented.json",
       "kind": "reject",
       "classes": [
         "core-r",
         "core-w"
       ],
-      "sha256": "128a493ad90c88b4a16bcc82871382d65f9c6c1615b8c7715c6e57ad05a95618"
+      "sha256": "610d122c9374214b18e3a5622b808ac741d08e5994b95366dee64368042647a7"
     },
     {
       "id": "reject-suite-3-reserved",
@@ -685,6 +1365,16 @@
       "sha256": "b4a43af4e68933964a7d0dc787702f32f265be20b1623bb1d4497efe74ceba88"
     },
     {
+      "id": "reject-unresolvable-locator-reference",
+      "file": "v/reject-unresolvable-locator-reference.json",
+      "kind": "reject",
+      "classes": [
+        "core-r",
+        "core-w"
+      ],
+      "sha256": "028b4896d8833768d951cba99c57edcb64ce4c9268b3d015bb8241bec0b9d7b2"
+    },
+    {
       "id": "sealed-key-access-under-scheme-none",
       "file": "v/sealed-key-access-under-scheme-none.json",
       "kind": "reject",
@@ -693,6 +1383,66 @@
         "core-w"
       ],
       "sha256": "9c8d2cbe0948e98b296e680aea7fdd2940351fe9de9200637790bcb6df260773"
+    },
+    {
+      "id": "sealed-policy-nondeterministic-inside",
+      "file": "v/sealed-policy-nondeterministic-inside.json",
+      "kind": "reject",
+      "classes": [
+        "core-r",
+        "core-w"
+      ],
+      "sha256": "54657727306d65aa4a47064f28b4f779757c72405b36eef5d9cb9db67020c6ec"
+    },
+    {
+      "id": "sealed-section-minimum-length",
+      "file": "v/sealed-section-minimum-length.json",
+      "kind": "reject",
+      "classes": [
+        "core-r",
+        "core-w"
+      ],
+      "sha256": "cfcc98e5139782bcf93cc75667d7d84db9bdc975f987ef5c13bc0e3ca9910534"
+    },
+    {
+      "id": "sealed-section-parameters",
+      "file": "v/sealed-section-parameters.json",
+      "kind": "seal",
+      "classes": [
+        "core-r",
+        "core-w"
+      ],
+      "sha256": "ee7d84757fb98da2729ca69f87ed0b9ce48c0066cbb92096dbddad51ed3ae669"
+    },
+    {
+      "id": "sealed-section-rewrite-refused",
+      "file": "v/sealed-section-rewrite-refused.json",
+      "kind": "reject",
+      "classes": [
+        "core-r",
+        "core-w"
+      ],
+      "sha256": "e3f7b80046fd1322ce42ce509fdcf1aca1e7f91dec980e013a551185843906f6"
+    },
+    {
+      "id": "section-descriptor-registry",
+      "file": "v/section-descriptor-registry.json",
+      "kind": "reject",
+      "classes": [
+        "core-r",
+        "core-w"
+      ],
+      "sha256": "710f55b84aaee32bad25cc373ef6e623fd23f1d63989fce0c9751b0413a0b71d"
+    },
+    {
+      "id": "section-length-bounds",
+      "file": "v/section-length-bounds.json",
+      "kind": "reject",
+      "classes": [
+        "core-r",
+        "core-w"
+      ],
+      "sha256": "70b609f6117a0abf2f6ac12f0d24f86b2783516bc84c4a0d864f94201866c5d2"
     },
     {
       "id": "standard-has-no-wire-iv",
@@ -715,6 +1465,56 @@
       "sha256": "a13a2fa0f9f12edb104f40fae615a1212a4788977526c977b1454b542d5bc5fd"
     },
     {
+      "id": "suite-selector-flip-fails-closed",
+      "file": "v/suite-selector-flip-fails-closed.json",
+      "kind": "reject",
+      "classes": [
+        "core-r",
+        "core-w"
+      ],
+      "sha256": "1675be5cd25f09bfc615b7164ec6e37f9226e99f9c5a8d4cc1e9d51a486c49f6"
+    },
+    {
+      "id": "suite1-p384-angstrom-roundtrip",
+      "file": "v/suite1-p384-angstrom-roundtrip.json",
+      "kind": "seal",
+      "classes": [
+        "angstrom-r",
+        "angstrom-w"
+      ],
+      "sha256": "ee34f91727ef182db758f182777857af733b27a843401b5b293de73dfd72d664"
+    },
+    {
+      "id": "suite1-p384-key-schedule",
+      "file": "v/suite1-p384-key-schedule.json",
+      "kind": "derive",
+      "classes": [
+        "core-r",
+        "core-w"
+      ],
+      "sha256": "f7d40e2a1e5771ed127f5f2ee45b9147ca34b686ac85a04eb7e35c6d25b5b6f0"
+    },
+    {
+      "id": "suite1-p384-nano-roundtrip",
+      "file": "v/suite1-p384-nano-roundtrip.json",
+      "kind": "seal",
+      "classes": [
+        "nano-r",
+        "nano-w"
+      ],
+      "sha256": "4ba0c5296473c7e8d1294b27e74ed06b268c05ca317dd0e9e823320d2c028eb3"
+    },
+    {
+      "id": "suite1-p384-standard-roundtrip",
+      "file": "v/suite1-p384-standard-roundtrip.json",
+      "kind": "seal",
+      "classes": [
+        "core-r",
+        "core-w"
+      ],
+      "sha256": "b50c6119f2ed6a1ef673b696f5264aa79c88706ec04b89fe15d1792c56ca89ef"
+    },
+    {
       "id": "three-sections-distinct-keys",
       "file": "v/three-sections-distinct-keys.json",
       "kind": "seal",
@@ -733,6 +1533,16 @@
         "core-w"
       ],
       "sha256": "dffe2a4b4532142b94023cac9f7b73ac3e350973abd1b87e8efb736493d1724b"
+    },
+    {
+      "id": "untrusted-ingest-requires-signature",
+      "file": "v/untrusted-ingest-requires-signature.json",
+      "kind": "reject",
+      "classes": [
+        "core-r",
+        "core-w"
+      ],
+      "sha256": "982525a00fff39581ab24b69ffdea6e666591974e7074405c66a902b7446fffd"
     },
     {
       "id": "writer-signature-framing",
@@ -797,24 +1607,6 @@
   ],
   "missing": [
     {
-      "id": "absent-vs-empty-section",
-      "blocks": [
-        "core-r",
-        "core-w"
-      ],
-      "blocked_on": "IMPL-CORE-NOT-YET-BUILT",
-      "why": "no recipe yet: the v13 core that produces these bytes is under construction"
-    },
-    {
-      "id": "angstrom/atom-transplant-zero-auth",
-      "blocks": [
-        "angstrom-r",
-        "angstrom-w"
-      ],
-      "blocked_on": "IMPL-CORE-NOT-YET-BUILT",
-      "why": "no recipe yet: the v13 core that produces these bytes is under construction"
-    },
-    {
       "id": "angstrom/b64-body-padded-reject",
       "blocks": [
         "angstrom-r",
@@ -833,24 +1625,6 @@
       "why": "angstrom's base64 alphabet is undecided (RFC 4648 §4 versus base64url); minting a string vector now makes the alphabet a flag day"
     },
     {
-      "id": "angstrom/dense-sequential-allocation",
-      "blocks": [
-        "angstrom-r",
-        "angstrom-w"
-      ],
-      "blocked_on": "IMPL-CORE-NOT-YET-BUILT",
-      "why": "no recipe yet: the v13 core that produces these bytes is under construction"
-    },
-    {
-      "id": "angstrom/overhead-cip-a",
-      "blocks": [
-        "angstrom-r",
-        "angstrom-w"
-      ],
-      "blocked_on": "IMPL-CORE-NOT-YET-BUILT",
-      "why": "no recipe yet: the v13 core that produces these bytes is under construction"
-    },
-    {
       "id": "angstrom/prefix-by-magnitude",
       "blocks": [
         "angstrom-r",
@@ -860,33 +1634,6 @@
       "why": "angstrom's base64 alphabet is undecided (RFC 4648 §4 versus base64url); minting a string vector now makes the alphabet a flag day"
     },
     {
-      "id": "angstrom/profile-word-in-derivation",
-      "blocks": [
-        "angstrom-r",
-        "angstrom-w"
-      ],
-      "blocked_on": "IMPL-CORE-NOT-YET-BUILT",
-      "why": "no recipe yet: the v13 core that produces these bytes is under construction"
-    },
-    {
-      "id": "angstrom/scan-bound",
-      "blocks": [
-        "angstrom-r",
-        "angstrom-w"
-      ],
-      "blocked_on": "IMPL-CORE-NOT-YET-BUILT",
-      "why": "no recipe yet: the v13 core that produces these bytes is under construction"
-    },
-    {
-      "id": "angstrom/short-tag-attestation",
-      "blocks": [
-        "angstrom-r",
-        "angstrom-w"
-      ],
-      "blocked_on": "IMPL-CORE-NOT-YET-BUILT",
-      "why": "no recipe yet: the v13 core that produces these bytes is under construction"
-    },
-    {
       "id": "angstrom/sigil-bitflip",
       "blocks": [
         "angstrom-r",
@@ -894,33 +1641,6 @@
       ],
       "blocked_on": "OPEN-9",
       "why": "angstrom's base64 alphabet is undecided (RFC 4648 §4 versus base64url); minting a string vector now makes the alphabet a flag day"
-    },
-    {
-      "id": "angstrom/sigil-defaults",
-      "blocks": [
-        "angstrom-r",
-        "angstrom-w"
-      ],
-      "blocked_on": "IMPL-CORE-NOT-YET-BUILT",
-      "why": "no recipe yet: the v13 core that produces these bytes is under construction"
-    },
-    {
-      "id": "angstrom/zero-auth-reader-refusal",
-      "blocks": [
-        "angstrom-r",
-        "angstrom-w"
-      ],
-      "blocked_on": "IMPL-CORE-NOT-YET-BUILT",
-      "why": "no recipe yet: the v13 core that produces these bytes is under construction"
-    },
-    {
-      "id": "angstrom/zero-auth-refusal",
-      "blocks": [
-        "angstrom-r",
-        "angstrom-w"
-      ],
-      "blocked_on": "IMPL-CORE-NOT-YET-BUILT",
-      "why": "no recipe yet: the v13 core that produces these bytes is under construction"
     },
     {
       "id": "bare/binding-tamper",
@@ -1173,609 +1893,6 @@
       ],
       "blocked_on": "U3",
       "why": "§11's bare profile is gated on register entry U3 (SP 800-38G Rev 1 finalisation unconfirmed); the class is presently unclaimable"
-    },
-    {
-      "id": "binding-error-not-collapsed",
-      "blocks": [
-        "core-r",
-        "core-w"
-      ],
-      "blocked_on": "IMPL-CORE-NOT-YET-BUILT",
-      "why": "no recipe yet: the v13 core that produces these bytes is under construction"
-    },
-    {
-      "id": "binding-tamper-sweep",
-      "blocks": [
-        "core-r",
-        "core-w"
-      ],
-      "blocked_on": "IMPL-CORE-NOT-YET-BUILT",
-      "why": "no recipe yet: the v13 core that produces these bytes is under construction"
-    },
-    {
-      "id": "bundle-binding-required",
-      "blocks": [
-        "bundle-r",
-        "bundle-w"
-      ],
-      "blocked_on": "IMPL-CORE-NOT-YET-BUILT",
-      "why": "no recipe yet: the v13 core that produces these bytes is under construction"
-    },
-    {
-      "id": "bundle-roundtrip",
-      "blocks": [
-        "bundle-r",
-        "bundle-w"
-      ],
-      "blocked_on": "IMPL-CORE-NOT-YET-BUILT",
-      "why": "no recipe yet: the v13 core that produces these bytes is under construction"
-    },
-    {
-      "id": "bundle-signature-required",
-      "blocks": [
-        "bundle-r",
-        "bundle-w"
-      ],
-      "blocked_on": "IMPL-CORE-NOT-YET-BUILT",
-      "why": "no recipe yet: the v13 core that produces these bytes is under construction"
-    },
-    {
-      "id": "canonical-standard-s1-pep-offsets",
-      "blocks": [
-        "core-r",
-        "core-w"
-      ],
-      "blocked_on": "IMPL-CORE-NOT-YET-BUILT",
-      "why": "no recipe yet: the v13 core that produces these bytes is under construction"
-    },
-    {
-      "id": "hierarchy-missing-order-rejected",
-      "blocks": [
-        "core-r",
-        "core-w"
-      ],
-      "blocked_on": "IMPL-CORE-NOT-YET-BUILT",
-      "why": "no recipe yet: the v13 core that produces these bytes is under construction"
-    },
-    {
-      "id": "hpke-rfc9180-a31-kem",
-      "blocks": [
-        "core-r",
-        "core-w"
-      ],
-      "blocked_on": "IMPL-CORE-NOT-YET-BUILT",
-      "why": "no recipe yet: the v13 core that produces these bytes is under construction"
-    },
-    {
-      "id": "inspect-unauthenticated",
-      "blocks": [
-        "core-r",
-        "core-w"
-      ],
-      "blocked_on": "IMPL-CORE-NOT-YET-BUILT",
-      "why": "no recipe yet: the v13 core that produces these bytes is under construction"
-    },
-    {
-      "id": "kid-exact-width-no-trimming",
-      "blocks": [
-        "core-r",
-        "core-w"
-      ],
-      "blocked_on": "IMPL-CORE-NOT-YET-BUILT",
-      "why": "no recipe yet: the v13 core that produces these bytes is under construction"
-    },
-    {
-      "id": "ks-crossimpl-go-to-webcrypto",
-      "blocks": [
-        "core-r",
-        "core-w"
-      ],
-      "blocked_on": "IMPL-CORE-NOT-YET-BUILT",
-      "why": "no recipe yet: the v13 core that produces these bytes is under construction"
-    },
-    {
-      "id": "ks-ephemeral-freshness",
-      "blocks": [
-        "core-r",
-        "core-w"
-      ],
-      "blocked_on": "IMPL-CORE-NOT-YET-BUILT",
-      "why": "no recipe yet: the v13 core that produces these bytes is under construction"
-    },
-    {
-      "id": "ks-webcrypto-hkdf-negative",
-      "blocks": [
-        "core-r",
-        "core-w"
-      ],
-      "blocked_on": "IMPL-CORE-NOT-YET-BUILT",
-      "why": "no recipe yet: the v13 core that produces these bytes is under construction"
-    },
-    {
-      "id": "locator-body-spelling-rules",
-      "blocks": [
-        "core-r",
-        "core-w"
-      ],
-      "blocked_on": "IMPL-CORE-NOT-YET-BUILT",
-      "why": "no recipe yet: the v13 core that produces these bytes is under construction"
-    },
-    {
-      "id": "locator-none-biconditional",
-      "blocks": [
-        "core-r",
-        "core-w"
-      ],
-      "blocked_on": "IMPL-CORE-NOT-YET-BUILT",
-      "why": "no recipe yet: the v13 core that produces these bytes is under construction"
-    },
-    {
-      "id": "locator-reference-resolves-to-triple",
-      "blocks": [
-        "core-r",
-        "core-w"
-      ],
-      "blocked_on": "IMPL-CORE-NOT-YET-BUILT",
-      "why": "no recipe yet: the v13 core that produces these bytes is under construction"
-    },
-    {
-      "id": "locator-scheme-and-kid-class-reserved",
-      "blocks": [
-        "core-r",
-        "core-w"
-      ],
-      "blocked_on": "IMPL-CORE-NOT-YET-BUILT",
-      "why": "no recipe yet: the v13 core that produces these bytes is under construction"
-    },
-    {
-      "id": "magic-probe-table",
-      "blocks": [
-        "core-r",
-        "core-w"
-      ],
-      "blocked_on": "IMPL-CORE-NOT-YET-BUILT",
-      "why": "no recipe yet: the v13 core that produces these bytes is under construction"
-    },
-    {
-      "id": "multi-authority-refused",
-      "blocks": [
-        "core-r",
-        "core-w"
-      ],
-      "blocked_on": "IMPL-CORE-NOT-YET-BUILT",
-      "why": "no recipe yet: the v13 core that produces these bytes is under construction"
-    },
-    {
-      "id": "nano-amortization-pinned",
-      "blocks": [
-        "nano-r",
-        "nano-w"
-      ],
-      "blocked_on": "IMPL-CORE-NOT-YET-BUILT",
-      "why": "no recipe yet: the v13 core that produces these bytes is under construction"
-    },
-    {
-      "id": "nano-ceiling-exhaustion",
-      "blocks": [
-        "nano-r",
-        "nano-w"
-      ],
-      "blocked_on": "IMPL-CORE-NOT-YET-BUILT",
-      "why": "no recipe yet: the v13 core that produces these bytes is under construction"
-    },
-    {
-      "id": "nano-empty-aad",
-      "blocks": [
-        "nano-r",
-        "nano-w"
-      ],
-      "blocked_on": "IMPL-CORE-NOT-YET-BUILT",
-      "why": "no recipe yet: the v13 core that produces these bytes is under construction"
-    },
-    {
-      "id": "nano-frame-length-excludes-itself",
-      "blocks": [
-        "nano-r",
-        "nano-w"
-      ],
-      "blocked_on": "IMPL-CORE-NOT-YET-BUILT",
-      "why": "no recipe yet: the v13 core that produces these bytes is under construction"
-    },
-    {
-      "id": "nano-framing-tamper-desync",
-      "blocks": [
-        "nano-r",
-        "nano-w"
-      ],
-      "blocked_on": "IMPL-CORE-NOT-YET-BUILT",
-      "why": "no recipe yet: the v13 core that produces these bytes is under construction"
-    },
-    {
-      "id": "nano-key-failure-state-permanent",
-      "blocks": [
-        "nano-r",
-        "nano-w"
-      ],
-      "blocked_on": "IMPL-CORE-NOT-YET-BUILT",
-      "why": "no recipe yet: the v13 core that produces these bytes is under construction"
-    },
-    {
-      "id": "nano-per-frame-plaintext-cap",
-      "blocks": [
-        "nano-r",
-        "nano-w"
-      ],
-      "blocked_on": "IMPL-CORE-NOT-YET-BUILT",
-      "why": "no recipe yet: the v13 core that produces these bytes is under construction"
-    },
-    {
-      "id": "nano-per-frame-work-budget",
-      "blocks": [
-        "nano-r",
-        "nano-w"
-      ],
-      "blocked_on": "IMPL-CORE-NOT-YET-BUILT",
-      "why": "no recipe yet: the v13 core that produces these bytes is under construction"
-    },
-    {
-      "id": "nano-reader-two-attempt-order",
-      "blocks": [
-        "nano-r",
-        "nano-w"
-      ],
-      "blocked_on": "IMPL-CORE-NOT-YET-BUILT",
-      "why": "no recipe yet: the v13 core that produces these bytes is under construction"
-    },
-    {
-      "id": "nano-resume-highwater-zero-fails-closed",
-      "blocks": [
-        "nano-r",
-        "nano-w"
-      ],
-      "blocked_on": "IMPL-CORE-NOT-YET-BUILT",
-      "why": "no recipe yet: the v13 core that produces these bytes is under construction"
-    },
-    {
-      "id": "nano-resume-reserve-before-seal-ordering",
-      "blocks": [
-        "nano-r",
-        "nano-w"
-      ],
-      "blocked_on": "IMPL-CORE-NOT-YET-BUILT",
-      "why": "no recipe yet: the v13 core that produces these bytes is under construction"
-    },
-    {
-      "id": "nano-stateless-out-of-order-open",
-      "blocks": [
-        "nano-r",
-        "nano-w"
-      ],
-      "blocked_on": "IMPL-CORE-NOT-YET-BUILT",
-      "why": "no recipe yet: the v13 core that produces these bytes is under construction"
-    },
-    {
-      "id": "nano-two-writers-disjoint-counters",
-      "blocks": [
-        "nano-r",
-        "nano-w"
-      ],
-      "blocked_on": "IMPL-CORE-NOT-YET-BUILT",
-      "why": "no recipe yet: the v13 core that produces these bytes is under construction"
-    },
-    {
-      "id": "overhead-angstrom-hdr-inline-sealed",
-      "blocks": [
-        "angstrom-r",
-        "angstrom-w"
-      ],
-      "blocked_on": "IMPL-CORE-NOT-YET-BUILT",
-      "why": "no recipe yet: the v13 core that produces these bytes is under construction"
-    },
-    {
-      "id": "overhead-angstrom-hdr-ref-ref",
-      "blocks": [
-        "angstrom-r",
-        "angstrom-w"
-      ],
-      "blocked_on": "IMPL-CORE-NOT-YET-BUILT",
-      "why": "no recipe yet: the v13 core that produces these bytes is under construction"
-    },
-    {
-      "id": "overhead-bundle-cip1-plain-dict",
-      "blocks": [
-        "bundle-r",
-        "bundle-w"
-      ],
-      "blocked_on": "IMPL-CORE-NOT-YET-BUILT",
-      "why": "no recipe yet: the v13 core that produces these bytes is under construction"
-    },
-    {
-      "id": "overhead-bundle-cip1-sig-idx",
-      "blocks": [
-        "bundle-r",
-        "bundle-w"
-      ],
-      "blocked_on": "IMPL-CORE-NOT-YET-BUILT",
-      "why": "no recipe yet: the v13 core that produces these bytes is under construction"
-    },
-    {
-      "id": "overhead-bundle-cip1-sig-inline",
-      "blocks": [
-        "bundle-r",
-        "bundle-w"
-      ],
-      "blocked_on": "IMPL-CORE-NOT-YET-BUILT",
-      "why": "no recipe yet: the v13 core that produces these bytes is under construction"
-    },
-    {
-      "id": "overhead-nano-n1-frame",
-      "blocks": [
-        "nano-r",
-        "nano-w"
-      ],
-      "blocked_on": "IMPL-CORE-NOT-YET-BUILT",
-      "why": "no recipe yet: the v13 core that produces these bytes is under construction"
-    },
-    {
-      "id": "overhead-nano-n1-hdr-inline-sealed",
-      "blocks": [
-        "nano-r",
-        "nano-w"
-      ],
-      "blocked_on": "IMPL-CORE-NOT-YET-BUILT",
-      "why": "no recipe yet: the v13 core that produces these bytes is under construction"
-    },
-    {
-      "id": "overhead-nano-n1-hdr-ref-ref",
-      "blocks": [
-        "nano-r",
-        "nano-w"
-      ],
-      "blocked_on": "IMPL-CORE-NOT-YET-BUILT",
-      "why": "no recipe yet: the v13 core that produces these bytes is under construction"
-    },
-    {
-      "id": "overhead-nano-n2-frame",
-      "blocks": [
-        "nano-r",
-        "nano-w"
-      ],
-      "blocked_on": "IMPL-CORE-NOT-YET-BUILT",
-      "why": "no recipe yet: the v13 core that produces these bytes is under construction"
-    },
-    {
-      "id": "overhead-nano-n3-frame",
-      "blocks": [
-        "nano-r",
-        "nano-w"
-      ],
-      "blocked_on": "IMPL-CORE-NOT-YET-BUILT",
-      "why": "no recipe yet: the v13 core that produces these bytes is under construction"
-    },
-    {
-      "id": "overhead-nano-n4-frame",
-      "blocks": [
-        "nano-r",
-        "nano-w"
-      ],
-      "blocked_on": "IMPL-CORE-NOT-YET-BUILT",
-      "why": "no recipe yet: the v13 core that produces these bytes is under construction"
-    },
-    {
-      "id": "overhead-std-s1-inline-plain",
-      "blocks": [
-        "core-r",
-        "core-w"
-      ],
-      "blocked_on": "IMPL-CORE-NOT-YET-BUILT",
-      "why": "no recipe yet: the v13 core that produces these bytes is under construction"
-    },
-    {
-      "id": "overhead-std-s1-inline-sealed",
-      "blocks": [
-        "core-r",
-        "core-w"
-      ],
-      "blocked_on": "IMPL-CORE-NOT-YET-BUILT",
-      "why": "no recipe yet: the v13 core that produces these bytes is under construction"
-    },
-    {
-      "id": "overhead-std-s1-ref-ref",
-      "blocks": [
-        "core-r",
-        "core-w"
-      ],
-      "blocked_on": "IMPL-CORE-NOT-YET-BUILT",
-      "why": "no recipe yet: the v13 core that produces these bytes is under construction"
-    },
-    {
-      "id": "overhead-std-s2-inline-sealed",
-      "blocks": [
-        "core-r",
-        "core-w"
-      ],
-      "blocked_on": "IMPL-CORE-NOT-YET-BUILT",
-      "why": "no recipe yet: the v13 core that produces these bytes is under construction"
-    },
-    {
-      "id": "policy-bounds",
-      "blocks": [
-        "core-r",
-        "core-w"
-      ],
-      "blocked_on": "IMPL-CORE-NOT-YET-BUILT",
-      "why": "no recipe yet: the v13 core that produces these bytes is under construction"
-    },
-    {
-      "id": "policy-normalized-form-required",
-      "blocks": [
-        "core-r",
-        "core-w"
-      ],
-      "blocked_on": "IMPL-CORE-NOT-YET-BUILT",
-      "why": "no recipe yet: the v13 core that produces these bytes is under construction"
-    },
-    {
-      "id": "policy-unknown-field-rejected",
-      "blocks": [
-        "core-r",
-        "core-w"
-      ],
-      "blocked_on": "IMPL-CORE-NOT-YET-BUILT",
-      "why": "no recipe yet: the v13 core that produces these bytes is under construction"
-    },
-    {
-      "id": "presence-flag-clear-metadata",
-      "blocks": [
-        "core-r",
-        "core-w"
-      ],
-      "blocked_on": "IMPL-CORE-NOT-YET-BUILT",
-      "why": "no recipe yet: the v13 core that produces these bytes is under construction"
-    },
-    {
-      "id": "profile-framing-widths",
-      "blocks": [
-        "core-r",
-        "core-w"
-      ],
-      "blocked_on": "IMPL-CORE-NOT-YET-BUILT",
-      "why": "no recipe yet: the v13 core that produces these bytes is under construction"
-    },
-    {
-      "id": "reclassify-same-payload-two-headers",
-      "blocks": [
-        "core-r",
-        "core-w"
-      ],
-      "blocked_on": "IMPL-CORE-NOT-YET-BUILT",
-      "why": "no recipe yet: the v13 core that produces these bytes is under construction"
-    },
-    {
-      "id": "reference-content-address",
-      "blocks": [
-        "core-r",
-        "core-w"
-      ],
-      "blocked_on": "IMPL-CORE-NOT-YET-BUILT",
-      "why": "no recipe yet: the v13 core that produces these bytes is under construction"
-    },
-    {
-      "id": "reference-length-and-offline",
-      "blocks": [
-        "core-r",
-        "core-w"
-      ],
-      "blocked_on": "IMPL-CORE-NOT-YET-BUILT",
-      "why": "no recipe yet: the v13 core that produces these bytes is under construction"
-    },
-    {
-      "id": "reject-enc-invalid",
-      "blocks": [
-        "core-r",
-        "core-w"
-      ],
-      "blocked_on": "IMPL-CORE-NOT-YET-BUILT",
-      "why": "no recipe yet: the v13 core that produces these bytes is under construction"
-    },
-    {
-      "id": "reject-key-access-malformed",
-      "blocks": [
-        "core-r",
-        "core-w"
-      ],
-      "blocked_on": "IMPL-CORE-NOT-YET-BUILT",
-      "why": "no recipe yet: the v13 core that produces these bytes is under construction"
-    },
-    {
-      "id": "reject-policy-tag-float-indef-null",
-      "blocks": [
-        "core-r",
-        "core-w"
-      ],
-      "blocked_on": "IMPL-CORE-NOT-YET-BUILT",
-      "why": "no recipe yet: the v13 core that produces these bytes is under construction"
-    },
-    {
-      "id": "reject-unresolvable-locator-reference",
-      "blocks": [
-        "core-r",
-        "core-w"
-      ],
-      "blocked_on": "IMPL-CORE-NOT-YET-BUILT",
-      "why": "no recipe yet: the v13 core that produces these bytes is under construction"
-    },
-    {
-      "id": "sealed-policy-nondeterministic-inside",
-      "blocks": [
-        "core-r",
-        "core-w"
-      ],
-      "blocked_on": "IMPL-CORE-NOT-YET-BUILT",
-      "why": "no recipe yet: the v13 core that produces these bytes is under construction"
-    },
-    {
-      "id": "sealed-section-minimum-length",
-      "blocks": [
-        "core-r",
-        "core-w"
-      ],
-      "blocked_on": "IMPL-CORE-NOT-YET-BUILT",
-      "why": "no recipe yet: the v13 core that produces these bytes is under construction"
-    },
-    {
-      "id": "sealed-section-parameters",
-      "blocks": [
-        "core-r",
-        "core-w"
-      ],
-      "blocked_on": "IMPL-CORE-NOT-YET-BUILT",
-      "why": "no recipe yet: the v13 core that produces these bytes is under construction"
-    },
-    {
-      "id": "sealed-section-rewrite-refused",
-      "blocks": [
-        "core-r",
-        "core-w"
-      ],
-      "blocked_on": "IMPL-CORE-NOT-YET-BUILT",
-      "why": "no recipe yet: the v13 core that produces these bytes is under construction"
-    },
-    {
-      "id": "section-descriptor-registry",
-      "blocks": [
-        "core-r",
-        "core-w"
-      ],
-      "blocked_on": "IMPL-CORE-NOT-YET-BUILT",
-      "why": "no recipe yet: the v13 core that produces these bytes is under construction"
-    },
-    {
-      "id": "section-length-bounds",
-      "blocks": [
-        "core-r",
-        "core-w"
-      ],
-      "blocked_on": "IMPL-CORE-NOT-YET-BUILT",
-      "why": "no recipe yet: the v13 core that produces these bytes is under construction"
-    },
-    {
-      "id": "suite-selector-flip-fails-closed",
-      "blocks": [
-        "core-r",
-        "core-w"
-      ],
-      "blocked_on": "IMPL-CORE-NOT-YET-BUILT",
-      "why": "no recipe yet: the v13 core that produces these bytes is under construction"
-    },
-    {
-      "id": "untrusted-ingest-requires-signature",
-      "blocks": [
-        "core-r",
-        "core-w"
-      ],
-      "blocked_on": "IMPL-CORE-NOT-YET-BUILT",
-      "why": "no recipe yet: the v13 core that produces these bytes is under construction"
     }
   ],
   "behavioural": [

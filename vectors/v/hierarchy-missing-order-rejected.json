@@ -1,0 +1,43 @@
+{
+  "schema": "btdf-vector/1",
+  "id": "hierarchy-missing-order-rejected",
+  "kind": "reject",
+  "description": "Rule 3 (HIERARCHY) without key 4, key 4 paired with rule 1 (ALL_OF), and a key-2 value absent from key 4 each fail at parse with ErrPolicyMalformed (PB-18).",
+  "classes": [
+    "core-r",
+    "core-w"
+  ],
+  "covers": [
+    "PB-18",
+    "OF-40"
+  ],
+  "input": {
+    "object_hex": "4c314d0010201b6b61732e6578616d706c652e636f6d2f6b61732f7631332f7277700011223344556677110031a10181a2016d646566656e73652e6c6f63616c0281a3016e636c617373696669636174696f6e0281667365637265740303a28fa5fc260fcc20b04380c45f9f7f7602db2f98120b5e19602c08a30b0a6e3ea84bd61de06136e2d115b7c8d61d4b2e9a0000102a39f75cabb25f56fc148169d24443df",
+    "recipient_private_hex": "c9afa9d845ba75166b5c215767b1d6934e50c3db36e89b127b8a622b120f6721",
+    "cases": [
+      {
+        "name": "key4-with-rule-1",
+        "input": {
+          "object_hex": "4c314d0010201b6b61732e6578616d706c652e636f6d2f6b61732f7631332f7277700011223344556677110044a10181a2016d646566656e73652e6c6f63616c0281a4016e636c617373696669636174696f6e0281667365637265740301048269746f7073656372657466736563726574a28fa5fc260fcc20b04380c45f9f7f7602db2f98120b5e19602c08a30b0a6e3ea84bd61de06136e2d115b7c8d61d4b2e9a0000102a39f75cabb25f56fc148169d24443df",
+          "recipient_private_hex": "c9afa9d845ba75166b5c215767b1d6934e50c3db36e89b127b8a622b120f6721"
+        },
+        "expect_error": "ErrPolicyMalformed",
+        "expect_stage": "parse"
+      },
+      {
+        "name": "value-absent-from-key4",
+        "input": {
+          "object_hex": "4c314d0010201b6b61732e6578616d706c652e636f6d2f6b61732f7631332f727770001122334455667711004aa10181a2016d646566656e73652e6c6f63616c0281a4016e636c617373696669636174696f6e028169746f7073656372657403030482667365637265746c636f6e666964656e7469616ca28fa5fc260fcc20b04380c45f9f7f7602db2f98120b5e19602c08a30b0a6e3ea84bd61de06136e2d115b7c8d61d4b2e9a0000102a39f75cabb25f56fc148169d24443df",
+          "recipient_private_hex": "c9afa9d845ba75166b5c215767b1d6934e50c3db36e89b127b8a622b120f6721"
+        },
+        "expect_error": "ErrPolicyMalformed",
+        "expect_stage": "parse"
+      }
+    ]
+  },
+  "expect": {
+    "error": "ErrPolicyMalformed",
+    "stage": "parse"
+  },
+  "notes": "Prevents fallback to ALL_OF when hierarchy rank list is missing or inconsistent."
+}

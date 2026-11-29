@@ -1,0 +1,23 @@
+{
+  "schema": "btdf-vector/1",
+  "id": "reject-unresolvable-locator-reference",
+  "kind": "reject",
+  "description": "An unresolvable scheme-0x1 locator reference fails closed at parse with ErrUnresolvedReference with private key withheld and zero network calls (OF-20).",
+  "classes": [
+    "core-r",
+    "core-w"
+  ],
+  "covers": [
+    "OF-20"
+  ],
+  "input": {
+    "object_hex": "4c314d0010010b6d697373696e672d6c6f63110031a10181a2016d646566656e73652e6c6f63616c0281a3016e636c617373696669636174696f6e02816673656372657403016a05f83365c4da4adec9cd6ad1264b8f02db2f98120b5e19602c08a30b0a6e3ea84bd61de06136e2d115b7c8d61d4b2e9a00001c373ee04bde9944211a3210af92440d72f6389eb399b515e0f3ba5666",
+    "recipient_private_hex": "c9afa9d845ba75166b5c215767b1d6934e50c3db36e89b127b8a622b120f6721",
+    "resolve_locator": true
+  },
+  "expect": {
+    "error": "ErrUnresolvedReference",
+    "stage": "parse"
+  },
+  "notes": "No bundle supplied; verified keyless under CONF-23 parse re-run."
+}

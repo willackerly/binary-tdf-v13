@@ -1,0 +1,94 @@
+{
+  "schema": "btdf-vector/1",
+  "id": "suite1-p384-standard-roundtrip",
+  "kind": "seal",
+  "description": "Suite 1 (P-384 / HKDF-SHA384) Standard S1 round-trip using a 48-byte ephemeral scalar, pinning exact object bytes, 49-byte wire enc, sizes, binding, and derived keys.",
+  "classes": [
+    "core-r",
+    "core-w"
+  ],
+  "covers": [
+    "KS-1",
+    "KS-4",
+    "KS-5",
+    "OF-26",
+    "PB-1",
+    "SN-11c"
+  ],
+  "entropy": [
+    {
+      "name": "hpke-ephemeral-scalar-p384",
+      "hex": "1a2b3c4d5e6f708192a3b4c5d6e7f809112233445566778899aabbccddeeff000f1e2d3c4b5a69788796a5b4c3d2e1f0"
+    }
+  ],
+  "input": {
+    "mode": "standard",
+    "recipe": {
+      "profile": 16,
+      "suite": 1,
+      "recipient_public_hex": "04b70f1c1fe73290b39ca47ddb9700772576b9b4b2419fde92067e33306c80eb0bef17d03f97695ca3dc3ecd6e1e6e619a11486ab5d0222c0073c5a0d600ebe3acae41c8a00cca270a9c126e00d048099db4a67237eba97d6219075750c0e5b963",
+      "recipient_private_hex": "2b7e151628aed2a6abf7158809cf4f3c762e7160f38b4da56a784d9045190cfe3a4b5c6d7e8f90a1b2c3d4e5f6071829",
+      "locator": {
+        "scheme": "https",
+        "key_id_class": 2,
+        "body_hex": "6b61732e6578616d706c652e636f6d2f6b61732f7631332f727770",
+        "key_id_hex": "0011223344556677"
+      },
+      "policy": {
+        "namespaces": [
+          {
+            "authority": "defense.local",
+            "attributes": [
+              {
+                "name": "classification",
+                "values": [
+                  "secret"
+                ],
+                "rule": 1
+              }
+            ]
+          }
+        ]
+      },
+      "policy_disposition": "plaintext",
+      "derived_keys": [
+        {
+          "name": "k_payload",
+          "label": "nanotdf:v13:aead-key"
+        },
+        {
+          "name": "k_bind",
+          "label": "nanotdf:v13:policy-binding"
+        }
+      ]
+    },
+    "plaintext_hex": "737569746520312070333834207374616e6461726420726f756e6474726970"
+  },
+  "expect": {
+    "object_hex": "4c314d0110201b6b61732e6578616d706c652e636f6d2f6b61732f7631332f7277700011223344556677110031a10181a2016d646566656e73652e6c6f63616c0281a3016e636c617373696669636174696f6e02816673656372657403016aec2ea2e8d1d8255e7f1c98cafee970022071ce7a60a646867b17a055c21c4f266d7aa8c39e7de0cda77eeb0c37e42de1584730e595ce855de5dea651fcd3079300002bc1ead19d6201d99619c5016fd2dd325ceae45ca2ed82505f9e585ed2dbb9b00adc2e2cf7d4d7479ca85056",
+    "header_hex": "4c314d0110201b6b61732e6578616d706c652e636f6d2f6b61732f7631332f7277700011223344556677110031a10181a2016d646566656e73652e6c6f63616c0281a3016e636c617373696669636174696f6e02816673656372657403016aec2ea2e8d1d8255e7f1c98cafee970022071ce7a60a646867b17a055c21c4f266d7aa8c39e7de0cda77eeb0c37e42de1584730e595ce855de5dea651fcd30793",
+    "sizes": {
+      "header": 159,
+      "overhead": 174,
+      "total": 205
+    },
+    "info_hex": "4254444676313300110002ffff",
+    "binding_input_hex": "4c314d0110201b6b61732e6578616d706c652e636f6d2f6b61732f7631332f7277700011223344556677110031a10181a2016d646566656e73652e6c6f63616c0281a3016e636c617373696669636174696f6e0281667365637265740301",
+    "binding_hex": "6aec2ea2e8d1d8255e7f1c98cafee970",
+    "derived_keys": [
+      {
+        "label": "nanotdf:v13:aead-key",
+        "ctx_hex": "",
+        "length": 32,
+        "key_hex": "c9107e58072591da9bf33f5ba00ced5570db5d30368477aff44fe00c2554ac45"
+      },
+      {
+        "label": "nanotdf:v13:policy-binding",
+        "ctx_hex": "",
+        "length": 32,
+        "key_hex": "0e11c95bdfab8f6b597fdb204ce7d67caa64df0e8d2e27c5043f7392f64c8680"
+      }
+    ]
+  },
+  "notes": "Test-only P-384 key material (CONF-39)."
+}

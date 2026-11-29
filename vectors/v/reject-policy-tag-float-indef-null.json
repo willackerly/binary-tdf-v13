@@ -1,0 +1,53 @@
+{
+  "schema": "btdf-vector/1",
+  "id": "reject-policy-tag-float-indef-null",
+  "kind": "reject",
+  "description": "A CBOR tag, float, null, and indefinite-length text string inside a policy body each fail at parse with ErrUnsupportedCBORItem before touching key material (PB-24, PB-26).",
+  "classes": [
+    "core-r",
+    "core-w"
+  ],
+  "covers": [
+    "PB-24",
+    "PB-26",
+    "OF-40"
+  ],
+  "input": {
+    "object_hex": "4c314d0010201b6b61732e6578616d706c652e636f6d2f6b61732f7631332f7277700011223344556677110004c1a10180a28fa5fc260fcc20b04380c45f9f7f7602db2f98120b5e19602c08a30b0a6e3ea84bd61de06136e2d115b7c8d61d4b2e9a00001a2132fd5c80904725193918aeda462ae57ff315ca1a454314bfc2",
+    "recipient_private_hex": "c9afa9d845ba75166b5c215767b1d6934e50c3db36e89b127b8a622b120f6721",
+    "cases": [
+      {
+        "name": "cbor-float16",
+        "input": {
+          "object_hex": "4c314d0010201b6b61732e6578616d706c652e636f6d2f6b61732f7631332f7277700011223344556677110005a101f93c00a28fa5fc260fcc20b04380c45f9f7f7602db2f98120b5e19602c08a30b0a6e3ea84bd61de06136e2d115b7c8d61d4b2e9a00001a2132fd5c80904725193918aeda462ae57ff315ca1a454314bfc2",
+          "recipient_private_hex": "c9afa9d845ba75166b5c215767b1d6934e50c3db36e89b127b8a622b120f6721"
+        },
+        "expect_error": "ErrUnsupportedCBORItem",
+        "expect_stage": "parse"
+      },
+      {
+        "name": "cbor-null",
+        "input": {
+          "object_hex": "4c314d0010201b6b61732e6578616d706c652e636f6d2f6b61732f7631332f7277700011223344556677110003a101f6a28fa5fc260fcc20b04380c45f9f7f7602db2f98120b5e19602c08a30b0a6e3ea84bd61de06136e2d115b7c8d61d4b2e9a00001a2132fd5c80904725193918aeda462ae57ff315ca1a454314bfc2",
+          "recipient_private_hex": "c9afa9d845ba75166b5c215767b1d6934e50c3db36e89b127b8a622b120f6721"
+        },
+        "expect_error": "ErrUnsupportedCBORItem",
+        "expect_stage": "parse"
+      },
+      {
+        "name": "cbor-indef-string",
+        "input": {
+          "object_hex": "4c314d0010201b6b61732e6578616d706c652e636f6d2f6b61732f7631332f7277700011223344556677110006a1017f6161ffa28fa5fc260fcc20b04380c45f9f7f7602db2f98120b5e19602c08a30b0a6e3ea84bd61de06136e2d115b7c8d61d4b2e9a00001a2132fd5c80904725193918aeda462ae57ff315ca1a454314bfc2",
+          "recipient_private_hex": "c9afa9d845ba75166b5c215767b1d6934e50c3db36e89b127b8a622b120f6721"
+        },
+        "expect_error": "ErrUnsupportedCBORItem",
+        "expect_stage": "parse"
+      }
+    ]
+  },
+  "expect": {
+    "error": "ErrUnsupportedCBORItem",
+    "stage": "parse"
+  },
+  "notes": "Primary carries a CBOR tag (0xc1); three companion cases carry float16 (0xf93c00), null (0xf6), and indefinite-length text string (0x7f6161ff)."
+}

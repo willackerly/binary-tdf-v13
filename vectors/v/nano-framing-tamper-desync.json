@@ -1,0 +1,39 @@
+{
+  "schema": "btdf-vector/1",
+  "id": "nano-framing-tamper-desync",
+  "kind": "reject",
+  "description": "Two pinned frame-length tamper mutations: incrementing length while fitting buffer yields ErrIntegrity (decrypt); incrementing past remaining bytes yields ErrFraming (parse); neither returns plaintext.",
+  "classes": [
+    "nano-r",
+    "nano-w"
+  ],
+  "covers": [
+    "appendix-b:nano-framing-tamper-desync"
+  ],
+  "input": {
+    "header_hex": "4c314d0020201b6b61732e6578616d706c652e636f6d2f6b61732f7631332f7277700011223344556677110031a10181a2016d646566656e73652e6c6f63616c0281a3016e636c617373696669636174696f6e0281667365637265740301683efee7471ca9138f37bb7c9e3d8e5502db2f98120b5e19602c08a30b0a6e3ea84bd61de06136e2d115b7c8d61d4b2e9a",
+    "frames_hex": [
+      "00001e00000152ff351b26ea36cc5433b7bafb309223a018c5cb50e93aa3515a00001d00000293cc2434ed92beff48087e3fafa73cc92fe4cec5db33ba954e0f"
+    ],
+    "recipient_private_hex": "c9afa9d845ba75166b5c215767b1d6934e50c3db36e89b127b8a622b120f6721",
+    "cases": [
+      {
+        "name": "length-incremented-past-remaining-bytes",
+        "input": {
+          "header_hex": "4c314d0020201b6b61732e6578616d706c652e636f6d2f6b61732f7631332f7277700011223344556677110031a10181a2016d646566656e73652e6c6f63616c0281a3016e636c617373696669636174696f6e0281667365637265740301683efee7471ca9138f37bb7c9e3d8e5502db2f98120b5e19602c08a30b0a6e3ea84bd61de06136e2d115b7c8d61d4b2e9a",
+          "frames_hex": [
+            "00001e00000152ff351b26ea36cc5433b7bafb309223a018c5cb50e93aa3515a"
+          ],
+          "recipient_private_hex": "c9afa9d845ba75166b5c215767b1d6934e50c3db36e89b127b8a622b120f6721"
+        },
+        "expect_error": "ErrFraming",
+        "expect_stage": "parse"
+      }
+    ]
+  },
+  "expect": {
+    "error": "ErrIntegrity",
+    "stage": "decrypt"
+  },
+  "notes": "Test-only key material (CONF-39). Pins SN-9 parse order and zero-plaintext-on-denial (CONF-22): no resynchronisation by scanning."
+}

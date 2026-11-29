@@ -1,0 +1,55 @@
+{
+  "schema": "btdf-vector/1",
+  "id": "overhead-bundle-cip1-sig-inline",
+  "kind": "open",
+  "description": "Reproduces §9.4.3 row bundle-cip1-sig-inline (210 B CIP-1 bundle plus 98 B inline-key class-0x01 writer signature) at exactly 308 B.",
+  "classes": [
+    "bundle-r",
+    "bundle-w"
+  ],
+  "covers": [
+    "CONF-35",
+    "OF-34",
+    "overhead-table:bundle-cip1-sig-inline"
+  ],
+  "input": {
+    "bundle_hex": "4c314d2840201b6b61732e6578616d706c652e636f6d2f6b61732f7631332f7277700011223344556677110031a10181a2016d646566656e73652e6c6f63616c0281a3016e636c617373696669636174696f6e0281667365637265740301410040a102a1582019558fc4f671ecd93b39a203e6843bcaf50628a676869941925cdc2713f223625819a1017662756e646c652d646963742d3634622d656e747279211d339c1ec9ce67671fb79fb920908bfc02db2f98120b5e19602c08a30b0a6e3ea84bd61de06136e2d115b7c8d61d4b2e9a0103480011fd860eae308cc4291ee974eaa40ded6e99e1a51cca5d1e694fdb855afb14fb7011a513f1f20e8e7cc167e27f3d5fcb31aaa50760cec374c4d40139312f6352652c5f2322f60b3265d222719c3a0bba89159e6ab602d7c8efdbc1c0c201",
+    "bundle_recipient_private_hex": "c9afa9d845ba75166b5c215767b1d6934e50c3db36e89b127b8a622b120f6721",
+    "out_of_band_signers_hex": [
+      "03480011fd860eae308cc4291ee974eaa40ded6e99e1a51cca5d1e694fdb855afb"
+    ],
+    "load_bundle_only": true
+  },
+  "expect": {
+    "sizes": {
+      "header": 308,
+      "overhead": 308,
+      "total": 308
+    },
+    "fields": {
+      "authenticated": true,
+      "binding_hex": "1d339c1ec9ce67671fb79fb920908bfc",
+      "enc_hex": "02db2f98120b5e19602c08a30b0a6e3ea84bd61de06136e2d115b7c8d61d4b2e9a",
+      "has_key_access": false,
+      "has_metadata": true,
+      "has_writer_signature": true,
+      "locator_body_hex": "6b61732e6578616d706c652e636f6d2f6b61732f7631332f727770",
+      "locator_key_id_class": 2,
+      "locator_key_id_hex": "0011223344556677",
+      "locator_scheme": "https",
+      "metadata_body_hex": "a102a1582019558fc4f671ecd93b39a203e6843bcaf50628a676869941925cdc2713f223625819a1017662756e646c652d646963742d3634622d656e74727921",
+      "metadata_disposition": "embedded plaintext",
+      "metadata_encoding": 1,
+      "policy_body_hex": "a10181a2016d646566656e73652e6c6f63616c0281a3016e636c617373696669636174696f6e0281667365637265740301",
+      "policy_disposition": "embedded plaintext",
+      "policy_encoding": 1,
+      "policy_encrypted": false,
+      "profile": 64,
+      "signature_hex": "14fb7011a513f1f20e8e7cc167e27f3d5fcb31aaa50760cec374c4d40139312f6352652c5f2322f60b3265d222719c3a0bba89159e6ab602d7c8efdbc1c0c201",
+      "signer_class": 1,
+      "signer_identity_hex": "03480011fd860eae308cc4291ee974eaa40ded6e99e1a51cca5d1e694fdb855afb",
+      "suite": 0
+    }
+  },
+  "notes": "Test-only key material (CONF-39). Verify-only open vector per CONF-43: deterministic low-S P-256 signature; sizes.total == sizes.header == sizes.overhead == 308."
+}

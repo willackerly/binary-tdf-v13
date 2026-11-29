@@ -1,0 +1,218 @@
+{
+  "schema": "btdf-vector/1",
+  "id": "overhead-std-s1-ref-ref",
+  "kind": "seal",
+  "description": "Reproduces §9.4.3 row std-s1-ref-ref (standard S1, PEP shape, reference locator and reference policy) at exactly 108 B overhead across G2 payload sizes {0, 11, 32, 64, 1048576}.",
+  "classes": [
+    "core-r",
+    "core-w"
+  ],
+  "covers": [
+    "CONF-35",
+    "OF-34",
+    "overhead-table:std-s1-ref-ref"
+  ],
+  "entropy": [
+    {
+      "name": "hpke-ephemeral-scalar",
+      "hex": "4f3c5f2b8a1e0d9c7b6a5948372615043e2d1c0b9a8877665544332211009988"
+    }
+  ],
+  "input": {
+    "mode": "standard",
+    "recipe": {
+      "profile": 16,
+      "recipient_public_hex": "0460fed4ba255a9d31c961eb74c6356d68c049b8923b61fa6ce669622e60f29fb67903fe1008b8bc99a41ae9e95628bc64f2f1b20c2d7e9f5177a3c294d4462299",
+      "recipient_private_hex": "c9afa9d845ba75166b5c215767b1d6934e50c3db36e89b127b8a622b120f6721",
+      "locator": {
+        "scheme": "reference",
+        "key_id_class": 0,
+        "body_hex": "0102"
+      },
+      "policy": {
+        "namespaces": null
+      },
+      "policy_disposition": "reference",
+      "policy_reference_hex": "dc78c3e204a9414d3b14aa81f31a9b7a3a12395afc1bc94264ccec83afb3b30d",
+      "bundle_hex": "4c314d2840201b6b61732e6578616d706c652e636f6d2f6b61732f7631332f7277700011223344556677110031a10181a2016d646566656e73652e6c6f63616c0281a3016e636c617373696669636174696f6e0281667365637265740301410089a201a1420102a301182002581b6b61732e6578616d706c652e636f6d2f6b61732f7631332f7277700348001122334455667702a15820dc78c3e204a9414d3b14aa81f31a9b7a3a12395afc1bc94264ccec83afb3b30d5831a10181a2016d646566656e73652e6c6f63616c0281a3016e636c617373696669636174696f6e0281667365637265740301cc189a294887bc2ff48828969db20bc70261de344041cea042258a328e5d005b7b9fa5b665fbbf8432022fc2eeb88d77f90103480011fd860eae308cc4291ee974eaa40ded6e99e1a51cca5d1e694fdb855afb14fb7011a513f1f20e8e7cc167e27f3d5fcb31aaa50760cec374c4d40139312f4cf6daf5f89c63bbe858c85d1482b616b0e3be907687ab23110e21e673988e0d",
+      "bundle_recipient_private_hex": "c9afa9d845ba75166b5c215767b1d6934e50c3db36e89b127b8a622b120f6721",
+      "out_of_band_signers_hex": [
+        "03480011fd860eae308cc4291ee974eaa40ded6e99e1a51cca5d1e694fdb855afb"
+      ]
+    },
+    "cases": [
+      {
+        "name": "size-11",
+        "mode": "standard",
+        "recipe": {
+          "profile": 16,
+          "recipient_public_hex": "0460fed4ba255a9d31c961eb74c6356d68c049b8923b61fa6ce669622e60f29fb67903fe1008b8bc99a41ae9e95628bc64f2f1b20c2d7e9f5177a3c294d4462299",
+          "recipient_private_hex": "c9afa9d845ba75166b5c215767b1d6934e50c3db36e89b127b8a622b120f6721",
+          "locator": {
+            "scheme": "reference",
+            "key_id_class": 0,
+            "body_hex": "0102"
+          },
+          "policy": {
+            "namespaces": null
+          },
+          "policy_disposition": "reference",
+          "policy_reference_hex": "dc78c3e204a9414d3b14aa81f31a9b7a3a12395afc1bc94264ccec83afb3b30d",
+          "bundle_hex": "4c314d2840201b6b61732e6578616d706c652e636f6d2f6b61732f7631332f7277700011223344556677110031a10181a2016d646566656e73652e6c6f63616c0281a3016e636c617373696669636174696f6e0281667365637265740301410089a201a1420102a301182002581b6b61732e6578616d706c652e636f6d2f6b61732f7631332f7277700348001122334455667702a15820dc78c3e204a9414d3b14aa81f31a9b7a3a12395afc1bc94264ccec83afb3b30d5831a10181a2016d646566656e73652e6c6f63616c0281a3016e636c617373696669636174696f6e0281667365637265740301cc189a294887bc2ff48828969db20bc70261de344041cea042258a328e5d005b7b9fa5b665fbbf8432022fc2eeb88d77f90103480011fd860eae308cc4291ee974eaa40ded6e99e1a51cca5d1e694fdb855afb14fb7011a513f1f20e8e7cc167e27f3d5fcb31aaa50760cec374c4d40139312f4cf6daf5f89c63bbe858c85d1482b616b0e3be907687ab23110e21e673988e0d",
+          "bundle_recipient_private_hex": "c9afa9d845ba75166b5c215767b1d6934e50c3db36e89b127b8a622b120f6721",
+          "out_of_band_signers_hex": [
+            "03480011fd860eae308cc4291ee974eaa40ded6e99e1a51cca5d1e694fdb855afb"
+          ]
+        },
+        "plaintext_hex": "1111111111111111111111",
+        "expected_overhead": 108
+      },
+      {
+        "name": "size-32",
+        "mode": "standard",
+        "recipe": {
+          "profile": 16,
+          "recipient_public_hex": "0460fed4ba255a9d31c961eb74c6356d68c049b8923b61fa6ce669622e60f29fb67903fe1008b8bc99a41ae9e95628bc64f2f1b20c2d7e9f5177a3c294d4462299",
+          "recipient_private_hex": "c9afa9d845ba75166b5c215767b1d6934e50c3db36e89b127b8a622b120f6721",
+          "locator": {
+            "scheme": "reference",
+            "key_id_class": 0,
+            "body_hex": "0102"
+          },
+          "policy": {
+            "namespaces": null
+          },
+          "policy_disposition": "reference",
+          "policy_reference_hex": "dc78c3e204a9414d3b14aa81f31a9b7a3a12395afc1bc94264ccec83afb3b30d",
+          "bundle_hex": "4c314d2840201b6b61732e6578616d706c652e636f6d2f6b61732f7631332f7277700011223344556677110031a10181a2016d646566656e73652e6c6f63616c0281a3016e636c617373696669636174696f6e0281667365637265740301410089a201a1420102a301182002581b6b61732e6578616d706c652e636f6d2f6b61732f7631332f7277700348001122334455667702a15820dc78c3e204a9414d3b14aa81f31a9b7a3a12395afc1bc94264ccec83afb3b30d5831a10181a2016d646566656e73652e6c6f63616c0281a3016e636c617373696669636174696f6e0281667365637265740301cc189a294887bc2ff48828969db20bc70261de344041cea042258a328e5d005b7b9fa5b665fbbf8432022fc2eeb88d77f90103480011fd860eae308cc4291ee974eaa40ded6e99e1a51cca5d1e694fdb855afb14fb7011a513f1f20e8e7cc167e27f3d5fcb31aaa50760cec374c4d40139312f4cf6daf5f89c63bbe858c85d1482b616b0e3be907687ab23110e21e673988e0d",
+          "bundle_recipient_private_hex": "c9afa9d845ba75166b5c215767b1d6934e50c3db36e89b127b8a622b120f6721",
+          "out_of_band_signers_hex": [
+            "03480011fd860eae308cc4291ee974eaa40ded6e99e1a51cca5d1e694fdb855afb"
+          ]
+        },
+        "plaintext_hex": "2222222222222222222222222222222222222222222222222222222222222222",
+        "expected_overhead": 108
+      },
+      {
+        "name": "size-64",
+        "mode": "standard",
+        "recipe": {
+          "profile": 16,
+          "recipient_public_hex": "0460fed4ba255a9d31c961eb74c6356d68c049b8923b61fa6ce669622e60f29fb67903fe1008b8bc99a41ae9e95628bc64f2f1b20c2d7e9f5177a3c294d4462299",
+          "recipient_private_hex": "c9afa9d845ba75166b5c215767b1d6934e50c3db36e89b127b8a622b120f6721",
+          "locator": {
+            "scheme": "reference",
+            "key_id_class": 0,
+            "body_hex": "0102"
+          },
+          "policy": {
+            "namespaces": null
+          },
+          "policy_disposition": "reference",
+          "policy_reference_hex": "dc78c3e204a9414d3b14aa81f31a9b7a3a12395afc1bc94264ccec83afb3b30d",
+          "bundle_hex": "4c314d2840201b6b61732e6578616d706c652e636f6d2f6b61732f7631332f7277700011223344556677110031a10181a2016d646566656e73652e6c6f63616c0281a3016e636c617373696669636174696f6e0281667365637265740301410089a201a1420102a301182002581b6b61732e6578616d706c652e636f6d2f6b61732f7631332f7277700348001122334455667702a15820dc78c3e204a9414d3b14aa81f31a9b7a3a12395afc1bc94264ccec83afb3b30d5831a10181a2016d646566656e73652e6c6f63616c0281a3016e636c617373696669636174696f6e0281667365637265740301cc189a294887bc2ff48828969db20bc70261de344041cea042258a328e5d005b7b9fa5b665fbbf8432022fc2eeb88d77f90103480011fd860eae308cc4291ee974eaa40ded6e99e1a51cca5d1e694fdb855afb14fb7011a513f1f20e8e7cc167e27f3d5fcb31aaa50760cec374c4d40139312f4cf6daf5f89c63bbe858c85d1482b616b0e3be907687ab23110e21e673988e0d",
+          "bundle_recipient_private_hex": "c9afa9d845ba75166b5c215767b1d6934e50c3db36e89b127b8a622b120f6721",
+          "out_of_band_signers_hex": [
+            "03480011fd860eae308cc4291ee974eaa40ded6e99e1a51cca5d1e694fdb855afb"
+          ]
+        },
+        "plaintext_hex": "33333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333",
+        "expected_overhead": 108
+      },
+      {
+        "name": "size-1048576",
+        "mode": "standard",
+        "recipe": {
+          "profile": 16,
+          "recipient_public_hex": "0460fed4ba255a9d31c961eb74c6356d68c049b8923b61fa6ce669622e60f29fb67903fe1008b8bc99a41ae9e95628bc64f2f1b20c2d7e9f5177a3c294d4462299",
+          "recipient_private_hex": "c9afa9d845ba75166b5c215767b1d6934e50c3db36e89b127b8a622b120f6721",
+          "locator": {
+            "scheme": "reference",
+            "key_id_class": 0,
+            "body_hex": "0102"
+          },
+          "policy": {
+            "namespaces": null
+          },
+          "policy_disposition": "reference",
+          "policy_reference_hex": "dc78c3e204a9414d3b14aa81f31a9b7a3a12395afc1bc94264ccec83afb3b30d",
+          "bundle_hex": "4c314d2840201b6b61732e6578616d706c652e636f6d2f6b61732f7631332f7277700011223344556677110031a10181a2016d646566656e73652e6c6f63616c0281a3016e636c617373696669636174696f6e0281667365637265740301410089a201a1420102a301182002581b6b61732e6578616d706c652e636f6d2f6b61732f7631332f7277700348001122334455667702a15820dc78c3e204a9414d3b14aa81f31a9b7a3a12395afc1bc94264ccec83afb3b30d5831a10181a2016d646566656e73652e6c6f63616c0281a3016e636c617373696669636174696f6e0281667365637265740301cc189a294887bc2ff48828969db20bc70261de344041cea042258a328e5d005b7b9fa5b665fbbf8432022fc2eeb88d77f90103480011fd860eae308cc4291ee974eaa40ded6e99e1a51cca5d1e694fdb855afb14fb7011a513f1f20e8e7cc167e27f3d5fcb31aaa50760cec374c4d40139312f4cf6daf5f89c63bbe858c85d1482b616b0e3be907687ab23110e21e673988e0d",
+          "bundle_recipient_private_hex": "c9afa9d845ba75166b5c215767b1d6934e50c3db36e89b127b8a622b120f6721",
+          "out_of_band_signers_hex": [
+            "03480011fd860eae308cc4291ee974eaa40ded6e99e1a51cca5d1e694fdb855afb"
+          ]
+        },
+        "plaintext_fill_hex": "a5",
+        "plaintext_len": 1048576,
+        "expected_overhead": 108
+      }
+    ]
+  },
+  "expect": {
+    "object_hex": "4c314d001001020102310020dc78c3e204a9414d3b14aa81f31a9b7a3a12395afc1bc94264ccec83afb3b30d112964741602ae91f50cdfc735ddf52b02db2f98120b5e19602c08a30b0a6e3ea84bd61de06136e2d115b7c8d61d4b2e9a00000cc601ab8afedc8a09a319255b",
+    "header_hex": "4c314d001001020102310020dc78c3e204a9414d3b14aa81f31a9b7a3a12395afc1bc94264ccec83afb3b30d112964741602ae91f50cdfc735ddf52b02db2f98120b5e19602c08a30b0a6e3ea84bd61de06136e2d115b7c8d61d4b2e9a",
+    "sizes": {
+      "header": 93,
+      "overhead": 108,
+      "total": 108
+    },
+    "info_hex": "4254444676313300100001ffff",
+    "binding_input_hex": "4c314d001001020102310020dc78c3e204a9414d3b14aa81f31a9b7a3a12395afc1bc94264ccec83afb3b30d",
+    "binding_hex": "112964741602ae91f50cdfc735ddf52b",
+    "cases": [
+      {
+        "name": "size-11",
+        "object_hex": "4c314d001001020102310020dc78c3e204a9414d3b14aa81f31a9b7a3a12395afc1bc94264ccec83afb3b30d112964741602ae91f50cdfc735ddf52b02db2f98120b5e19602c08a30b0a6e3ea84bd61de06136e2d115b7c8d61d4b2e9a0000175341833fbce739466a416de6bbd1970e0bfe080a8cd066",
+        "header_hex": "4c314d001001020102310020dc78c3e204a9414d3b14aa81f31a9b7a3a12395afc1bc94264ccec83afb3b30d112964741602ae91f50cdfc735ddf52b02db2f98120b5e19602c08a30b0a6e3ea84bd61de06136e2d115b7c8d61d4b2e9a",
+        "sizes": {
+          "header": 93,
+          "overhead": 108,
+          "total": 119
+        },
+        "info_hex": "4254444676313300100001ffff",
+        "binding_input_hex": "4c314d001001020102310020dc78c3e204a9414d3b14aa81f31a9b7a3a12395afc1bc94264ccec83afb3b30d",
+        "binding_hex": "112964741602ae91f50cdfc735ddf52b"
+      },
+      {
+        "name": "size-32",
+        "object_hex": "4c314d001001020102310020dc78c3e204a9414d3b14aa81f31a9b7a3a12395afc1bc94264ccec83afb3b30d112964741602ae91f50cdfc735ddf52b02db2f98120b5e19602c08a30b0a6e3ea84bd61de06136e2d115b7c8d61d4b2e9a00002c6072b00c8fd40a7559725ee89d0a4033aa7443155c9f5fcc73a29b14651a0f1d100b2ce554d6554957f8d612",
+        "header_hex": "4c314d001001020102310020dc78c3e204a9414d3b14aa81f31a9b7a3a12395afc1bc94264ccec83afb3b30d112964741602ae91f50cdfc735ddf52b02db2f98120b5e19602c08a30b0a6e3ea84bd61de06136e2d115b7c8d61d4b2e9a",
+        "sizes": {
+          "header": 93,
+          "overhead": 108,
+          "total": 140
+        },
+        "info_hex": "4254444676313300100001ffff",
+        "binding_input_hex": "4c314d001001020102310020dc78c3e204a9414d3b14aa81f31a9b7a3a12395afc1bc94264ccec83afb3b30d",
+        "binding_hex": "112964741602ae91f50cdfc735ddf52b"
+      },
+      {
+        "name": "size-64",
+        "object_hex": "4c314d001001020102310020dc78c3e204a9414d3b14aa81f31a9b7a3a12395afc1bc94264ccec83afb3b30d112964741602ae91f50cdfc735ddf52b02db2f98120b5e19602c08a30b0a6e3ea84bd61de06136e2d115b7c8d61d4b2e9a00004c7163a11d9ec51b6448634ff98c1b5122bb6552044d8e4edd62b38a05740b1e0c53ecee522b45441ba6a00b6e727a03f0ade938cadc8f4152f670e8997e02f1832de0a65c5a9b3eaa205f166c",
+        "header_hex": "4c314d001001020102310020dc78c3e204a9414d3b14aa81f31a9b7a3a12395afc1bc94264ccec83afb3b30d112964741602ae91f50cdfc735ddf52b02db2f98120b5e19602c08a30b0a6e3ea84bd61de06136e2d115b7c8d61d4b2e9a",
+        "sizes": {
+          "header": 93,
+          "overhead": 108,
+          "total": 172
+        },
+        "info_hex": "4254444676313300100001ffff",
+        "binding_input_hex": "4c314d001001020102310020dc78c3e204a9414d3b14aa81f31a9b7a3a12395afc1bc94264ccec83afb3b30d",
+        "binding_hex": "112964741602ae91f50cdfc735ddf52b"
+      },
+      {
+        "name": "size-1048576",
+        "object_sha256_hex": "30bb757bc8c0953c2d5a72f6519d9f40384de462ffc7e2971dd956932e71d324",
+        "header_hex": "4c314d001001020102310020dc78c3e204a9414d3b14aa81f31a9b7a3a12395afc1bc94264ccec83afb3b30d112964741602ae91f50cdfc735ddf52b02db2f98120b5e19602c08a30b0a6e3ea84bd61de06136e2d115b7c8d61d4b2e9a",
+        "sizes": {
+          "header": 93,
+          "overhead": 108,
+          "total": 1048684
+        },
+        "info_hex": "4254444676313300100001ffff",
+        "binding_input_hex": "4c314d001001020102310020dc78c3e204a9414d3b14aa81f31a9b7a3a12395afc1bc94264ccec83afb3b30d",
+        "binding_hex": "112964741602ae91f50cdfc735ddf52b"
+      }
+    ]
+  },
+  "notes": "Test-only key material (CONF-39). G2 size sweep {0, 11, 32, 64, 1048576} pins overhead=108 B identically at every payload size; 1 MiB case pins SHA-256 + exact sizes and round-trips all 1,048,576 bytes."
+}

@@ -1,0 +1,60 @@
+{
+  "schema": "btdf-vector/1",
+  "id": "reference-content-address",
+  "kind": "open",
+  "description": "A 0x31 policy reference resolves offline from an unsigned key-2 bundle whose value hashes to the 32-byte address; a 1-byte change to the resolved value fails with ErrPolicyReferenceMismatch (PB-16, OF-37c).",
+  "classes": [
+    "core-r",
+    "core-w"
+  ],
+  "covers": [
+    "PB-16",
+    "OF-20",
+    "OF-37c"
+  ],
+  "input": {
+    "object_hex": "4c314d0010201b6b61732e6578616d706c652e636f6d2f6b61732f7631332f7277700011223344556677310020dc78c3e204a9414d3b14aa81f31a9b7a3a12395afc1bc94264ccec83afb3b30da51028dc74e3f1138d009d5b1e90885502db2f98120b5e19602c08a30b0a6e3ea84bd61de06136e2d115b7c8d61d4b2e9a00001c3035f403ce9946231e3e08e7de4c0663580e4a0c9cb5c5b6c7a103ad",
+    "recipient_private_hex": "c9afa9d845ba75166b5c215767b1d6934e50c3db36e89b127b8a622b120f6721",
+    "bundle_hex": "4c314d0840201b6b61732e6578616d706c652e636f6d2f6b61732f7631332f7277700011223344556677110031a10181a2016d646566656e73652e6c6f63616c0281a3016e636c617373696669636174696f6e0281667365637265740301410058a102a15820dc78c3e204a9414d3b14aa81f31a9b7a3a12395afc1bc94264ccec83afb3b30d5831a10181a2016d646566656e73652e6c6f63616c0281a3016e636c617373696669636174696f6e0281667365637265740301b9160ee18b54412b561f40c692a516fa02db2f98120b5e19602c08a30b0a6e3ea84bd61de06136e2d115b7c8d61d4b2e9a",
+    "bundle_recipient_private_hex": "c9afa9d845ba75166b5c215767b1d6934e50c3db36e89b127b8a622b120f6721",
+    "cases": [
+      {
+        "name": "bundle-value-tampered-mismatch",
+        "input": {
+          "object_hex": "4c314d0010201b6b61732e6578616d706c652e636f6d2f6b61732f7631332f7277700011223344556677310020dc78c3e204a9414d3b14aa81f31a9b7a3a12395afc1bc94264ccec83afb3b30da51028dc74e3f1138d009d5b1e90885502db2f98120b5e19602c08a30b0a6e3ea84bd61de06136e2d115b7c8d61d4b2e9a00001c3035f403ce9946231e3e08e7de4c0663580e4a0c9cb5c5b6c7a103ad",
+          "recipient_private_hex": "c9afa9d845ba75166b5c215767b1d6934e50c3db36e89b127b8a622b120f6721",
+          "bundle_hex": "4c314d0840201b6b61732e6578616d706c652e636f6d2f6b61732f7631332f7277700011223344556677110031a10181a2016d646566656e73652e6c6f63616c0281a3016e636c617373696669636174696f6e0281667365637265740301410058a102a15820dc78c3e204a9414d3b14aa81f31a9b7a3a12395afc1bc94264ccec83afb3b30d5831a10181a2016d646566656e73652e6c6f63616c0281a3016e636c617373696669636174696f6e028166736563726574030083944a5c41f14ead54ce1a83ac4cc55e02db2f98120b5e19602c08a30b0a6e3ea84bd61de06136e2d115b7c8d61d4b2e9a",
+          "bundle_recipient_private_hex": "c9afa9d845ba75166b5c215767b1d6934e50c3db36e89b127b8a622b120f6721"
+        },
+        "expect_error": "ErrPolicyReferenceMismatch",
+        "expect_stage": "decrypt"
+      }
+    ]
+  },
+  "expect": {
+    "plaintext_hex": "7265662d636f6e74656e742d61646472",
+    "fields": {
+      "authenticated": true,
+      "binding_hex": "a51028dc74e3f1138d009d5b1e908855",
+      "enc_hex": "02db2f98120b5e19602c08a30b0a6e3ea84bd61de06136e2d115b7c8d61d4b2e9a",
+      "has_key_access": false,
+      "has_metadata": false,
+      "has_writer_signature": false,
+      "locator_body_hex": "6b61732e6578616d706c652e636f6d2f6b61732f7631332f727770",
+      "locator_key_id_class": 2,
+      "locator_key_id_hex": "0011223344556677",
+      "locator_scheme": "https",
+      "nonce_hex": "000100000000000000000001",
+      "policy_body_hex": "dc78c3e204a9414d3b14aa81f31a9b7a3a12395afc1bc94264ccec83afb3b30d",
+      "policy_disposition": "reference",
+      "policy_encoding": 1,
+      "policy_encrypted": false,
+      "policy_fqns": [
+        "https://defense.local/attr/classification/value/secret"
+      ],
+      "profile": 16,
+      "suite": 0
+    }
+  },
+  "notes": "Primary opens the 0x31 reference object via self-verifying key-2 bundle; companion tampers one byte of the bundle value."
+}

@@ -1,0 +1,282 @@
+{
+  "schema": "btdf-vector/1",
+  "id": "overhead-nano-n3-frame",
+  "kind": "seal",
+  "description": "Reproduces §9.4.3 row nano-n3-frame (nano N3 per-frame overhead: L=3 + W=8 + T=16) at exactly 27 B across G2 payload sizes {0, 11, 32, 64, 1048576}.",
+  "classes": [
+    "nano-r",
+    "nano-w"
+  ],
+  "covers": [
+    "CONF-35",
+    "OF-34",
+    "overhead-table:nano-n3-frame"
+  ],
+  "entropy": [
+    {
+      "name": "hpke-ephemeral-scalar",
+      "hex": "4f3c5f2b8a1e0d9c7b6a5948372615043e2d1c0b9a8877665544332211009988"
+    }
+  ],
+  "input": {
+    "mode": "nano",
+    "recipe": {
+      "profile": 34,
+      "recipient_public_hex": "0460fed4ba255a9d31c961eb74c6356d68c049b8923b61fa6ce669622e60f29fb67903fe1008b8bc99a41ae9e95628bc64f2f1b20c2d7e9f5177a3c294d4462299",
+      "recipient_private_hex": "c9afa9d845ba75166b5c215767b1d6934e50c3db36e89b127b8a622b120f6721",
+      "locator": {
+        "scheme": "https",
+        "key_id_class": 2,
+        "body_hex": "6b61732e6578616d706c652e636f6d2f6b61732f7631332f727770",
+        "key_id_hex": "0011223344556677"
+      },
+      "policy": {
+        "namespaces": [
+          {
+            "authority": "defense.local",
+            "attributes": [
+              {
+                "name": "classification",
+                "values": [
+                  "secret"
+                ],
+                "rule": 1
+              }
+            ]
+          }
+        ]
+      },
+      "policy_disposition": "plaintext",
+      "frame_only_sizes": true
+    },
+    "plaintexts_hex": [
+      ""
+    ],
+    "cases": [
+      {
+        "name": "size-11",
+        "mode": "nano",
+        "recipe": {
+          "profile": 34,
+          "recipient_public_hex": "0460fed4ba255a9d31c961eb74c6356d68c049b8923b61fa6ce669622e60f29fb67903fe1008b8bc99a41ae9e95628bc64f2f1b20c2d7e9f5177a3c294d4462299",
+          "recipient_private_hex": "c9afa9d845ba75166b5c215767b1d6934e50c3db36e89b127b8a622b120f6721",
+          "locator": {
+            "scheme": "https",
+            "key_id_class": 2,
+            "body_hex": "6b61732e6578616d706c652e636f6d2f6b61732f7631332f727770",
+            "key_id_hex": "0011223344556677"
+          },
+          "policy": {
+            "namespaces": [
+              {
+                "authority": "defense.local",
+                "attributes": [
+                  {
+                    "name": "classification",
+                    "values": [
+                      "secret"
+                    ],
+                    "rule": 1
+                  }
+                ]
+              }
+            ]
+          },
+          "policy_disposition": "plaintext",
+          "frame_only_sizes": true
+        },
+        "plaintexts_hex": [
+          "1111111111111111111111"
+        ],
+        "expected_overhead": 27
+      },
+      {
+        "name": "size-32",
+        "mode": "nano",
+        "recipe": {
+          "profile": 34,
+          "recipient_public_hex": "0460fed4ba255a9d31c961eb74c6356d68c049b8923b61fa6ce669622e60f29fb67903fe1008b8bc99a41ae9e95628bc64f2f1b20c2d7e9f5177a3c294d4462299",
+          "recipient_private_hex": "c9afa9d845ba75166b5c215767b1d6934e50c3db36e89b127b8a622b120f6721",
+          "locator": {
+            "scheme": "https",
+            "key_id_class": 2,
+            "body_hex": "6b61732e6578616d706c652e636f6d2f6b61732f7631332f727770",
+            "key_id_hex": "0011223344556677"
+          },
+          "policy": {
+            "namespaces": [
+              {
+                "authority": "defense.local",
+                "attributes": [
+                  {
+                    "name": "classification",
+                    "values": [
+                      "secret"
+                    ],
+                    "rule": 1
+                  }
+                ]
+              }
+            ]
+          },
+          "policy_disposition": "plaintext",
+          "frame_only_sizes": true
+        },
+        "plaintexts_hex": [
+          "2222222222222222222222222222222222222222222222222222222222222222"
+        ],
+        "expected_overhead": 27
+      },
+      {
+        "name": "size-64",
+        "mode": "nano",
+        "recipe": {
+          "profile": 34,
+          "recipient_public_hex": "0460fed4ba255a9d31c961eb74c6356d68c049b8923b61fa6ce669622e60f29fb67903fe1008b8bc99a41ae9e95628bc64f2f1b20c2d7e9f5177a3c294d4462299",
+          "recipient_private_hex": "c9afa9d845ba75166b5c215767b1d6934e50c3db36e89b127b8a622b120f6721",
+          "locator": {
+            "scheme": "https",
+            "key_id_class": 2,
+            "body_hex": "6b61732e6578616d706c652e636f6d2f6b61732f7631332f727770",
+            "key_id_hex": "0011223344556677"
+          },
+          "policy": {
+            "namespaces": [
+              {
+                "authority": "defense.local",
+                "attributes": [
+                  {
+                    "name": "classification",
+                    "values": [
+                      "secret"
+                    ],
+                    "rule": 1
+                  }
+                ]
+              }
+            ]
+          },
+          "policy_disposition": "plaintext",
+          "frame_only_sizes": true
+        },
+        "plaintexts_hex": [
+          "33333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333"
+        ],
+        "expected_overhead": 27
+      },
+      {
+        "name": "size-1048576",
+        "mode": "nano",
+        "recipe": {
+          "profile": 34,
+          "recipient_public_hex": "0460fed4ba255a9d31c961eb74c6356d68c049b8923b61fa6ce669622e60f29fb67903fe1008b8bc99a41ae9e95628bc64f2f1b20c2d7e9f5177a3c294d4462299",
+          "recipient_private_hex": "c9afa9d845ba75166b5c215767b1d6934e50c3db36e89b127b8a622b120f6721",
+          "locator": {
+            "scheme": "https",
+            "key_id_class": 2,
+            "body_hex": "6b61732e6578616d706c652e636f6d2f6b61732f7631332f727770",
+            "key_id_hex": "0011223344556677"
+          },
+          "policy": {
+            "namespaces": [
+              {
+                "authority": "defense.local",
+                "attributes": [
+                  {
+                    "name": "classification",
+                    "values": [
+                      "secret"
+                    ],
+                    "rule": 1
+                  }
+                ]
+              }
+            ]
+          },
+          "policy_disposition": "plaintext",
+          "frame_only_sizes": true
+        },
+        "plaintext_fill_hex": "a5",
+        "plaintext_len": 1048576,
+        "expected_overhead": 27
+      }
+    ]
+  },
+  "expect": {
+    "header_hex": "4c314d0022201b6b61732e6578616d706c652e636f6d2f6b61732f7631332f7277700011223344556677110031a10181a2016d646566656e73652e6c6f63616c0281a3016e636c617373696669636174696f6e0281667365637265740301a5d523f5dfc0eb1e111af94d0ccbf1fb02db2f98120b5e19602c08a30b0a6e3ea84bd61de06136e2d115b7c8d61d4b2e9a",
+    "frames_hex": [
+      "00001800000000000000017282d76db2aa09864a40f8e7a0f890cb"
+    ],
+    "sizes": {
+      "header": 0,
+      "overhead": 27,
+      "total": 27
+    },
+    "info_hex": "4254444676313300100001ffff",
+    "binding_input_hex": "4c314d0022201b6b61732e6578616d706c652e636f6d2f6b61732f7631332f7277700011223344556677110031a10181a2016d646566656e73652e6c6f63616c0281a3016e636c617373696669636174696f6e0281667365637265740301",
+    "binding_hex": "a5d523f5dfc0eb1e111af94d0ccbf1fb",
+    "cases": [
+      {
+        "name": "size-11",
+        "header_hex": "4c314d0022201b6b61732e6578616d706c652e636f6d2f6b61732f7631332f7277700011223344556677110031a10181a2016d646566656e73652e6c6f63616c0281a3016e636c617373696669636174696f6e0281667365637265740301a5d523f5dfc0eb1e111af94d0ccbf1fb02db2f98120b5e19602c08a30b0a6e3ea84bd61de06136e2d115b7c8d61d4b2e9a",
+        "frames_hex": [
+          "0000230000000000000001259c456752d648b3200fc2ed06c0fb92d8f8df46aeb8ac682e60f0"
+        ],
+        "sizes": {
+          "header": 0,
+          "overhead": 27,
+          "total": 38
+        },
+        "info_hex": "4254444676313300100001ffff",
+        "binding_input_hex": "4c314d0022201b6b61732e6578616d706c652e636f6d2f6b61732f7631332f7277700011223344556677110031a10181a2016d646566656e73652e6c6f63616c0281a3016e636c617373696669636174696f6e0281667365637265740301",
+        "binding_hex": "a5d523f5dfc0eb1e111af94d0ccbf1fb"
+      },
+      {
+        "name": "size-32",
+        "header_hex": "4c314d0022201b6b61732e6578616d706c652e636f6d2f6b61732f7631332f7277700011223344556677110031a10181a2016d646566656e73652e6c6f63616c0281a3016e636c617373696669636174696f6e0281667365637265740301a5d523f5dfc0eb1e111af94d0ccbf1fb02db2f98120b5e19602c08a30b0a6e3ea84bd61de06136e2d115b7c8d61d4b2e9a",
+        "frames_hex": [
+          "000038000000000000000116af765461e57b80133cf1f9ad73a24fa72e2fefd33e424ecc39fc5375debec10cb9811f752f2458353c3462e8a573a5"
+        ],
+        "sizes": {
+          "header": 0,
+          "overhead": 27,
+          "total": 59
+        },
+        "info_hex": "4254444676313300100001ffff",
+        "binding_input_hex": "4c314d0022201b6b61732e6578616d706c652e636f6d2f6b61732f7631332f7277700011223344556677110031a10181a2016d646566656e73652e6c6f63616c0281a3016e636c617373696669636174696f6e0281667365637265740301",
+        "binding_hex": "a5d523f5dfc0eb1e111af94d0ccbf1fb"
+      },
+      {
+        "name": "size-64",
+        "header_hex": "4c314d0022201b6b61732e6578616d706c652e636f6d2f6b61732f7631332f7277700011223344556677110031a10181a2016d646566656e73652e6c6f63616c0281a3016e636c617373696669636174696f6e0281667365637265740301a5d523f5dfc0eb1e111af94d0ccbf1fb02db2f98120b5e19602c08a30b0a6e3ea84bd61de06136e2d115b7c8d61d4b2e9a",
+        "frames_hex": [
+          "000058000000000000000107be674570f46a91022de0e8bc62b35eb63f3efec22f535fdd28ed4264cfafd07ef1047cfb0f2fe22b4737060d73fa540a319609981e2cbbc6c5b700c0b7dc711656e8150ab08f36954948c29e01f47b"
+        ],
+        "sizes": {
+          "header": 0,
+          "overhead": 27,
+          "total": 91
+        },
+        "info_hex": "4254444676313300100001ffff",
+        "binding_input_hex": "4c314d0022201b6b61732e6578616d706c652e636f6d2f6b61732f7631332f7277700011223344556677110031a10181a2016d646566656e73652e6c6f63616c0281a3016e636c617373696669636174696f6e0281667365637265740301",
+        "binding_hex": "a5d523f5dfc0eb1e111af94d0ccbf1fb"
+      },
+      {
+        "name": "size-1048576",
+        "header_hex": "4c314d0022201b6b61732e6578616d706c652e636f6d2f6b61732f7631332f7277700011223344556677110031a10181a2016d646566656e73652e6c6f63616c0281a3016e636c617373696669636174696f6e0281667365637265740301a5d523f5dfc0eb1e111af94d0ccbf1fb02db2f98120b5e19602c08a30b0a6e3ea84bd61de06136e2d115b7c8d61d4b2e9a",
+        "frames_sha256_hex": [
+          "50a2ec0c4b47993e7d8b984b2849cc615829f49cb22e58bb0939e2dab5d329be"
+        ],
+        "sizes": {
+          "header": 0,
+          "overhead": 27,
+          "total": 1048603
+        },
+        "info_hex": "4254444676313300100001ffff",
+        "binding_input_hex": "4c314d0022201b6b61732e6578616d706c652e636f6d2f6b61732f7631332f7277700011223344556677110031a10181a2016d646566656e73652e6c6f63616c0281a3016e636c617373696669636174696f6e0281667365637265740301",
+        "binding_hex": "a5d523f5dfc0eb1e111af94d0ccbf1fb"
+      }
+    ]
+  },
+  "notes": "Test-only key material (CONF-39). G2 size sweep {0, 11, 32, 64, 1048576} pins per-frame overhead=27 B identically at every payload size; 1 MiB case pins SHA-256 + exact sizes and round-trips all 1,048,576 bytes."
+}

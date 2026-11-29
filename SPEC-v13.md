@@ -661,12 +661,13 @@ held a curve enum of which only value `0` was ever implemented.
 
 | id | suite | status |
 |---:|---|---|
-| **0** | DHKEM(P-256, HKDF-SHA256) + HKDF-SHA256 + Export-only (`aead_id 0xFFFF`) | **mandatory to implement** |
-| 1 | DHKEM(P-384, HKDF-SHA384) + HKDF-SHA384 + Export-only | **reserved** — the P-384 tenant case. MUST NOT be emitted; MUST be rejected **by name** |
+| **0** | DHKEM(P-256, HKDF-SHA256) + HKDF-SHA256 + Export-only (`aead_id 0xFFFF`) | **mandatory to implement** (default) |
+| **1** | DHKEM(P-384, HKDF-SHA384) + HKDF-SHA384 + Export-only (`aead_id 0xFFFF`) | **mandatory to implement** (P-384 / CNSA 1.0 tenant case) |
 | 2 | MLKEM768-P256 hybrid + HKDF-SHA256 + Export-only | **reserved** — post-quantum. Code points not pinned (§3.2.2). MUST NOT be emitted; MUST be rejected **by name** |
 | 3–7 | — | **reserved.** MUST be rejected |
 
-> **KS-1.** A writer MUST emit suite id `0`.
+> **KS-1.** A writer MUST emit suite id `0` (default) or suite id `1` (P-384).
+> Writers MUST NOT emit any reserved suite id (`2`–`7`).
 >
 > **KS-2 / OF-13.** A reader MUST reject any suite id it does not implement with
 > `ErrUnsupportedSuite`, **naming the suite it read**, before any key agreement
@@ -678,15 +679,15 @@ held a curve enum of which only value `0` was ever implemented.
 
 #### 3.2.1 Suite parameters
 
-| | suite 0 | suite 1 (reserved) |
+| | suite 0 | suite 1 |
 |---|---|---|
-| `kem_id` | `0x0010` [S] RFC 9180 §7.1 | `0x0011` [S] |
-| `kdf_id` | `0x0001` (HKDF-SHA256) [S] §7.2 | `0x0002` (HKDF-SHA384) [S] |
-| `aead_id` | `0xFFFF` (Export-only) [S] §7.3 | `0xFFFF` [S] |
+| `kem_id` | `0x0010` [S] RFC 9180 §7.1 | `0x0011` [S] RFC 9180 §7.1 |
+| `kdf_id` | `0x0001` (HKDF-SHA256) [S] §7.2 | `0x0002` (HKDF-SHA384) [S] §7.2 |
+| `aead_id` | `0xFFFF` (Export-only) [S] §7.3 | `0xFFFF` (Export-only) [S] §7.3 |
 | `Nsecret` | 32 [S] | 48 [S] |
 | `Nh` | 32 [S] | 48 [S] |
 | `Nenc` (inside HPKE) | 65 | 97 [S] |
-| **wire `enc`** | **33** (§3.4) | 49 |
+| **wire `enc`** | **33** (§3.4) | **49** (§3.4) |
 | exported key length `L` | **32**, every label | **32**, every label |
 
 > **KS-4.** Every exporter call uses `L = 32`, in every suite, for every label.
@@ -740,8 +741,12 @@ For suite 0 this is exactly 13 bytes, and it is a **constant**:
  B  T  D  F  v  1  3   kem    kdf   aead
 ```
 
-For suite 1 (reserved) the constant would be
-`42 54 44 46 76 31 33 00 11 00 02 ff ff`.
+For suite 1 this is likewise a 13-byte constant:
+
+```
+42 54 44 46 76 31 33  00 11  00 02  ff ff
+ B  T  D  F  v  1  3   kem    kdf   aead
+```
 
 > **KS-6.** The format-name component is the seven ASCII bytes `BTDFv13`. An
 > implementation MUST NOT substitute the magic bytes `L1M`, the string
@@ -5314,12 +5319,13 @@ byte divergence *while the whole vector suite was green* [V].
 > corresponding `core-*` class.
 
 There is no "legacy" or "compact" class. v13 is a clean break: one magic, one
-wire version, one mandatory suite. A tier that omitted the binding or the
+wire version, two mandatory suites (0 and 1). A tier that omitted the binding or the
 deterministic encoding would reintroduce the negotiate-down surface the clean
 break was taken to delete.
 
 > **CONF-3.** Every class MUST implement, and MUST NOT make optional:
-> 1. **Suite 0** — DHKEM(P-256) + HKDF-SHA256 + export-only, HPKE base mode.
+> 1. **Suites 0 and 1** — DHKEM(P-256) + HKDF-SHA256 + export-only and
+>    DHKEM(P-384) + HKDF-SHA384 + export-only, HPKE base mode.
 > 2. **RFC 8949 §4.2.1** deterministic encoding, bytewise lexicographic on the
 >    *encoded* map key, for every security-bearing CBOR structure.
 > 3. **The exporter labels of §3.6.1** with the **bare** (unprefixed) context for
@@ -5330,8 +5336,8 @@ break was taken to delete.
 > 6. **Fail-closed rejection** with a distinct registered error token per
 >    rejection path (§13).
 >
-> **CONF-4.** Suites 1 and 2 are reserved and MUST be rejected **by name** by an
-> implementation that does not implement them. Suites 3–7 MUST be rejected
+> **CONF-4.** Suite 2 is reserved and MUST be rejected **by name** by an
+> implementation that does not implement it. Suites 3–7 MUST be rejected
 > unconditionally. An implementation MUST NOT reject suite 2 with an error
 > indistinguishable from a malformed-object error.
 >
@@ -5475,12 +5481,13 @@ comparison is worth more than finding it from a 184-byte object mismatch.
 > MUST fail the vector and MUST NOT fall back to a system entropy source. One
 > that consumes fewer draws MUST also fail the vector.
 >
-> **CONF-19.** A `seal` vector for a standard-mode object in suite 0 MUST carry
-> **exactly one** entropy entry, named `hpke-ephemeral-scalar`, of 32 bytes. The
-> seam consuming it MUST be the sender-side `Encap` of §3.5 (KS-37), **not** a
-> library-internal key generator; an implementation whose HPKE library generates
-> the ephemeral key internally MUST NOT satisfy this by mutating a process-global
-> randomness source.
+> **CONF-19.** A `seal` vector for a standard-mode object MUST carry
+> **exactly one** entropy entry: `hpke-ephemeral-scalar` (32 bytes) for suite 0,
+> or `hpke-ephemeral-scalar-p384` (48 bytes) for suite 1. The seam consuming it
+> MUST be the sender-side `Encap` of §3.5 (KS-37), **not** a library-internal
+> key generator; an implementation whose HPKE library generates the ephemeral
+> key internally MUST NOT satisfy this by mutating a process-global randomness
+> source.
 
 A seed is only meaningful together with the expansion function and the draw
 order, and both live in code. Pinning the draws directly makes the vector
@@ -5489,7 +5496,8 @@ deterministic IV construction everywhere and the RBG construction nowhere [S], s
 an implementation needing a second draw for a payload IV is using the RBG
 construction and is non-conformant.
 
-Registered entropy names, closed: **`hpke-ephemeral-scalar`, 32 B.** That is the
+Registered entropy names, closed: **`hpke-ephemeral-scalar`, 32 B** (suite 0,
+P-256) and **`hpke-ephemeral-scalar-p384`, 48 B** (suite 1, P-384). That is the
 whole registry. `kek-wrap-nonce-*` is **deleted**: v13 defines no symmetric-KEK
 path (KS-19, §2.3). Angstrom adds none, because identifier allocation is
 sequential (D6) — which is precisely what makes angstrom byte-pinnable; the
@@ -6039,7 +6047,7 @@ defensible answers, across thousands of vectors.
 | location | reserved | sentinel |
 |---|---|---|
 | binding config bits 7, 6 | any set bit | `ErrReservedBitSet` |
-| binding config bits 2–0 | suite `1`–`7` | `ErrUnsupportedSuite` |
+| binding config bits 2–0 | suite `2`–`7` | `ErrUnsupportedSuite` |
 | payload config | any value not in §2.4.1 | `ErrUnregisteredProfile` |
 | angstrom word bits 15–11 | any set bit | `ErrReservedBitSet` |
 | angstrom word bits 10–9 | `CIPHER` `1`–`3` | `ErrUnsupportedCipher` |
@@ -6706,7 +6714,7 @@ in `MANIFEST.json`, to at least one vector or to a `behavioural` entry (CONF-37)
 
 | id | requirement | § |
 |---|---|---|
-| KS-1 | Writers emit suite id 0 | 3.2 |
+| KS-1 | Writers emit suite id 0 (default) or suite id 1 (P-384) | 3.2 |
 | KS-2 | Reject an unimplemented suite by name, before key agreement | 3.2 |
 | KS-3 | Never fall back to suite 0 | 3.2 |
 | KS-4 | Every export uses `L = 32`, in every suite, for every label | 3.2.1 |
@@ -6963,7 +6971,7 @@ in `MANIFEST.json`, to at least one vector or to a `behavioural` entry (CONF-37)
 | CONF-16 | `entropy` present iff `kind: "seal"` | 12.5.2 |
 | CONF-17 | Entropy supplied in array order to the fenced deterministic seam | 12.5.2 |
 | CONF-18 | Over- or under-consumption fails the vector; no system-entropy fallback | 12.5.2 |
-| CONF-19 | Exactly one 32-byte `hpke-ephemeral-scalar` per standard-mode seal | 12.5.2 |
+| CONF-19 | Exactly one ephemeral scalar (`hpke-ephemeral-scalar`, 32 B for suite 0; `hpke-ephemeral-scalar-p384`, 48 B for suite 1) per standard-mode seal | 12.5.2 |
 | CONF-20 | `sizes` arithmetic is asserted; inconsistency is a suite defect | 12.5.3 |
 | CONF-21 | `must_not_equal` matches are reported as named failures | 12.5.3 |
 | CONF-22 | Reject vectors assert empty output alongside the error | 12.5.3 |
@@ -7045,12 +7053,16 @@ the implementation under test and the other is addressed by bit position.
 | `point-compress-roundtrip` | derive | 33 ↔ 65 SEC1 round trip exact, and the DHKEM `shared_secret` computed over the 65-byte form | Compression treated as a KEM-level encoding; leading-zero loss in `X` |
 | `reject-ephemeral-parity-flip` | reject/decrypt | Flipping the `0x02`/`0x03` parity byte fails the open | A port still doing raw ECDH on the x-coordinate — a measured v12 fail-open |
 | `reject-enc-invalid` | reject/parse ×8 | Named rejection for 32-byte, 34-byte, 65-byte `0x04`, prefix `0x00`, prefix `0x06`, `X = p`, `X = p+1`, and an off-curve `X` | Invalid or off-curve points reaching the private-key ECDH; and a second wire spelling of one point |
-| `reject-suite-1-unimplemented` | reject/parse | Suite 1 refused **by name**, `error_detail_contains` naming it | A generic malformed-object error, which makes a future PQ rollout undiagnosable |
+| `reject-suite-2-unimplemented` | reject/parse | Suite 2 (MLKEM768-P256 hybrid) refused **by name**, `error_detail_contains` naming it | A generic malformed-object error, which makes a future PQ rollout undiagnosable |
 | `reject-suite-3-reserved` | reject/parse | Suites 3–7 refused unconditionally | A reader masking the selector bits off |
-| `suite-selector-flip-fails-closed` | reject, `by_class` | A suite-0 object with the selector rewritten to 1: `core-r` without suite 1 → `ErrUnsupportedSuite` at `parse`; an implementation that *does* have suite 1 → `ErrPolicyBindingMismatch` at `binding` | An implementation that reconstructs `info` from a hardcoded constant rather than the selector bits — i.e. a **working downgrade**. Also proves a mismatched suite yields a useless key, not a weaker one |
+| `suite-selector-flip-fails-closed` | reject/parse | A suite-0 object with the selector rewritten to 1 fails closed at `parse` (`ErrTruncated` when the 49-byte suite-1 `enc` exceeds the remaining bytes, or `ErrFraming` on shifted payload framing) before any key agreement or curve arithmetic (KS-5) | An implementation that ignores the suite selector bits or fails to check wire `enc` width against the selected suite before curve arithmetic |
 | `ks-crossimpl-go-to-webcrypto` | derive | A Go-produced vector (recipient key, `enc`, `info`, all seven subkeys) is reproduced exactly by a WebCrypto-only recipient | Divergence between the two shipping halves. **The existing spike vector is stale** — it uses `info = "BTDFv13" ‖ policy bytes` and three labels — and MUST be regenerated before it is quoted |
 | `ks-webcrypto-hkdf-negative` | derive | A recipient built on WebCrypto's one-shot HKDF cannot reach the pinned subkeys | An implementer taking the obvious WebCrypto path, getting plausible 32-byte outputs, and shipping them |
 | `ks-ephemeral-freshness` | seal ×2 | Two successive objects to one recipient carry different `enc` and derive different secrets | A writer caching the agreement across objects — the tempting optimisation that produces `K_payload` reuse across independent nonce spaces |
+| `suite1-p384-key-schedule` | derive | Suite 1 (`DHKEM(P-384, HKDF-SHA384)`, `HKDF-SHA384`, export-only): 49-byte compressed wire `enc` and 97-byte uncompressed `enc`, `info = 4254444676313300110002ffff`, 48-byte `exporter_secret`, and all seven 32-byte subkeys per KS-4, pairwise distinct | Hardcoding suite 0's 33/65-byte P-256 point widths, 32-byte `Nh`, SHA-256 KDF, or `0x0010`/`0x0001` purpose statement, or exporting 48-byte subkeys instead of KS-4's fixed 32-byte length |
+| `suite1-p384-standard-roundtrip` | seal | Suite 1 Standard `S1` round-trip using a 48-byte `hpke-ephemeral-scalar-p384`, pinning exact object bytes, 49-byte wire `enc`, sizes, binding, and derived keys | Any suite-1 framing or binding offset error in Standard mode, or consuming a 32-byte scalar instead of 48 bytes |
+| `suite1-p384-nano-roundtrip` | seal | Suite 1 Nano `N1` terminated collection header + frames using a 48-byte `hpke-ephemeral-scalar-p384`, pinning exact header, frames, sizes, and binding | Any suite-1 collection header framing, binding, or frame key-schedule error in Nano mode |
+| `suite1-p384-angstrom-roundtrip` | seal | Suite 1 Angstrom container header + atoms using a 48-byte `hpke-ephemeral-scalar-p384`, pinning exact container header, atoms, sizes, binding, and `K_atomroot` | Any suite-1 `K_atomroot` SHA-384 exporter or container header offset error in Angstrom mode |
 
 ### Group C — deterministic CBOR
 

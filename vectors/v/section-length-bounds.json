@@ -1,0 +1,98 @@
+{
+  "schema": "btdf-vector/1",
+  "id": "section-length-bounds",
+  "kind": "reject",
+  "description": "Declared 65535-byte section against a truncated buffer fails at parse with ErrTruncated without allocating; creating a 65536-byte section fails with ErrSectionTooLarge; an exact 65535-byte section round-trips (OF-11, OF-23).",
+  "classes": [
+    "core-r",
+    "core-w"
+  ],
+  "covers": [
+    "OF-11",
+    "OF-23",
+    "OF-40"
+  ],
+  "input": {
+    "object_hex": "4c314d0810201b6b61732e6578616d706c652e636f6d2f6b61732f7631332f7277700011223344556677110031a10181a2016d646566656e73652e6c6f63616c0281a3016e636c617373696669636174696f6e028166736563726574030141ffff000000000000000000000000000000000000000000000000000002db2f98120b5e19602c08a30b0a6e3ea84bd61de06136e2d115b7c8d61d4b2e9a0000133135f103c193468f3fc356de779fb74adcd09e",
+    "recipient_private_hex": "c9afa9d845ba75166b5c215767b1d6934e50c3db36e89b127b8a622b120f6721",
+    "cases": [
+      {
+        "name": "65536-byte-section-at-creation",
+        "input": {
+          "creation_recipe": {
+            "profile": 16,
+            "recipient_public_hex": "0460fed4ba255a9d31c961eb74c6356d68c049b8923b61fa6ce669622e60f29fb67903fe1008b8bc99a41ae9e95628bc64f2f1b20c2d7e9f5177a3c294d4462299",
+            "recipient_private_hex": "c9afa9d845ba75166b5c215767b1d6934e50c3db36e89b127b8a622b120f6721",
+            "locator": {
+              "scheme": "https",
+              "key_id_class": 2,
+              "body_hex": "6b61732e6578616d706c652e636f6d2f6b61732f7631332f727770",
+              "key_id_hex": "0011223344556677"
+            },
+            "policy": {
+              "namespaces": [
+                {
+                  "authority": "defense.local",
+                  "attributes": [
+                    {
+                      "name": "classification",
+                      "values": [
+                        "secret"
+                      ],
+                      "rule": 1
+                    }
+                  ]
+                }
+              ]
+            },
+            "policy_disposition": "plaintext"
+          },
+          "creation_plaintext_hex": "746f6f2d6c61726765",
+          "creation_metadata_pad_len": 65536
+        },
+        "expect_error": "ErrSectionTooLarge",
+        "expect_stage": "parse"
+      },
+      {
+        "name": "65535-byte-section-roundtrip",
+        "input": {
+          "creation_recipe": {
+            "profile": 16,
+            "recipient_public_hex": "0460fed4ba255a9d31c961eb74c6356d68c049b8923b61fa6ce669622e60f29fb67903fe1008b8bc99a41ae9e95628bc64f2f1b20c2d7e9f5177a3c294d4462299",
+            "recipient_private_hex": "c9afa9d845ba75166b5c215767b1d6934e50c3db36e89b127b8a622b120f6721",
+            "locator": {
+              "scheme": "https",
+              "key_id_class": 2,
+              "body_hex": "6b61732e6578616d706c652e636f6d2f6b61732f7631332f727770",
+              "key_id_hex": "0011223344556677"
+            },
+            "policy": {
+              "namespaces": [
+                {
+                  "authority": "defense.local",
+                  "attributes": [
+                    {
+                      "name": "classification",
+                      "values": [
+                        "secret"
+                      ],
+                      "rule": 1
+                    }
+                  ]
+                }
+              ]
+            },
+            "policy_disposition": "plaintext"
+          },
+          "creation_plaintext_hex": "6d61782d6f6b",
+          "creation_metadata_pad_len": 65535
+        }
+      }
+    ]
+  },
+  "expect": {
+    "error": "ErrTruncated",
+    "stage": "parse"
+  },
+  "notes": "Tests truncated 65535 header, 65536 creation refusal, and 65535 boundary round-trip."
+}

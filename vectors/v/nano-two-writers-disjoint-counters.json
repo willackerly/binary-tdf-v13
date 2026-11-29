@@ -1,0 +1,43 @@
+{
+  "schema": "btdf-vector/1",
+  "id": "nano-two-writers-disjoint-counters",
+  "kind": "behavioural",
+  "description": "Two sealers under distinct writer-instance identities produce disjoint (key, nonce) pairs across 100,000 frames each; a second sealer sharing the same collection identity / K_payload is refused with ErrKeyFailureState.",
+  "classes": [
+    "nano-r",
+    "nano-w"
+  ],
+  "covers": [
+    "appendix-b:nano-two-writers-disjoint-counters"
+  ],
+  "input": {
+    "scenario": "nano-two-writers-disjoint-counters",
+    "params": {
+      "frames_per_writer": 100000
+    }
+  },
+  "expect": {
+    "scenario": "nano-two-writers-disjoint-counters",
+    "events": [
+      "reserve:100002",
+      "reserve:100002",
+      "distinct_writers_disjoint_pairs:100000_each",
+      "fail_key_persisted",
+      "shared_collection_id_refused:ErrKeyFailureState"
+    ],
+    "counters": {
+      "asymmetric_ops": 2,
+      "key_service_calls": 0,
+      "kdf_calls": 0,
+      "aead_ops": 200000,
+      "aead_open_attempts": 0,
+      "cbor_decodes": 0,
+      "network_calls": 0,
+      "durable_writes": 3
+    },
+    "errors": [
+      "ErrKeyFailureState"
+    ]
+  },
+  "notes": "Pins SN-29 / SN-34 / SN-35 multi-writer isolation across 10^5 frames per writer."
+}

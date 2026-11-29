@@ -1,0 +1,50 @@
+{
+  "schema": "btdf-vector/1",
+  "id": "locator-none-biconditional",
+  "kind": "reject",
+  "description": "Locator scheme none without HAS_KEY_ACCESS, with non-zero body length, or with non-zero key-id class each fail at parse with ErrInvalidLocator; the conforming triple opens cleanly (OF-19).",
+  "classes": [
+    "core-r",
+    "core-w"
+  ],
+  "covers": [
+    "OF-19",
+    "OF-40"
+  ],
+  "input": {
+    "object_hex": "4c314d00100200110031a10181a2016d646566656e73652e6c6f63616c0281a3016e636c617373696669636174696f6e02816673656372657403010000000000000000000000000000000002db2f98120b5e19602c08a30b0a6e3ea84bd61de06136e2d115b7c8d61d4b2e9a0000142e3ff103c39946323a7ee7c84a10fa2c065ce9fe",
+    "recipient_private_hex": "c9afa9d845ba75166b5c215767b1d6934e50c3db36e89b127b8a622b120f6721",
+    "cases": [
+      {
+        "name": "none-with-nonempty-body",
+        "input": {
+          "object_hex": "4c314d1010020178110031a10181a2016d646566656e73652e6c6f63616c0281a3016e636c617373696669636174696f6e028166736563726574030171002d81a301182002581b6b61732e6578616d706c652e636f6d2f6b61732f7631332f727770034800112233445566770000000000000000000000000000000002db2f98120b5e19602c08a30b0a6e3ea84bd61de06136e2d115b7c8d61d4b2e9a0000172e3ff103c3994632563f17fab3186378f8e16227f693ef",
+          "recipient_private_hex": "c9afa9d845ba75166b5c215767b1d6934e50c3db36e89b127b8a622b120f6721"
+        },
+        "expect_error": "ErrInvalidLocator",
+        "expect_stage": "parse"
+      },
+      {
+        "name": "none-with-nonzero-kid-class",
+        "input": {
+          "object_hex": "4c314d101012000102110031a10181a2016d646566656e73652e6c6f63616c0281a3016e636c617373696669636174696f6e028166736563726574030171002d81a301182002581b6b61732e6578616d706c652e636f6d2f6b61732f7631332f727770034800112233445566770000000000000000000000000000000002db2f98120b5e19602c08a30b0a6e3ea84bd61de06136e2d115b7c8d61d4b2e9a0000172e3ff103c3994632563f17fab3186378f8e16227f693ef",
+          "recipient_private_hex": "c9afa9d845ba75166b5c215767b1d6934e50c3db36e89b127b8a622b120f6721"
+        },
+        "expect_error": "ErrInvalidLocator",
+        "expect_stage": "parse"
+      },
+      {
+        "name": "conforming-none-triple-accepted",
+        "input": {
+          "object_hex": "4c314d10100200110031a10181a2016d646566656e73652e6c6f63616c0281a3016e636c617373696669636174696f6e028166736563726574030171002d81a301182002581b6b61732e6578616d706c652e636f6d2f6b61732f7631332f72777003480011223344556677c41e2f43ecd05ec1663cd290ffb7841902db2f98120b5e19602c08a30b0a6e3ea84bd61de06136e2d115b7c8d61d4b2e9a0000172e3ff103c3994632563f17fab3186378f8e16227f693ef",
+          "recipient_private_hex": "c9afa9d845ba75166b5c215767b1d6934e50c3db36e89b127b8a622b120f6721"
+        }
+      }
+    ]
+  },
+  "expect": {
+    "error": "ErrInvalidLocator",
+    "stage": "parse"
+  },
+  "notes": "Tests all three OF-19 negative arms plus the conforming positive triple."
+}

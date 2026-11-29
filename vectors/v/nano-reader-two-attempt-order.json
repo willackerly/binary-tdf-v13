@@ -1,0 +1,35 @@
+{
+  "schema": "btdf-vector/1",
+  "id": "nano-reader-two-attempt-order",
+  "kind": "behavioural",
+  "description": "CollectionReader tries frame_flags=0x00 first and 0x01 second: aead_open_attempts is exactly 1 for a non-final frame and exactly 2 for a final frame (CONF-46 / SN-21).",
+  "classes": [
+    "nano-r",
+    "nano-w"
+  ],
+  "covers": [
+    "CONF-46"
+  ],
+  "input": {
+    "scenario": "nano-reader-two-attempt-order"
+  },
+  "expect": {
+    "scenario": "nano-reader-two-attempt-order",
+    "events": [
+      "open_nonfinal:attempts=1",
+      "open_final:attempts=2",
+      "finish_terminated_ok"
+    ],
+    "counters": {
+      "asymmetric_ops": 0,
+      "key_service_calls": 0,
+      "kdf_calls": 0,
+      "aead_ops": 2,
+      "aead_open_attempts": 3,
+      "cbor_decodes": 0,
+      "network_calls": 0,
+      "durable_writes": 0
+    }
+  },
+  "notes": "Pins §12.7 / CONF-46 / SN-21 attempt order via real CollectionReader AEAD attempt instrumentation."
+}

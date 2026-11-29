@@ -1,0 +1,55 @@
+{
+  "schema": "btdf-vector/1",
+  "id": "bundle-signature-required",
+  "kind": "reject",
+  "description": "An unsigned bundle carrying dictionary key 1 (locators) or key 3 (signers) is refused with ErrWriterSignatureRequired; a bundle signed by a key outside the reader's out-of-band anchors is refused with ErrSignatureInvalid (OF-37, OF-37b).",
+  "classes": [
+    "bundle-r",
+    "bundle-w"
+  ],
+  "covers": [
+    "OF-37",
+    "OF-37b"
+  ],
+  "input": {
+    "bundle_hex": "4c314d0840201b6b61732e6578616d706c652e636f6d2f6b61732f7631332f7277700011223344556677110031a10181a2016d646566656e73652e6c6f63616c0281a3016e636c617373696669636174696f6e0281667365637265740301410035a101a1456c6f632d31a301182002581b6b61732e6578616d706c652e636f6d2f6b61732f7631332f727770034800112233445566770a125fd8103a913ba0a6a3d2c6a7ddae02db2f98120b5e19602c08a30b0a6e3ea84bd61de06136e2d115b7c8d61d4b2e9a",
+    "bundle_recipient_private_hex": "c9afa9d845ba75166b5c215767b1d6934e50c3db36e89b127b8a622b120f6721",
+    "out_of_band_signers_hex": [
+      "03480011fd860eae308cc4291ee974eaa40ded6e99e1a51cca5d1e694fdb855afb"
+    ],
+    "load_bundle_only": true,
+    "cases": [
+      {
+        "name": "unsigned-bundle-key-3",
+        "input": {
+          "bundle_hex": "4c314d0840201b6b61732e6578616d706c652e636f6d2f6b61732f7631332f7277700011223344556677110031a10181a2016d646566656e73652e6c6f63616c0281a3016e636c617373696669636174696f6e0281667365637265740301410027a103a101582103480011fd860eae308cc4291ee974eaa40ded6e99e1a51cca5d1e694fdb855afb159cc4f61d17aa1e4e3f37f794784ae502db2f98120b5e19602c08a30b0a6e3ea84bd61de06136e2d115b7c8d61d4b2e9a",
+          "bundle_recipient_private_hex": "c9afa9d845ba75166b5c215767b1d6934e50c3db36e89b127b8a622b120f6721",
+          "out_of_band_signers_hex": [
+            "03480011fd860eae308cc4291ee974eaa40ded6e99e1a51cca5d1e694fdb855afb"
+          ],
+          "load_bundle_only": true
+        },
+        "expect_error": "ErrWriterSignatureRequired",
+        "expect_stage": "decrypt"
+      },
+      {
+        "name": "untrusted-signer-key-1",
+        "input": {
+          "bundle_hex": "4c314d2840201b6b61732e6578616d706c652e636f6d2f6b61732f7631332f7277700011223344556677110031a10181a2016d646566656e73652e6c6f63616c0281a3016e636c617373696669636174696f6e0281667365637265740301410035a101a1456c6f632d31a301182002581b6b61732e6578616d706c652e636f6d2f6b61732f7631332f727770034800112233445566772f7aecc7ab8e9a8f3e149ea9cce11e0102db2f98120b5e19602c08a30b0a6e3ea84bd61de06136e2d115b7c8d61d4b2e9a010313b2b8c3ae26e7548746c94fae32e32f9dcb327a5000df215f7c077a6b16383b14fb7011a513f1f20e8e7cc167e27f3d5fcb31aaa50760cec374c4d40139312f244759056e95b0e466efcadb0932fc1a745ad7ad4be8c4584e6ab9dbcb5810ac",
+          "bundle_recipient_private_hex": "c9afa9d845ba75166b5c215767b1d6934e50c3db36e89b127b8a622b120f6721",
+          "out_of_band_signers_hex": [
+            "03480011fd860eae308cc4291ee974eaa40ded6e99e1a51cca5d1e694fdb855afb"
+          ],
+          "load_bundle_only": true
+        },
+        "expect_error": "ErrSignatureInvalid",
+        "expect_stage": "decrypt"
+      }
+    ]
+  },
+  "expect": {
+    "error": "ErrWriterSignatureRequired",
+    "stage": "decrypt"
+  },
+  "notes": "LoadBundle verifies the bundle's own binding under the bundle key before inspecting dictionary contents and verifying out-of-band signature anchors."
+}

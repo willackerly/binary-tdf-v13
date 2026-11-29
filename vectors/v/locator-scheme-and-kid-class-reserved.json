@@ -1,0 +1,81 @@
+{
+  "schema": "btdf-vector/1",
+  "id": "locator-scheme-and-kid-class-reserved",
+  "kind": "reject",
+  "description": "Reserved locator scheme nibbles (0x3..0xF) fail with ErrUnsupportedLocatorScheme and reserved key-id class nibbles (0x4..0xF) fail with ErrUnsupportedKeyIDClass at parse; widths 0/2/8/32 are accepted.",
+  "classes": [
+    "core-r",
+    "core-w"
+  ],
+  "covers": [
+    "OF-17",
+    "OF-32",
+    "OF-40"
+  ],
+  "input": {
+    "object_hex": "4c314d0010031b6b61732e6578616d706c652e636f6d2f6b61732f7631332f727770110031a10181a2016d646566656e73652e6c6f63616c0281a3016e636c617373696669636174696f6e02816673656372657403010000000000000000000000000000000002db2f98120b5e19602c08a30b0a6e3ea84bd61de06136e2d115b7c8d61d4b2e9a0000132e3ff103df935be7dbe0d4584ecbe1eaac1abb",
+    "recipient_private_hex": "c9afa9d845ba75166b5c215767b1d6934e50c3db36e89b127b8a622b120f6721",
+    "cases": [
+      {
+        "name": "scheme-0x0f",
+        "input": {
+          "object_hex": "4c314d00100f1b6b61732e6578616d706c652e636f6d2f6b61732f7631332f727770110031a10181a2016d646566656e73652e6c6f63616c0281a3016e636c617373696669636174696f6e02816673656372657403010000000000000000000000000000000002db2f98120b5e19602c08a30b0a6e3ea84bd61de06136e2d115b7c8d61d4b2e9a0000132e3ff103df935be7dbe0d4584ecbe1eaac1abb",
+          "recipient_private_hex": "c9afa9d845ba75166b5c215767b1d6934e50c3db36e89b127b8a622b120f6721"
+        },
+        "expect_error": "ErrUnsupportedLocatorScheme",
+        "expect_stage": "parse"
+      },
+      {
+        "name": "kid-class-0x4",
+        "input": {
+          "object_hex": "4c314d0010401b6b61732e6578616d706c652e636f6d2f6b61732f7631332f727770110031a10181a2016d646566656e73652e6c6f63616c0281a3016e636c617373696669636174696f6e02816673656372657403010000000000000000000000000000000002db2f98120b5e19602c08a30b0a6e3ea84bd61de06136e2d115b7c8d61d4b2e9a0000132e3ff103df935be7dbe0d4584ecbe1eaac1abb",
+          "recipient_private_hex": "c9afa9d845ba75166b5c215767b1d6934e50c3db36e89b127b8a622b120f6721"
+        },
+        "expect_error": "ErrUnsupportedKeyIDClass",
+        "expect_stage": "parse"
+      },
+      {
+        "name": "kid-class-0xf",
+        "input": {
+          "object_hex": "4c314d0010f01b6b61732e6578616d706c652e636f6d2f6b61732f7631332f727770110031a10181a2016d646566656e73652e6c6f63616c0281a3016e636c617373696669636174696f6e02816673656372657403010000000000000000000000000000000002db2f98120b5e19602c08a30b0a6e3ea84bd61de06136e2d115b7c8d61d4b2e9a0000132e3ff103df935be7dbe0d4584ecbe1eaac1abb",
+          "recipient_private_hex": "c9afa9d845ba75166b5c215767b1d6934e50c3db36e89b127b8a622b120f6721"
+        },
+        "expect_error": "ErrUnsupportedKeyIDClass",
+        "expect_stage": "parse"
+      },
+      {
+        "name": "kid-width-0-accepted",
+        "input": {
+          "object_hex": "4c314d0010001b6b61732e6578616d706c652e636f6d2f6b61732f7631332f727770110031a10181a2016d646566656e73652e6c6f63616c0281a3016e636c617373696669636174696f6e0281667365637265740301a96bee80c24f679d2cfed7bb2c953c6c02db2f98120b5e19602c08a30b0a6e3ea84bd61de06136e2d115b7c8d61d4b2e9a0000172939f603da9f4c23137d4ce9e056eb2f0da9c4e5941fcd",
+          "recipient_private_hex": "c9afa9d845ba75166b5c215767b1d6934e50c3db36e89b127b8a622b120f6721"
+        }
+      },
+      {
+        "name": "kid-width-2-accepted",
+        "input": {
+          "object_hex": "4c314d0010101b6b61732e6578616d706c652e636f6d2f6b61732f7631332f7277700102110031a10181a2016d646566656e73652e6c6f63616c0281a3016e636c617373696669636174696f6e028166736563726574030156af27b9a95993d2e2a1a3e775918cb802db2f98120b5e19602c08a30b0a6e3ea84bd61de06136e2d115b7c8d61d4b2e9a0000172939f603da9f4c23137d4e201a72dced7ae918e8a771c4",
+          "recipient_private_hex": "c9afa9d845ba75166b5c215767b1d6934e50c3db36e89b127b8a622b120f6721"
+        }
+      },
+      {
+        "name": "kid-width-8-accepted",
+        "input": {
+          "object_hex": "4c314d0010201b6b61732e6578616d706c652e636f6d2f6b61732f7631332f7277700011223344556677110031a10181a2016d646566656e73652e6c6f63616c0281a3016e636c617373696669636174696f6e0281667365637265740301a28fa5fc260fcc20b04380c45f9f7f7602db2f98120b5e19602c08a30b0a6e3ea84bd61de06136e2d115b7c8d61d4b2e9a0000172939f603da9f4c23137d444a08c63426d0aab4d159a7eb",
+          "recipient_private_hex": "c9afa9d845ba75166b5c215767b1d6934e50c3db36e89b127b8a622b120f6721"
+        }
+      },
+      {
+        "name": "kid-width-32-accepted",
+        "input": {
+          "object_hex": "4c314d0010301b6b61732e6578616d706c652e636f6d2f6b61732f7631332f727770abababababababababababababababababababababababababababababababab110031a10181a2016d646566656e73652e6c6f63616c0281a3016e636c617373696669636174696f6e0281667365637265740301d7d7d1ba2d16d2a134fd44f1d11fcf6602db2f98120b5e19602c08a30b0a6e3ea84bd61de06136e2d115b7c8d61d4b2e9a0000182939f603da9f4c23137d4ff81b51a04c97e2caeb835abe88",
+          "recipient_private_hex": "c9afa9d845ba75166b5c215767b1d6934e50c3db36e89b127b8a622b120f6721"
+        }
+      }
+    ]
+  },
+  "expect": {
+    "error": "ErrUnsupportedLocatorScheme",
+    "stage": "parse"
+  },
+  "notes": "Covers both reserved locator nibbles and all four registered key-id widths."
+}

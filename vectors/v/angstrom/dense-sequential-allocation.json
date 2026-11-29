@@ -1,0 +1,127 @@
+{
+  "schema": "btdf-vector/1",
+  "id": "angstrom/dense-sequential-allocation",
+  "kind": "seal",
+  "description": "Under ALLOC_MASK = 0 (a=8), dense sequential allocation emits 1,2 (class 0), 256,257 (class 1), 512,513 (class 2), and 768,769 (class 3), pinning 1-based and van der Corput mistakes in must_not_equal.",
+  "classes": [
+    "angstrom-r",
+    "angstrom-w"
+  ],
+  "covers": [
+    "ANG-14",
+    "ANG-16"
+  ],
+  "entropy": [
+    {
+      "name": "hpke-ephemeral-scalar",
+      "hex": "4f3c5f2b8a1e0d9c7b6a5948372615043e2d1c0b9a8877665544332211009988"
+    }
+  ],
+  "input": {
+    "mode": "angstrom",
+    "recipe": {
+      "profile": 48,
+      "recipient_public_hex": "0460fed4ba255a9d31c961eb74c6356d68c049b8923b61fa6ce669622e60f29fb67903fe1008b8bc99a41ae9e95628bc64f2f1b20c2d7e9f5177a3c294d4462299",
+      "recipient_private_hex": "c9afa9d845ba75166b5c215767b1d6934e50c3db36e89b127b8a622b120f6721",
+      "locator": {
+        "scheme": "https",
+        "key_id_class": 2,
+        "body_hex": "6b61732e6578616d706c652e636f6d2f6b61732f7631332f727770",
+        "key_id_hex": "0011223344556677"
+      },
+      "policy": {
+        "namespaces": [
+          {
+            "authority": "defense.local",
+            "attributes": [
+              {
+                "name": "classification",
+                "values": [
+                  "secret"
+                ],
+                "rule": 1
+              }
+            ]
+          }
+        ]
+      },
+      "policy_disposition": "plaintext",
+      "angstrom_word": 48,
+      "container_id_hex": "0102030405060708090a0b0c0d0e0f10",
+      "atom_classes": [
+        0,
+        0,
+        1,
+        1,
+        2,
+        2,
+        3,
+        3
+      ]
+    },
+    "plaintexts_hex": [
+      "63302d61746f6d30",
+      "63302d61746f6d31",
+      "63312d61746f6d30",
+      "63312d61746f6d31",
+      "63322d61746f6d30",
+      "63322d61746f6d31",
+      "63332d61746f6d30",
+      "63332d61746f6d31"
+    ]
+  },
+  "expect": {
+    "header_hex": "4c314d00300030100102030405060708090a0b0c0d0e0f10201b6b61732e6578616d706c652e636f6d2f6b61732f7631332f7277700011223344556677110031a10181a2016d646566656e73652e6c6f63616c0281a3016e636c617373696669636174696f6e02816673656372657403016781e29308b0cc458b79004da18d32c902db2f98120b5e19602c08a30b0a6e3ea84bd61de06136e2d115b7c8d61d4b2e9a",
+    "atoms_hex": [
+      "00000001030bb5a232f070a6922ea2b72d22fbce9abf7fa6",
+      "000000026b63c7a5a3a94d884f8d2b8ec46b7cbb13036afe",
+      "00000100d24eaf60b9f8326f35466a4e308332607aa7e8a7",
+      "00000101b60bf2a4917f0bbf468bb8fefd70d43ea54e1931",
+      "0000020002a93e155ffda4639948592dbae78f1bd8e868d8",
+      "0000020110259f23279a29af14183b30fae60e35dcf4ee1b",
+      "000003008915e467aad9db3fc4acf19fd833f0c2f0edb9f7",
+      "000003014bb8f02f8d727c34cdbeb983d39c848ab872175f"
+    ],
+    "sizes": {
+      "header": 162,
+      "overhead": 290,
+      "total": 354
+    },
+    "info_hex": "4254444676313300100001ffff",
+    "binding_input_hex": "4c314d00300030100102030405060708090a0b0c0d0e0f10201b6b61732e6578616d706c652e636f6d2f6b61732f7631332f7277700011223344556677110031a10181a2016d646566656e73652e6c6f63616c0281a3016e636c617373696669636174696f6e0281667365637265740301",
+    "binding_hex": "6781e29308b0cc458b79004da18d32c9",
+    "must_not_equal": [
+      {
+        "field": "atom_id[2]",
+        "hex": "00000101",
+        "why": "class and counter both allocated from 1, which makes identifiers 1–63 and the 4-byte narrow-string prefix unreachable"
+      },
+      {
+        "field": "atom_id[4]",
+        "hex": "00000201",
+        "why": "class and counter both allocated from 1, which makes identifiers 1–63 and the 4-byte narrow-string prefix unreachable"
+      },
+      {
+        "field": "atom_id[6]",
+        "hex": "00000301",
+        "why": "class and counter both allocated from 1, which makes identifiers 1–63 and the 4-byte narrow-string prefix unreachable"
+      },
+      {
+        "field": "atom_id[2]",
+        "hex": "80000000",
+        "why": "van der Corput allocation"
+      },
+      {
+        "field": "atom_id[4]",
+        "hex": "40000000",
+        "why": "van der Corput allocation"
+      },
+      {
+        "field": "atom_id[6]",
+        "hex": "c0000000",
+        "why": "van der Corput allocation"
+      }
+    ]
+  },
+  "notes": "Test-only key material (CONF-39). Pins the first two identifiers of classes 0..3 so counter start values (1 for class 0, 0 for classes >=1) are asserted directly."
+}

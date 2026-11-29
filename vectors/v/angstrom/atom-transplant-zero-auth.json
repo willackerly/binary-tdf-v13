@@ -1,0 +1,53 @@
+{
+  "schema": "btdf-vector/1",
+  "id": "angstrom/atom-transplant-zero-auth",
+  "kind": "open",
+  "description": "At TAG_PROFILE = 0 (zero-auth), transplanting an atom from container A into container B returns pinned garbage plaintext unequal to the original with no error.",
+  "classes": [
+    "angstrom-r",
+    "angstrom-w"
+  ],
+  "covers": [
+    "appendix-b:angstrom/atom-transplant-zero-auth"
+  ],
+  "input": {
+    "header_hex": "4c314d0030000010bbbb0000000000000000000000000002201b6b61732e6578616d706c652e636f6d2f6b61732f7631332f7277700011223344556677110031a10181a2016d646566656e73652e6c6f63616c0281a3016e636c617373696669636174696f6e02816673656372657403016738ef8c6e233e86c031e4f3d77da4d60261de344041cea042258a328e5d005b7b9fa5b665fbbf8432022fc2eeb88d77f9",
+    "atoms_hex": [
+      "00000001a994db45b24f23b534563e81ddaeb43b0253"
+    ],
+    "recipient_private_hex": "c9afa9d845ba75166b5c215767b1d6934e50c3db36e89b127b8a622b120f6721",
+    "zero_auth_permitted_for": "parquet-v2",
+    "container_signer_public_hex": "03480011fd860eae308cc4291ee974eaa40ded6e99e1a51cca5d1e694fdb855afb",
+    "container_signature_hex": "14fb7011a513f1f20e8e7cc167e27f3d5fcb31aaa50760cec374c4d40139312f1d97f64e53db94954a06dfe0beade885f3fac0576337304954304cdcf8bec77a"
+  },
+  "expect": {
+    "plaintext_hex": "d2456ebc1d6f748834337f95498887fac76f",
+    "plaintexts_hex": [
+      "d2456ebc1d6f748834337f95498887fac76f"
+    ],
+    "fields": {
+      "angstrom_profile_word": 0,
+      "authenticated": true,
+      "binding_hex": "6738ef8c6e233e86c031e4f3d77da4d6",
+      "container_id_hex": "bbbb0000000000000000000000000002",
+      "enc_hex": "0261de344041cea042258a328e5d005b7b9fa5b665fbbf8432022fc2eeb88d77f9",
+      "has_key_access": false,
+      "has_metadata": false,
+      "has_writer_signature": false,
+      "locator_body_hex": "6b61732e6578616d706c652e636f6d2f6b61732f7631332f727770",
+      "locator_key_id_class": 2,
+      "locator_key_id_hex": "0011223344556677",
+      "locator_scheme": "https",
+      "policy_body_hex": "a10181a2016d646566656e73652e6c6f63616c0281a3016e636c617373696669636174696f6e0281667365637265740301",
+      "policy_disposition": "embedded plaintext",
+      "policy_encoding": 1,
+      "policy_encrypted": false,
+      "policy_fqns": [
+        "https://defense.local/attr/classification/value/secret"
+      ],
+      "profile": 48,
+      "suite": 0
+    }
+  },
+  "notes": "Test-only key material (CONF-39). This is confidentiality, not integrity — nothing announces that the garbage is garbage. Original plaintext was \"transplant-secret!\" (7472616e73706c616e742d73656372657421)."
+}

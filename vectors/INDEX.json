@@ -3,10 +3,10 @@
   "suite_version": 1,
   "format": "BTDFv13",
   "source": "design/SPEC-v13.md Appendix B (groups A-L), §9.4.3 (overhead row ids), §12.8 CONF-45",
-  "count": 188,
+  "count": 192,
   "counts_by_group": {
     "A": 16,
-    "B": 15,
+    "B": 19,
     "C": 8,
     "D": 11,
     "E": 15,
@@ -19,11 +19,11 @@
   },
   "counts_by_kind": {
     "behavioural": 5,
-    "derive": 29,
+    "derive": 30,
     "encode": 5,
     "open": 10,
     "reject": 96,
-    "seal": 43
+    "seal": 46
   },
   "vectors": [
     {
@@ -3240,7 +3240,7 @@
       "notes": "Appendix B spells this row `reject-reserved-binding-config-bit-6/-7` with kind `reject/parse ×2`. That single string is not a legal id under CONF-15's pattern and cannot be a filename stem, so the row is split into one vector per reserved bit, which is what §12.5's one-vector-one-file rule requires anyway. Reported as a specification defect by the vector-harness track."
     },
     {
-      "id": "reject-suite-1-unimplemented",
+      "id": "reject-suite-2-unimplemented",
       "group": "B",
       "group_title": "key agreement and schedule",
       "kind": "reject",
@@ -3252,9 +3252,9 @@
         "core-w"
       ],
       "covers": [
-        "appendix-b:reject-suite-1-unimplemented"
+        "appendix-b:reject-suite-2-unimplemented"
       ],
-      "proves": "Suite 1 refused **by name**, `error_detail_contains` naming it",
+      "proves": "Suite 2 (MLKEM768-P256 hybrid) refused **by name**, `error_detail_contains` naming it",
       "catches": "A generic malformed-object error, which makes a future PQ rollout undiagnosable"
     },
     {
@@ -3499,7 +3499,7 @@
       "kind": "reject",
       "also_kinds": [],
       "cases": 1,
-      "stage": null,
+      "stage": "parse",
       "classes": [
         "core-r",
         "core-w"
@@ -3507,8 +3507,100 @@
       "covers": [
         "appendix-b:suite-selector-flip-fails-closed"
       ],
-      "proves": "A suite-0 object with the selector rewritten to 1: `core-r` without suite 1 → `ErrUnsupportedSuite` at `parse`; an implementation that *does* have suite 1 → `ErrPolicyBindingMismatch` at `binding`",
-      "catches": "An implementation that reconstructs `info` from a hardcoded constant rather than the selector bits — i.e. a **working downgrade**. Also proves a mismatched suite yields a useless key, not a weaker one"
+      "proves": "A suite-0 object with the selector rewritten to 1 fails closed at `parse` (`ErrTruncated` when the 49-byte suite-1 `enc` exceeds the remaining bytes, or `ErrFraming` on shifted payload framing) before any key agreement or curve arithmetic (KS-5)",
+      "catches": "An implementation that ignores the suite selector bits or fails to check wire `enc` width against the selected suite before curve arithmetic"
+    },
+    {
+      "id": "suite1-p384-angstrom-roundtrip",
+      "group": "B",
+      "group_title": "key agreement and schedule",
+      "kind": "seal",
+      "also_kinds": [],
+      "cases": 1,
+      "stage": null,
+      "classes": [
+        "angstrom-r",
+        "angstrom-w"
+      ],
+      "covers": [
+        "KS-1",
+        "KS-4",
+        "OF-26",
+        "KS-35",
+        "ANG-20",
+        "ANG-25"
+      ],
+      "proves": "Suite 1 Angstrom container header + atoms using a 48-byte `hpke-ephemeral-scalar-p384`, pinning exact container header, atoms, sizes, binding, and `K_atomroot`",
+      "catches": "Any suite-1 `K_atomroot` SHA-384 exporter or container header offset error in Angstrom mode"
+    },
+    {
+      "id": "suite1-p384-key-schedule",
+      "group": "B",
+      "group_title": "key agreement and schedule",
+      "kind": "derive",
+      "also_kinds": [],
+      "cases": 1,
+      "stage": null,
+      "classes": [
+        "core-r",
+        "core-w"
+      ],
+      "covers": [
+        "KS-1",
+        "KS-4",
+        "KS-5",
+        "KS-10",
+        "KS-21",
+        "KS-35",
+        "CONF-24"
+      ],
+      "proves": "Suite 1 (`DHKEM(P-384, HKDF-SHA384)`, `HKDF-SHA384`, export-only): 49-byte compressed wire `enc` and 97-byte uncompressed `enc`, `info = 4254444676313300110002ffff`, 48-byte `exporter_secret`, and all seven 32-byte subkeys per KS-4, pairwise distinct",
+      "catches": "Hardcoding suite 0's 33/65-byte P-256 point widths, 32-byte `Nh`, SHA-256 KDF, or `0x0010`/`0x0001` purpose statement, or exporting 48-byte subkeys instead of KS-4's fixed 32-byte length"
+    },
+    {
+      "id": "suite1-p384-nano-roundtrip",
+      "group": "B",
+      "group_title": "key agreement and schedule",
+      "kind": "seal",
+      "also_kinds": [],
+      "cases": 1,
+      "stage": null,
+      "classes": [
+        "nano-r",
+        "nano-w"
+      ],
+      "covers": [
+        "KS-1",
+        "KS-4",
+        "OF-26",
+        "SN-11a",
+        "SN-23"
+      ],
+      "proves": "Suite 1 Nano `N1` terminated collection header + frames using a 48-byte `hpke-ephemeral-scalar-p384`, pinning exact header, frames, sizes, and binding",
+      "catches": "Any suite-1 collection header framing, binding, or frame key-schedule error in Nano mode"
+    },
+    {
+      "id": "suite1-p384-standard-roundtrip",
+      "group": "B",
+      "group_title": "key agreement and schedule",
+      "kind": "seal",
+      "also_kinds": [],
+      "cases": 1,
+      "stage": null,
+      "classes": [
+        "core-r",
+        "core-w"
+      ],
+      "covers": [
+        "KS-1",
+        "KS-4",
+        "KS-5",
+        "OF-26",
+        "PB-1",
+        "SN-11c"
+      ],
+      "proves": "Suite 1 Standard `S1` round-trip using a 48-byte `hpke-ephemeral-scalar-p384`, pinning exact object bytes, 49-byte wire `enc`, sizes, binding, and derived keys",
+      "catches": "Any suite-1 framing or binding offset error in Standard mode, or consuming a 32-byte scalar instead of 48 bytes"
     },
     {
       "id": "three-sections-distinct-keys",

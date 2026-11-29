@@ -1,0 +1,56 @@
+{
+  "schema": "btdf-vector/1",
+  "id": "overhead-nano-n1-hdr-ref-ref",
+  "kind": "seal",
+  "description": "Reproduces §9.4.3 row nano-n1-hdr-ref-ref (payload-less N1 collection header, reference locator and reference policy) at exactly 93 B.",
+  "classes": [
+    "nano-r",
+    "nano-w"
+  ],
+  "covers": [
+    "CONF-35",
+    "OF-34",
+    "overhead-table:nano-n1-hdr-ref-ref"
+  ],
+  "entropy": [
+    {
+      "name": "hpke-ephemeral-scalar",
+      "hex": "4f3c5f2b8a1e0d9c7b6a5948372615043e2d1c0b9a8877665544332211009988"
+    }
+  ],
+  "input": {
+    "mode": "nano",
+    "recipe": {
+      "profile": 32,
+      "recipient_public_hex": "0460fed4ba255a9d31c961eb74c6356d68c049b8923b61fa6ce669622e60f29fb67903fe1008b8bc99a41ae9e95628bc64f2f1b20c2d7e9f5177a3c294d4462299",
+      "recipient_private_hex": "c9afa9d845ba75166b5c215767b1d6934e50c3db36e89b127b8a622b120f6721",
+      "locator": {
+        "scheme": "reference",
+        "key_id_class": 0,
+        "body_hex": "0102"
+      },
+      "policy": {
+        "namespaces": null
+      },
+      "policy_disposition": "reference",
+      "policy_reference_hex": "dc78c3e204a9414d3b14aa81f31a9b7a3a12395afc1bc94264ccec83afb3b30d",
+      "bundle_hex": "4c314d2840201b6b61732e6578616d706c652e636f6d2f6b61732f7631332f7277700011223344556677110031a10181a2016d646566656e73652e6c6f63616c0281a3016e636c617373696669636174696f6e0281667365637265740301410089a201a1420102a301182002581b6b61732e6578616d706c652e636f6d2f6b61732f7631332f7277700348001122334455667702a15820dc78c3e204a9414d3b14aa81f31a9b7a3a12395afc1bc94264ccec83afb3b30d5831a10181a2016d646566656e73652e6c6f63616c0281a3016e636c617373696669636174696f6e0281667365637265740301cc189a294887bc2ff48828969db20bc70261de344041cea042258a328e5d005b7b9fa5b665fbbf8432022fc2eeb88d77f90103480011fd860eae308cc4291ee974eaa40ded6e99e1a51cca5d1e694fdb855afb14fb7011a513f1f20e8e7cc167e27f3d5fcb31aaa50760cec374c4d40139312f4cf6daf5f89c63bbe858c85d1482b616b0e3be907687ab23110e21e673988e0d",
+      "bundle_recipient_private_hex": "c9afa9d845ba75166b5c215767b1d6934e50c3db36e89b127b8a622b120f6721",
+      "out_of_band_signers_hex": [
+        "03480011fd860eae308cc4291ee974eaa40ded6e99e1a51cca5d1e694fdb855afb"
+      ]
+    }
+  },
+  "expect": {
+    "header_hex": "4c314d002001020102310020dc78c3e204a9414d3b14aa81f31a9b7a3a12395afc1bc94264ccec83afb3b30d73319da3778367b5cd917530f8de0fc902db2f98120b5e19602c08a30b0a6e3ea84bd61de06136e2d115b7c8d61d4b2e9a",
+    "sizes": {
+      "header": 93,
+      "overhead": 93,
+      "total": 93
+    },
+    "info_hex": "4254444676313300100001ffff",
+    "binding_input_hex": "4c314d002001020102310020dc78c3e204a9414d3b14aa81f31a9b7a3a12395afc1bc94264ccec83afb3b30d",
+    "binding_hex": "73319da3778367b5cd917530f8de0fc9"
+  },
+  "notes": "Test-only key material (CONF-39). Payload-less row: sizes.total == sizes.header == sizes.overhead == 93."
+}

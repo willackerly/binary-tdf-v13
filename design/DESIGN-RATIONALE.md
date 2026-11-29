@@ -1951,10 +1951,9 @@ accounts for 2 of those bytes per attribute.
 The specification derives the following from its wire layout for a pinned
 example input (suite 0; a 27-byte locator; an 8-byte key identifier; the 49-byte
 policy above; a 10-byte plaintext) and requires each absolute figure to be pinned
-by a vector (§9.4; 1.8.9). They are reproduced here for orientation, not as an
-independent source. **These figures are derived, not pinned:** the vectors that
-would pin them are listed as missing in the published suite, and of the inputs
-only the 49-byte policy encoding is pinned by a published vector.
+by a vector (§9.4; 1.8.9). They are reproduced here for orientation; the
+published conformance suite in `vectors/` pins every figure below (alongside
+all other Group J overhead rows and all 160 core vectors across Groups A–J).
 
 | configuration | header | total overhead |
 |---|---:|---:|
@@ -2148,7 +2147,9 @@ in section 1 and is not repeated here.
 - **Metadata and key access as distinct, optional, CBOR-encoded sections**
   alongside the policy (§4).
 - **Large objects.** The 8-byte length field that lifts the object-size ceiling,
-  and the 128-bit tag, are available in v13 as profiles (`S2`, `N2`–`N4`).
+  and the 128-bit tag, are available independently or together across `S2`
+  (both), `N2` (8-byte length, 96-bit tag), `N3` (3-byte length, 128-bit tag),
+  and `N4` (both).
 - **Self-delimiting objects** whose own length fields say where they end.
 
 **From the TDF data model both share**
@@ -2218,7 +2219,10 @@ overhead; the difference matters only for small objects. For an 11-byte value th
 objects were 220 and 286 bytes.
 
 **Policy size, and where the comparison reverses.** With a 64-byte payload and
-synthetic attribute names of uniform length:
+synthetic attribute names of uniform length (which are 5 bytes shorter than the
+real attribute name used in the fixed-overhead table above, so row 1's overhead
+is 204 B / 270 B rather than 209 B / 275 B while preserving the same 66 B
+delta):
 
 | attributes | nanoTDF policy (JSON) | Binary TDF v1 policy (CBOR) | nanoTDF object | Binary TDF v1 object | difference |
 |---:|---:|---:|---:|---:|---:|
@@ -2268,13 +2272,13 @@ the object grew by about one byte per character of the key-service URL, which is
 the measurement behind v13's reference locators (2.5).
 
 **How these relate to v13's own figures.** They are not directly comparable, and
-the specification says so. v13's figures (2.7) are derived from its layout for a
-different pinned input — a different locator spelling, an 8-byte key identifier,
-a 16-byte binding, a policy that carries its rule — and are not yet pinned by
-vectors, whereas the figures above are measurements of emitted bytes under the
-conditions listed. What can be said is structural: v13 keeps the 33-byte key
-encoding, the CBOR policy's growth rate, and the 18-byte frame, which are the
-three properties these measurements identified as deciding size.
+the specification says so. v13's figures (2.7) are pinned by conformance vectors
+in `vectors/` for a different pinned input — a different locator spelling, an
+8-byte key identifier, a 16-byte binding, a policy that carries its rule —
+whereas the figures above are measurements of emitted bytes under the conditions
+listed. What can be said is structural: v13 keeps the 33-byte key encoding, the
+CBOR policy's growth rate, and the 18-byte frame, which are the three properties
+these measurements identified as deciding size.
 
 ### 6.4 Why a new format rather than a new version of either
 

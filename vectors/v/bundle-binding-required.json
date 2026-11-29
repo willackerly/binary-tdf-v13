@@ -1,0 +1,24 @@
+{
+  "schema": "btdf-vector/1",
+  "id": "bundle-binding-required",
+  "kind": "reject",
+  "description": "A bundle (profile 0x40) with a tampered dictionary fails LoadBundle at stage binding with ErrPolicyBindingMismatch before decrypting or trusting any dictionary entry (OF-37, CONF-23).",
+  "classes": [
+    "bundle-r",
+    "bundle-w"
+  ],
+  "covers": [
+    "OF-37",
+    "CONF-23"
+  ],
+  "input": {
+    "bundle_hex": "4c314d0840201b6b61732e6578616d706c652e636f6d2f6b61732f7631332f7277700011223344556677110031a10181a2016d646566656e73652e6c6f63616c0281a3016e636c617373696669636174696f6e02816673656372657403015100682c5928f3be9b11c368259287c2afea31543950a8343fdca20ab1420326cc0972de239ffc50bbddd9aa88e06257e9b4ee3b4830ff7b94b25ef60da50c73d7ef1121ccba9f858c896c117e07211a51b733961e49921b2c23d937c63595da9af9e35090065cf070957d2094be743c47e9424d85e2dbd414fa0d02db2f98120b5e19602c08a30b0a6e3ea84bd61de06136e2d115b7c8d61d4b2e9a",
+    "bundle_recipient_private_hex": "c9afa9d845ba75166b5c215767b1d6934e50c3db36e89b127b8a622b120f6721",
+    "load_bundle_only": true
+  },
+  "expect": {
+    "error": "ErrPolicyBindingMismatch",
+    "stage": "binding"
+  },
+  "notes": "Mutation: 1 bit flipped in the sealed metadata dictionary body; zero AEAD open attempts on CONF-23 re-run."
+}

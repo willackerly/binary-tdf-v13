@@ -1,0 +1,23 @@
+{
+  "schema": "btdf-vector/1",
+  "id": "untrusted-ingest-requires-signature",
+  "kind": "reject",
+  "description": "An unsigned object presented to an untrusted-ingest path (RequireWriterSignature=true) fails closed at parse with ErrWriterSignatureRequired before touching key material (OF-29).",
+  "classes": [
+    "core-r",
+    "core-w"
+  ],
+  "covers": [
+    "OF-29"
+  ],
+  "input": {
+    "object_hex": "4c314d0010201b6b61732e6578616d706c652e636f6d2f6b61732f7631332f7277700011223344556677110031a10181a2016d646566656e73652e6c6f63616c0281a3016e636c617373696669636174696f6e0281667365637265740301a28fa5fc260fcc20b04380c45f9f7f7602db2f98120b5e19602c08a30b0a6e3ea84bd61de06136e2d115b7c8d61d4b2e9a00001b373ee147ca984d33563912adda5b16d6d8bcaa92af732f7f2a706a",
+    "recipient_private_hex": "c9afa9d845ba75166b5c215767b1d6934e50c3db36e89b127b8a622b120f6721",
+    "require_writer_signature": true
+  },
+  "expect": {
+    "error": "ErrWriterSignatureRequired",
+    "stage": "parse"
+  },
+  "notes": "Stops the INSERT-passthrough attack on untrusted ingest paths."
+}

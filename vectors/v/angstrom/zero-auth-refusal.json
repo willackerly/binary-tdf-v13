@@ -1,0 +1,76 @@
+{
+  "schema": "btdf-vector/1",
+  "id": "angstrom/zero-auth-refusal",
+  "kind": "reject",
+  "description": "Zero-auth sealer construction fails with ErrZeroAuthRefused when attestation is absent or empty, container binding is absent, or allocator is non-durable; presenting a bare atom without a container context fails with ErrAtomContainerMissing.",
+  "classes": [
+    "angstrom-r",
+    "angstrom-w"
+  ],
+  "covers": [
+    "ANG-28"
+  ],
+  "input": {
+    "angstrom_action": "seal_zero_auth",
+    "policy_binding_hex": "abababababababababababababababab",
+    "durable_allocator": true,
+    "cases": [
+      {
+        "name": "attestation-empty-sdk-default",
+        "input": {
+          "angstrom_action": "seal_zero_auth",
+          "policy_binding_hex": "abababababababababababababababab",
+          "durable_allocator": true,
+          "with_attestation": true
+        },
+        "expect_error": "ErrZeroAuthRefused",
+        "expect_stage": "parse"
+      },
+      {
+        "name": "container-binding-absent",
+        "input": {
+          "angstrom_action": "seal_zero_auth",
+          "durable_allocator": true,
+          "with_attestation": true,
+          "attestation_mechanism": "parquet-v2"
+        },
+        "expect_error": "ErrZeroAuthRefused",
+        "expect_stage": "parse"
+      },
+      {
+        "name": "non-durable-reissuable-allocator",
+        "input": {
+          "angstrom_action": "seal_zero_auth",
+          "policy_binding_hex": "abababababababababababababababab",
+          "with_attestation": true,
+          "attestation_mechanism": "parquet-v2"
+        },
+        "expect_error": "ErrZeroAuthRefused",
+        "expect_stage": "parse"
+      },
+      {
+        "name": "bare-atom-without-container-context",
+        "input": {
+          "angstrom_action": "open_bare_atom"
+        },
+        "expect_error": "ErrAtomContainerMissing",
+        "expect_stage": "parse"
+      },
+      {
+        "name": "all-writer-preconditions-satisfied-succeeds",
+        "input": {
+          "angstrom_action": "seal_zero_auth",
+          "policy_binding_hex": "abababababababababababababababab",
+          "durable_allocator": true,
+          "with_attestation": true,
+          "attestation_mechanism": "parquet-v2"
+        }
+      }
+    ]
+  },
+  "expect": {
+    "error": "ErrZeroAuthRefused",
+    "stage": "parse"
+  },
+  "notes": "Test-only key material (CONF-39). Pins ANG-28 writer-verifiable preconditions 2, 3, 5, 6 and ANG-1 / OF-8 ErrAtomContainerMissing."
+}

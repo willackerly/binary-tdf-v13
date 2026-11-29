@@ -1,0 +1,261 @@
+{
+  "schema": "btdf-vector/1",
+  "id": "nano-amortization-pinned",
+  "kind": "seal",
+  "description": "Pins nano collection header (93 B PEP / 159 B inline-sealed) and per-frame overhead (N1 18 B, N2 23 B, N3 27 B, N4 32 B) reproducing §9.4.3's 82,093 B worked example (93 + 1000*(18+64)).",
+  "classes": [
+    "nano-r",
+    "nano-w"
+  ],
+  "covers": [
+    "appendix-b:nano-amortization-pinned"
+  ],
+  "entropy": [
+    {
+      "name": "hpke-ephemeral-scalar",
+      "hex": "4f3c5f2b8a1e0d9c7b6a5948372615043e2d1c0b9a8877665544332211009988"
+    }
+  ],
+  "input": {
+    "mode": "nano",
+    "recipe": {
+      "profile": 32,
+      "recipient_public_hex": "0460fed4ba255a9d31c961eb74c6356d68c049b8923b61fa6ce669622e60f29fb67903fe1008b8bc99a41ae9e95628bc64f2f1b20c2d7e9f5177a3c294d4462299",
+      "recipient_private_hex": "c9afa9d845ba75166b5c215767b1d6934e50c3db36e89b127b8a622b120f6721",
+      "locator": {
+        "scheme": "reference",
+        "key_id_class": 0,
+        "body_hex": "0102"
+      },
+      "policy": {
+        "namespaces": null
+      },
+      "policy_disposition": "reference",
+      "policy_reference_hex": "dc78c3e204a9414d3b14aa81f31a9b7a3a12395afc1bc94264ccec83afb3b30d",
+      "bundle_hex": "4c314d2840201b6b61732e6578616d706c652e636f6d2f6b61732f7631332f7277700011223344556677110031a10181a2016d646566656e73652e6c6f63616c0281a3016e636c617373696669636174696f6e0281667365637265740301410089a201a1420102a301182002581b6b61732e6578616d706c652e636f6d2f6b61732f7631332f7277700348001122334455667702a15820dc78c3e204a9414d3b14aa81f31a9b7a3a12395afc1bc94264ccec83afb3b30d5831a10181a2016d646566656e73652e6c6f63616c0281a3016e636c617373696669636174696f6e0281667365637265740301cc189a294887bc2ff48828969db20bc70261de344041cea042258a328e5d005b7b9fa5b665fbbf8432022fc2eeb88d77f90103480011fd860eae308cc4291ee974eaa40ded6e99e1a51cca5d1e694fdb855afb14fb7011a513f1f20e8e7cc167e27f3d5fcb31aaa50760cec374c4d40139312f4cf6daf5f89c63bbe858c85d1482b616b0e3be907687ab23110e21e673988e0d",
+      "bundle_recipient_private_hex": "c9afa9d845ba75166b5c215767b1d6934e50c3db36e89b127b8a622b120f6721",
+      "out_of_band_signers_hex": [
+        "03480011fd860eae308cc4291ee974eaa40ded6e99e1a51cca5d1e694fdb855afb"
+      ]
+    },
+    "plaintext_hex": "42424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242",
+    "cases": [
+      {
+        "name": "n1-inline-sealed-header-plus-64b-frame",
+        "mode": "nano",
+        "recipe": {
+          "profile": 32,
+          "recipient_public_hex": "0460fed4ba255a9d31c961eb74c6356d68c049b8923b61fa6ce669622e60f29fb67903fe1008b8bc99a41ae9e95628bc64f2f1b20c2d7e9f5177a3c294d4462299",
+          "recipient_private_hex": "c9afa9d845ba75166b5c215767b1d6934e50c3db36e89b127b8a622b120f6721",
+          "locator": {
+            "scheme": "https",
+            "key_id_class": 2,
+            "body_hex": "6b61732e6578616d706c652e636f6d2f6b61732f7631332f727770",
+            "key_id_hex": "0011223344556677"
+          },
+          "policy": {
+            "namespaces": [
+              {
+                "authority": "defense.local",
+                "attributes": [
+                  {
+                    "name": "classification",
+                    "values": [
+                      "secret"
+                    ],
+                    "rule": 1
+                  }
+                ]
+              }
+            ]
+          },
+          "policy_disposition": "sealed"
+        },
+        "plaintext_hex": "42424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242",
+        "expected_framing_overhead": 18
+      },
+      {
+        "name": "n2-64b-frame",
+        "mode": "nano",
+        "recipe": {
+          "profile": 33,
+          "recipient_public_hex": "0460fed4ba255a9d31c961eb74c6356d68c049b8923b61fa6ce669622e60f29fb67903fe1008b8bc99a41ae9e95628bc64f2f1b20c2d7e9f5177a3c294d4462299",
+          "recipient_private_hex": "c9afa9d845ba75166b5c215767b1d6934e50c3db36e89b127b8a622b120f6721",
+          "locator": {
+            "scheme": "https",
+            "key_id_class": 2,
+            "body_hex": "6b61732e6578616d706c652e636f6d2f6b61732f7631332f727770",
+            "key_id_hex": "0011223344556677"
+          },
+          "policy": {
+            "namespaces": [
+              {
+                "authority": "defense.local",
+                "attributes": [
+                  {
+                    "name": "classification",
+                    "values": [
+                      "secret"
+                    ],
+                    "rule": 1
+                  }
+                ]
+              }
+            ]
+          },
+          "policy_disposition": "plaintext",
+          "frame_only_sizes": true
+        },
+        "plaintext_hex": "42424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242",
+        "expected_overhead": 23
+      },
+      {
+        "name": "n3-64b-frame",
+        "mode": "nano",
+        "recipe": {
+          "profile": 34,
+          "recipient_public_hex": "0460fed4ba255a9d31c961eb74c6356d68c049b8923b61fa6ce669622e60f29fb67903fe1008b8bc99a41ae9e95628bc64f2f1b20c2d7e9f5177a3c294d4462299",
+          "recipient_private_hex": "c9afa9d845ba75166b5c215767b1d6934e50c3db36e89b127b8a622b120f6721",
+          "locator": {
+            "scheme": "https",
+            "key_id_class": 2,
+            "body_hex": "6b61732e6578616d706c652e636f6d2f6b61732f7631332f727770",
+            "key_id_hex": "0011223344556677"
+          },
+          "policy": {
+            "namespaces": [
+              {
+                "authority": "defense.local",
+                "attributes": [
+                  {
+                    "name": "classification",
+                    "values": [
+                      "secret"
+                    ],
+                    "rule": 1
+                  }
+                ]
+              }
+            ]
+          },
+          "policy_disposition": "plaintext",
+          "frame_only_sizes": true
+        },
+        "plaintext_hex": "42424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242",
+        "expected_overhead": 27
+      },
+      {
+        "name": "n4-64b-frame",
+        "mode": "nano",
+        "recipe": {
+          "profile": 35,
+          "recipient_public_hex": "0460fed4ba255a9d31c961eb74c6356d68c049b8923b61fa6ce669622e60f29fb67903fe1008b8bc99a41ae9e95628bc64f2f1b20c2d7e9f5177a3c294d4462299",
+          "recipient_private_hex": "c9afa9d845ba75166b5c215767b1d6934e50c3db36e89b127b8a622b120f6721",
+          "locator": {
+            "scheme": "https",
+            "key_id_class": 2,
+            "body_hex": "6b61732e6578616d706c652e636f6d2f6b61732f7631332f727770",
+            "key_id_hex": "0011223344556677"
+          },
+          "policy": {
+            "namespaces": [
+              {
+                "authority": "defense.local",
+                "attributes": [
+                  {
+                    "name": "classification",
+                    "values": [
+                      "secret"
+                    ],
+                    "rule": 1
+                  }
+                ]
+              }
+            ]
+          },
+          "policy_disposition": "plaintext",
+          "frame_only_sizes": true
+        },
+        "plaintext_hex": "42424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242",
+        "expected_overhead": 32
+      }
+    ]
+  },
+  "expect": {
+    "header_hex": "4c314d002001020102310020dc78c3e204a9414d3b14aa81f31a9b7a3a12395afc1bc94264ccec83afb3b30d73319da3778367b5cd917530f8de0fc902db2f98120b5e19602c08a30b0a6e3ea84bd61de06136e2d115b7c8d61d4b2e9a",
+    "frames_hex": [
+      "00004f00000176cf163401851be0735c9199cd13c22fc74e4f8fb35e222eac599c3315bedea10f80750d8a7e5e935a3646777c028b257b40e778e96f5dcab7b4c671b1c6ad00c59b934fa4c747dd28c73980"
+    ],
+    "sizes": {
+      "header": 93,
+      "overhead": 111,
+      "total": 175
+    },
+    "info_hex": "4254444676313300100001ffff",
+    "binding_input_hex": "4c314d002001020102310020dc78c3e204a9414d3b14aa81f31a9b7a3a12395afc1bc94264ccec83afb3b30d",
+    "binding_hex": "73319da3778367b5cd917530f8de0fc9",
+    "cases": [
+      {
+        "name": "n1-inline-sealed-header-plus-64b-frame",
+        "header_hex": "4c314d0020201b6b61732e6578616d706c652e636f6d2f6b61732f7631332f72777000112233445566772100410aa4266afb5121e7afc2e75382149cc4bd72ef72ef7f2090155f4466f38f24d9e977b7e9b4537a9b5b3a9797a49e6ae75c5e99d187f6bbb09b2fd94883a035b9ccb5335b9478ba81ea9c2f02c74b201e1402db2f98120b5e19602c08a30b0a6e3ea84bd61de06136e2d115b7c8d61d4b2e9a",
+        "frames_hex": [
+          "00004f00000176cf163401851be0735c9199cd13c22fc74e4f8fb35e222eac599c3315bedea10f80750d8a7e5e935a3646777c028b257b40e778e96f5dcab7b4c671b1c6ad00c59b934fa4c747dd28c73980"
+        ],
+        "sizes": {
+          "header": 159,
+          "overhead": 177,
+          "total": 241
+        },
+        "info_hex": "4254444676313300100001ffff",
+        "binding_input_hex": "4c314d0020201b6b61732e6578616d706c652e636f6d2f6b61732f7631332f72777000112233445566772100410aa4266afb5121e7afc2e75382149cc4bd72ef72ef7f2090155f4466f38f24d9e977b7e9b4537a9b5b3a9797a49e6ae75c5e99d187f6bbb09b2fd94883a035b9cc",
+        "binding_hex": "b5335b9478ba81ea9c2f02c74b201e14"
+      },
+      {
+        "name": "n2-64b-frame",
+        "header_hex": "4c314d0021201b6b61732e6578616d706c652e636f6d2f6b61732f7631332f7277700011223344556677110031a10181a2016d646566656e73652e6c6f63616c0281a3016e636c617373696669636174696f6e02816673656372657403013c5474af2c20fc7aa118db1506fe656e02db2f98120b5e19602c08a30b0a6e3ea84bd61de06136e2d115b7c8d61d4b2e9a",
+        "frames_hex": [
+          "000000000000004f00000176cf163401851be0735c9199cd13c22fc74e4f8fb35e222eac599c3315bedea10f80750d8a7e5e935a3646777c028b257b40e778e96f5dcab7b4c671b1c6ad00c59b934fa4c747dd28c73980"
+        ],
+        "sizes": {
+          "header": 0,
+          "overhead": 23,
+          "total": 87
+        },
+        "info_hex": "4254444676313300100001ffff",
+        "binding_input_hex": "4c314d0021201b6b61732e6578616d706c652e636f6d2f6b61732f7631332f7277700011223344556677110031a10181a2016d646566656e73652e6c6f63616c0281a3016e636c617373696669636174696f6e0281667365637265740301",
+        "binding_hex": "3c5474af2c20fc7aa118db1506fe656e"
+      },
+      {
+        "name": "n3-64b-frame",
+        "header_hex": "4c314d0022201b6b61732e6578616d706c652e636f6d2f6b61732f7631332f7277700011223344556677110031a10181a2016d646566656e73652e6c6f63616c0281a3016e636c617373696669636174696f6e0281667365637265740301a5d523f5dfc0eb1e111af94d0ccbf1fb02db2f98120b5e19602c08a30b0a6e3ea84bd61de06136e2d115b7c8d61d4b2e9a",
+        "frames_hex": [
+          "000058000000000000000176cf163401851be0735c9199cd13c22fc74e4f8fb35e222eac599c3315bedea10f80750d8a7e5e935a3646777c028b257b40e778e96f5dcab7b4c671b1c6ad00c59b934fa4c747dd28c73980d0419214"
+        ],
+        "sizes": {
+          "header": 0,
+          "overhead": 27,
+          "total": 91
+        },
+        "info_hex": "4254444676313300100001ffff",
+        "binding_input_hex": "4c314d0022201b6b61732e6578616d706c652e636f6d2f6b61732f7631332f7277700011223344556677110031a10181a2016d646566656e73652e6c6f63616c0281a3016e636c617373696669636174696f6e0281667365637265740301",
+        "binding_hex": "a5d523f5dfc0eb1e111af94d0ccbf1fb"
+      },
+      {
+        "name": "n4-64b-frame",
+        "header_hex": "4c314d0023201b6b61732e6578616d706c652e636f6d2f6b61732f7631332f7277700011223344556677110031a10181a2016d646566656e73652e6c6f63616c0281a3016e636c617373696669636174696f6e0281667365637265740301cf7d28d00e529373633f833c18f7287e02db2f98120b5e19602c08a30b0a6e3ea84bd61de06136e2d115b7c8d61d4b2e9a",
+        "frames_hex": [
+          "0000000000000058000000000000000176cf163401851be0735c9199cd13c22fc74e4f8fb35e222eac599c3315bedea10f80750d8a7e5e935a3646777c028b257b40e778e96f5dcab7b4c671b1c6ad00c59b934fa4c747dd28c73980d0419214"
+        ],
+        "sizes": {
+          "header": 0,
+          "overhead": 32,
+          "total": 96
+        },
+        "info_hex": "4254444676313300100001ffff",
+        "binding_input_hex": "4c314d0023201b6b61732e6578616d706c652e636f6d2f6b61732f7631332f7277700011223344556677110031a10181a2016d646566656e73652e6c6f63616c0281a3016e636c617373696669636174696f6e0281667365637265740301",
+        "binding_hex": "cf7d28d00e529373633f833c18f7287e"
+      }
+    ]
+  },
+  "notes": "Test-only key material (CONF-39). Derived from measured wire sizes: 93 + 1000*(18+64) = 82,093 B vs 1000*(93+15+64) = 172,000 B (saving 89,907 B); inline-sealed shape 159 + 82,000 = 82,159 B."
+}

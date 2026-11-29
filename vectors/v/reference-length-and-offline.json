@@ -1,0 +1,44 @@
+{
+  "schema": "btdf-vector/1",
+  "id": "reference-length-and-offline",
+  "kind": "reject",
+  "description": "A 0x31 policy reference body whose length is not 32 fails at parse with ErrPolicyMalformed; an unresolvable 32-byte reference fails offline with ErrPolicyReferenceUnresolvable and zero network calls (PB-16, OF-20).",
+  "classes": [
+    "core-r",
+    "core-w"
+  ],
+  "covers": [
+    "PB-16",
+    "OF-20",
+    "OF-40"
+  ],
+  "input": {
+    "object_hex": "4c314d0010201b6b61732e6578616d706c652e636f6d2f6b61732f7631332f727770001122334455667731001f000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000002db2f98120b5e19602c08a30b0a6e3ea84bd61de06136e2d115b7c8d61d4b2e9a0000133035f403c1934612c46b6f2d860f935eff2dd9",
+    "recipient_private_hex": "c9afa9d845ba75166b5c215767b1d6934e50c3db36e89b127b8a622b120f6721",
+    "cases": [
+      {
+        "name": "unresolvable-reference-inspect-offline",
+        "input": {
+          "object_hex": "4c314d0010201b6b61732e6578616d706c652e636f6d2f6b61732f7631332f7277700011223344556677310020dc78c3e204a9414d3b14aa81f31a9b7a3a12395afc1bc94264ccec83afb3b30da51028dc74e3f1138d009d5b1e90885502db2f98120b5e19602c08a30b0a6e3ea84bd61de06136e2d115b7c8d61d4b2e9a0000173035f403c2904e3b123e19eb712d8511c03adf24a2c6ae",
+          "inspect_only": true
+        },
+        "expect_error": "ErrPolicyReferenceUnresolvable",
+        "expect_stage": "parse"
+      },
+      {
+        "name": "unresolvable-reference-open-offline",
+        "input": {
+          "object_hex": "4c314d0010201b6b61732e6578616d706c652e636f6d2f6b61732f7631332f7277700011223344556677310020dc78c3e204a9414d3b14aa81f31a9b7a3a12395afc1bc94264ccec83afb3b30da51028dc74e3f1138d009d5b1e90885502db2f98120b5e19602c08a30b0a6e3ea84bd61de06136e2d115b7c8d61d4b2e9a0000173035f403c2904e3b123e19eb712d8511c03adf24a2c6ae",
+          "recipient_private_hex": "c9afa9d845ba75166b5c215767b1d6934e50c3db36e89b127b8a622b120f6721"
+        },
+        "expect_error": "ErrPolicyReferenceUnresolvable",
+        "expect_stage": "decrypt"
+      }
+    ]
+  },
+  "expect": {
+    "error": "ErrPolicyMalformed",
+    "stage": "parse"
+  },
+  "notes": "Primary checks 31-byte reference body; companions check unresolvable reference on both keyless Inspect and full Open."
+}

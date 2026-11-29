@@ -1,0 +1,82 @@
+{
+  "schema": "btdf-vector/1",
+  "id": "reject-enc-invalid",
+  "kind": "reject",
+  "description": "All eight degenerate Suite 0 wire enc forms (65-byte 0x04, 32-byte, 34-byte, prefix 0x00, prefix 0x06, X=p, X=p+1, off-curve X=1) are rejected before touching any recipient private key (KS-5, KS-11, KS-12).",
+  "classes": [
+    "core-r",
+    "core-w"
+  ],
+  "covers": [
+    "KS-5",
+    "KS-11",
+    "KS-12",
+    "OF-27"
+  ],
+  "input": {
+    "enc_hex": "0460fed4ba255a9d31c961eb74c6356d68c049b8923b61fa6ce669622e60f29fb67903fe1008b8bc99a41ae9e95628bc64f2f1b20c2d7e9f5177a3c294d4462299",
+    "cases": [
+      {
+        "name": "len-32",
+        "input": {
+          "enc_hex": "0360fed4ba255a9d31c961eb74c6356d68c049b8923b61fa6ce669622e60f29f"
+        },
+        "expect_error": "ErrTruncated",
+        "expect_stage": "parse"
+      },
+      {
+        "name": "len-34",
+        "input": {
+          "enc_hex": "0360fed4ba255a9d31c961eb74c6356d68c049b8923b61fa6ce669622e60f29fb600"
+        },
+        "expect_error": "ErrTruncated",
+        "expect_stage": "parse"
+      },
+      {
+        "name": "prefix-0x00",
+        "input": {
+          "enc_hex": "0060fed4ba255a9d31c961eb74c6356d68c049b8923b61fa6ce669622e60f29fb6"
+        },
+        "expect_error": "ErrIntegrity",
+        "expect_stage": "parse"
+      },
+      {
+        "name": "prefix-0x06",
+        "input": {
+          "enc_hex": "0660fed4ba255a9d31c961eb74c6356d68c049b8923b61fa6ce669622e60f29fb6"
+        },
+        "expect_error": "ErrIntegrity",
+        "expect_stage": "parse"
+      },
+      {
+        "name": "x-equals-p",
+        "input": {
+          "enc_hex": "02ffffffff00000001000000000000000000000000ffffffffffffffffffffffff"
+        },
+        "expect_error": "ErrIntegrity",
+        "expect_stage": "parse"
+      },
+      {
+        "name": "x-equals-p-plus-1",
+        "input": {
+          "enc_hex": "02ffffffff00000001000000000000000000000001000000000000000000000000"
+        },
+        "expect_error": "ErrIntegrity",
+        "expect_stage": "parse"
+      },
+      {
+        "name": "off-curve-x-1",
+        "input": {
+          "enc_hex": "030000000000000000000000000000000000000000000000000000000000000001"
+        },
+        "expect_error": "ErrIntegrity",
+        "expect_stage": "parse"
+      }
+    ]
+  },
+  "expect": {
+    "error": "ErrTruncated",
+    "stage": "parse"
+  },
+  "notes": "All eight KS-11/KS-12 cases verified keyless at stage parse."
+}

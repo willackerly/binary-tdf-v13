@@ -1,0 +1,35 @@
+{
+  "schema": "btdf-vector/1",
+  "id": "nano-per-frame-work-budget",
+  "kind": "behavioural",
+  "description": "Steady-state per-frame seal and open perform zero asymmetric ops, zero KDF calls, zero key-service calls, zero CBOR decodes, zero network calls, zero durable writes, and exactly 1 AEAD op per non-final frame (CONF-44).",
+  "classes": [
+    "nano-r",
+    "nano-w"
+  ],
+  "covers": [
+    "CONF-44"
+  ],
+  "input": {
+    "scenario": "nano-per-frame-work-budget"
+  },
+  "expect": {
+    "scenario": "nano-per-frame-work-budget",
+    "events": [
+      "setup_complete_reset_counters",
+      "seal_nonfinal_frame",
+      "open_nonfinal_frame"
+    ],
+    "counters": {
+      "asymmetric_ops": 0,
+      "key_service_calls": 0,
+      "kdf_calls": 0,
+      "aead_ops": 2,
+      "aead_open_attempts": 1,
+      "cbor_decodes": 0,
+      "network_calls": 0,
+      "durable_writes": 0
+    }
+  },
+  "notes": "Pins CONF-44 / SN-39 via instrumented counters reset after collection header setup."
+}
