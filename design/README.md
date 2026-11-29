@@ -8,6 +8,7 @@ differs.
 
 | path | what it is |
 |---|---|
+| [`USAGE-GUIDE.md`](USAGE-GUIDE.md) | Profile-selection doctrine (`A56` — least-restrictive first), exact wire caps & limitations across Standard, Nano, and Angstrom, operational gotchas (`ANG-24`, `ANG-26a`, `ANG-5d`, `SN-13`/`SN-23`, `PB-20`, `OF-30`), and the stateless vs. stateful writer boundary. |
 | [`DESIGN-RATIONALE.md`](DESIGN-RATIONALE.md) | The reasoning behind v13's design choices: what each choice is, the property it secures or the class of failure it rules out, the public standard it rests on, and where it is normative. Also covers size and efficiency trade-offs, extensibility, cross-platform interoperability, what was deliberately left out, how v13 relates to the earlier nanoTDF and Binary TDF v1 formats (what it keeps, where it differs, and measured sizes), and alternatives considered and not taken. |
 | [`README-INVENTORY.md`](README-INVENTORY.md) | Working draft. An inventory of the concepts, size and capacity tables, and figures a new reader needs, gathered ahead of a restructure of the top-level README. Includes one open design question on angstrom-64. |
 | [`spikes/hpke-keywrap/`](spikes/hpke-keywrap/) | Runnable check of the HPKE export-only key agreement: the encapsulated key compresses from 65 to 33 bytes and back exactly, sender and recipient derive identical subkeys, and separately labelled subkeys are distinct. Cited by SPEC-v13.md §3. |

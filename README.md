@@ -72,6 +72,15 @@ Every angstrom container fixes one tag length across all its atoms — never per
 
 *Need text formats (JSON, XML, CoT)?* String shapes encode the identifier as minimal-length base64-int plus unpadded base64 ciphertext+tag (e.g., `t:B:<19 chars>` = `23 B` for a 10-byte `angstrom-32` value; `14 B+` stays inside `2×`). *Need > 4 billion atoms?* Wide shapes use an 8-byte `KID ‖ IV` identifier (`+4 B`). See [narrow/wide splits](design/figures/fig3-narrow-wide-ids.svg), [identifier-to-nonce](design/figures/fig4-id-to-nonce.svg), and [text-form layout](design/figures/fig5-text-form.svg).
 
+### Choosing the Least Restrictive Profile (`A56`)
+
+**Default rule: choose the least restrictive mode and profile whose byte overhead fits your budget** — so growing payloads, longer streams, or larger tables never force a painful format migration later:
+
+- **Standalone objects & stateless clients (e.g., browser tabs):** Start at **Standard `S2`** (`0x11`, 24 B framing, 16 B tag, 8 B length) if payloads could ever exceed 16 MiB, or **`S1`** (`0x10`, 15 B framing, 12 B tag, ≤ 16 MiB). Both are stateless (fresh ephemeral HPKE key per object); stateful Nano and Angstrom writers belong server-side with durable reserve-ahead counters (`§7.5`, `ANG-17`).
+- **Streams under one policy:** Start at **Nano `N3`** (`0x22`, 27 B/frame, 16 B tag, `4.29B` frames) — or **`N4`** (`0x23`, 32 B/frame) for >16 MiB frames. Step down to **`N1`** (`0x20`, 18 B/frame, `16,777,215` frame cap `SN-13`) only when saving 9 B/frame genuinely matters.
+- **Sub-object cells (Parquet, JSON, XML, CoT):** Start at **`angstrom-96`** (`TAG_PROFILE = 3`, 12 B tag: 16 B narrow / 20 B wide binary) — zero `ANG-27` failure-counting mediator, full `65,536 B` atom cap, no `ANG-5d` 65,536-atom per-class cap, and universal 96-bit GCM support. Step down to **`angstrom-64`** (8 B tag, `32,768 B` cap `ANG-26`, `65,536` atoms/class `ANG-5d`, `ANG-27` mediator) or **`angstrom-32`** (4 B tag, `32 B` cap, per-atom keys only `ANG-5b`) only when 4–8 fewer bytes per cell is strictly required.
+- **Complete caps & operational gotchas** (`ANG-24` no-AAD field swaps, `ANG-26a` 4-byte floor, `ANG-5d`/`ANG-15` class caps, `SN-23` termination, `PB-20` lowercase policy charset, `OF-30` unauthenticated inspection): [**`design/USAGE-GUIDE.md`**](design/USAGE-GUIDE.md).
+
 ---
 
 ## One Header, Every Mode
@@ -115,6 +124,7 @@ Every v13 object begins with the exact same 5-byte fixed preamble (`"L1M"` + bin
 | [`SPEC-v13.md`](SPEC-v13.md) | The normative wire specification (§1–§10 implementable today) |
 | [`DECISIONS.md`](DECISIONS.md) | Ratified decisions that **bind** the specification |
 | [`vectors/`](vectors/) | Language-independent conformance suite (`FORMAT.md`, `MANIFEST.json`, `v/`) |
+| [`design/USAGE-GUIDE.md`](design/USAGE-GUIDE.md) | *(Non-normative)* Least-restrictive profile selection (`A56`), exact wire caps, and operational gotchas |
 | [`design/`](design/) | Non-normative design rationale, concept inventory, SVG figures, and spikes |
 
 **Authority order:** **`DECISIONS.md` wins** over stale prose in `SPEC-v13.md`. **The conformance vectors win over both** — any byte disagreement between prose and a vector is a specification defect (`SPEC-v13` §12.1).
