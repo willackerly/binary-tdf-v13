@@ -25,6 +25,12 @@ CONF-45 … CONF-49.
 so that the 2³² budget of ANG-5c and ANG-27b is the row of SP 800-38D Appendix C
 Table 2 that actually applies. No wire byte changes. Recorded at §16.53.1.
 
+**Correction, 2026-11-27.** ANG-5d caps each angstrom-64 class key under
+`KEY_MODE = 1` at 65,536 (2¹⁶) atoms (`counter < 2¹⁶` narrow; `1 ≤ IV ≤ 65536`
+wide), refusing at seal and rejecting at open with `ErrAtomSpaceExhausted`. No
+wire byte changes; ANG-5c's 2³² invocation bound remains in force. Recorded at
+§16.53.2.
+
 ---
 
 ## 0. Front matter
@@ -1565,8 +1571,8 @@ OF-19b (§2.6.3) before sealing a key-access section.**
 exactly one encryption, so any fixed value satisfies KS-23; that invariant, not
 the nonce value, is what makes a fixed nonce safe. The domain byte is redundant
 given per-section keys and is retained anyway because separation across keys does
-not help *within* a key, and the rule the predecessor lost when the reserved-IV-0
-hole was deleted is exactly this one. Zero wire cost.
+not help *within* a key, and explicit per-domain nonce separation prevents the
+nonce-reuse / zero-IV weakness seen in prior stream formats. Zero wire cost.
 
 **The AAD is the 3 framing bytes**, which makes the sealed body
 non-transplantable to a different disposition or a different length. The binding
@@ -2626,10 +2632,10 @@ not from §8.3.
 
 **The domain octet is `0x00` for every payload frame and therefore carries no
 information.** It is retained anyway. Section keys are already separated by §4.4,
-so the octet is belt to that braces — but the rule it enforces is the one the
-predecessor lost when the reserved-IV-0 hole was deleted, and losing a rule
-because its symptom was removed is how the defect happened. Keep both. Zero wire
-cost.
+so the octet is belt to that braces — enforcing explicit nonce-domain separation
+directly rather than relying on an implicit zero-IV reservation, which prevents
+the nonce-reuse / zero-IV weakness seen in prior stream formats. Keep both. Zero
+wire cost.
 
 #### 7.3.2 `base_nonce` is not adopted
 
@@ -2643,8 +2649,8 @@ drafts left open.
 > seal with counter 0. A reader MUST reject a frame whose counter is 0 with
 > `ErrInvalidFrameCounter`, before any AEAD operation.
 
-**Why 0 is refused — and it is not the reason the predecessor gave.** The old
-rule reserved IV 0 because an all-zero payload IV reproduced the all-zero nonce
+**Why 0 is refused — and it is not the reason prior stream formats gave.** Earlier
+designs reserved IV 0 because an all-zero payload IV reproduced the all-zero nonce
 used to seal the policy section under a shared key. *That hazard no longer
 exists*: §4.4 gives each section its own labelled subkey and its own domain byte,
 so counter 0 collides with nothing. **Do not restate the old rationale; it is
@@ -3089,6 +3095,24 @@ Validated as a single bit pattern.
 > (SP 800-38D Appendix C Table 2, the 2¹⁵-byte row, which ANG-26's angstrom-64
 > ceiling satisfies [S]) and MUST rotate the container on reaching it.
 >
+> **ANG-5d.** Under `KEY_MODE = 1` with `TAG_PROFILE = 2` (angstrom-64), **one
+> class key MUST cover at most 65,536 (2¹⁶) atoms.** In the narrow encodings
+> (`ENCODING ∈ {0, 2}`), where counters start at 0, the counter field MUST
+> satisfy `counter < 2¹⁶` (`0 ≤ counter ≤ 65535`; `ALLOC_MASK ∈ {0, 1}` satisfy
+> this by construction, while `ALLOC_MASK = 2` stays registered and requires an
+> explicit check). In the wide encodings (`ENCODING ∈ {1, 3}`), where `IV`
+> starts at 1 (ANG-15), `IV` MUST satisfy `1 ≤ IV ≤ 65536` (`IV − 1 < 2¹⁶`). A
+> writer MUST refuse at seal, and a reader MUST reject at open before key
+> derivation, any atom exceeding this cap with `ErrAtomSpaceExhausted`.
+>
+> ANG-5c's 2³² decryption-invocation bound per class key remains in force and
+> counts ordinary reads as well as failures. Without a per-class atom cap, a
+> 500 M-atom column or a full wide class exhausts 2³² invocations in 1–8 read
+> passes. Capping each angstrom-64 class key at 65,536 atoms yields 65,536 full
+> read passes per class key at a cost of one HKDF-Expand per 65,536 atoms and
+> zero wire bytes. Angstrom-96 and zero-auth carry no SP 800-38D Appendix C
+> invocation budget and are not capped by this requirement.
+>
 > **ANG-3.** Any profile word outside the registered patterns MUST be rejected
 > **before any key material is touched**, with the token OF-40 selects.
 > `ErrUnregisteredAtomProfile` is the residual token for a word whose individual
@@ -3423,8 +3447,11 @@ the counter, which is why `ALLOC_MASK` must be `3` there.
 > **ANG-18.** The atom identifier space is scoped to exactly one
 > `(DEK, container)` pair. A DEK MUST NOT be reused across containers.
 >
-> **ANG-19.** Exhausting a class's counter range MUST return
-> `ErrAtomSpaceExhausted`. Counters MUST NOT wrap.
+> **ANG-19.** Exhausting a class's counter range — including ANG-5d's 65,536-atom
+> cap under `KEY_MODE = 1` with angstrom-64 (`counter < 2¹⁶` narrow;
+> `1 ≤ IV ≤ 65536` wide) — MUST return `ErrAtomSpaceExhausted` (refused at seal,
+> and rejected at open before key derivation where the wire counter field can
+> represent values above the cap). Counters MUST NOT wrap.
 
 **Why bit-reversal is deleted.** The draft proposed allocating class ranges in
 bit-reversed order — `0`, `2³¹`, `2³⁰`, … — so each class had maximal headroom
@@ -3460,8 +3487,9 @@ less; class 0's first 63 atoms are the one-character, 4-byte-prefix case
 #### 8.6.1 Why value 0 is reserved
 
 Two reasons, and the second is free. (1) Under ANG-20 identifier 0 zero-extends
-to the all-zero 96-bit nonce — the predecessor's IV-0 defect wearing angstrom's
-clothes, and the first thing the counter-partitioned profile would step on.
+to the all-zero 96-bit nonce — the nonce-reuse / zero-IV weakness in prior
+stream formats wearing angstrom's clothes, and the first thing the
+counter-partitioned profile would step on.
 Parquet independently specifies counters starting at 1 [R]; SCOPE G7 requires v13
 counters to start at 1 [V]. (2) It makes a leading `A` unconditionally illegal in
 a base64-int field, collapsing the minimal-length check to one comparison.
@@ -3647,6 +3675,15 @@ columnar scale, where 2–3 async WebCrypto calls per atom across 500 M atoms is
 not viable. It relies entirely on ANG-20's nonce rule for separation, and it is
 where ANG-21 would be catastrophic if CTR were ever enabled.
 
+Under `KEY_MODE = 1` with `TAG_PROFILE = 2` (angstrom-64), ANG-5d caps each
+class key at **65,536 atoms** (`counter < 2¹⁶` narrow; `1 ≤ IV ≤ 65536` wide)
+while keeping ANG-5c's 2³² decryption-invocation bound in force. Because ANG-5c
+counts ordinary reads as well as failures, an uncapped class of 500 M atoms
+permits only 8 full read passes per class key (and a full wide class only 1);
+capping each class at 65,536 atoms yields 65,536 full read passes per class key,
+costing one HKDF-Expand per 65,536 atoms and zero wire bytes. Angstrom-96 and
+zero-auth have no Appendix C invocation budget and remain uncapped by ANG-5d.
+
 #### 8.7.4 No AAD
 
 > **ANG-24.** Angstrom passes no additional authenticated data in any profile.
@@ -3764,7 +3801,8 @@ requirements cite, again by construction, and costs nothing angstrom is for: an
 atom is a cell or a field, and a value over 32 KB that needs a truncated tag is
 a value that should be an object. Under `KEY_MODE = 1` the difference is not
 cosmetic — one read of a 500 M-atom column is ≈2²⁹ invocations under one class
-key (§8.2), so the 2²⁹ row would force rotation after a single pass.
+key (§8.2), so the 2²⁹ row would force rotation after a single pass (and ANG-5d
+subsequently caps each angstrom-64 class key at 65,536 atoms).
 
 The 65,536-byte general ceiling is SRTP's rule adapted: *"The number of blocks of
 keystream generated for any fixed value of IV MUST NOT exceed 2¹⁶"*, RFC 3711
@@ -5971,7 +6009,7 @@ defensible answers, across thousands of vectors.
 | `ErrAtomBodyNonCanonical` | `=` present, non-zero trailing bits, or length ≡ 1 (mod 4) (ANG-11) |
 | `ErrAtomScanBound` | identifier delimiter not found inside its 7-byte window (ANG-12) |
 | `ErrAtomTooLarge` | ciphertext over the profile ceiling (ANG-26) |
-| `ErrAtomSpaceExhausted` | class counter range exhausted (ANG-19) |
+| `ErrAtomSpaceExhausted` | class counter range exhausted, or counter exceeds ANG-5d's 65,536-atom cap under `KEY_MODE = 1` + angstrom-64 (ANG-19, ANG-5d) |
 | `ErrAtomTooSmall` | atom plaintext below the 4-byte floor, or a string shape whose decoded `P` is < 4 or negative (ANG-26a) |
 | `ErrKeyAccessMalformed` | key-access array outside 1..8 entries, a duplicate triple, a key-id width mismatch, or an unregistered key (PB-35) |
 | `ErrZeroAuthRefused` | zero-auth requested without the writer-side preconditions attested (ANG-28) |
@@ -6286,8 +6324,8 @@ octets with the counter-0 spelling in `must_not_equal`.
 **16.7 — Sealed-section nonce.** Key-schedule draft: 12 zero bytes for all three.
 Binding and nano drafts: a domain byte `0x01`/`0x02`/`0x03`. **Resolved:** the
 domain byte (2 of 3, and the key-schedule draft's own text concedes the value is
-arbitrary). It is free, and it preserves the rule the predecessor lost when the
-reserved-IV-0 hole was deleted.
+arbitrary). It is free, and it preserves explicit nonce-domain separation against the
+nonce-reuse / zero-IV weakness in prior stream formats.
 
 **16.8 — Sealed-section AAD.** Key-schedule draft: empty. Binding draft: the 3
 framing bytes. **Resolved:** the 3 framing bytes. Zero cost, makes the sealed body
@@ -6579,8 +6617,31 @@ it already was for angstrom-32, and the profile ceiling is enforced by ANG-26
 once the body is delimited), and the budgets themselves. No published vector is
 affected. Appendix B pins the angstrom-32 cap (`angstrom/angstrom32-length-cap`)
 and the general ceiling (`angstrom/atom-over-64kib`), both still correct as
-written, but has no row for the angstrom-64 cap — 32,768 accepted, 32,769
-refused at seal and rejected at open. That row is owed.
+written, and now adds `angstrom/angstrom64-length-cap` (32,768 accepted; 32,769
+refused at seal and rejected at open).
+
+**16.53.2 — angstrom-64 class-key atom cap (2026-11-27).** ANG-5c bounds
+decryption invocations per class key at 2³² under `KEY_MODE = 1` with
+`TAG_PROFILE = 2` (angstrom-64), and that count includes ordinary reads. Full
+read passes over a class are therefore 2³² ÷ class size: 8 for a 500 M-atom
+column and 1 for a full wide class. ANG-5d caps each angstrom-64 class key at
+**65,536 (2¹⁶) atoms** so a class key serves 65,536 full read passes at a cost
+of one HKDF-Expand per 65,536 atoms and zero wire bytes. Narrow counters start
+at 0, so the rule is `counter < 2¹⁶` (`0 ≤ counter ≤ 65535`; `ALLOC_MASK ∈ {0, 1}`
+satisfy it by construction, and `ALLOC_MASK = 2` stays registered — preserving
+the 112 registered profile-word patterns — with an explicit counter check). Wide
+`IV` starts at 1 (ANG-15), so the rule is `1 ≤ IV ≤ 65536` (`IV − 1 < 2¹⁶`).
+Exceeding the cap is refused at seal and rejected at open before key derivation
+with `ErrAtomSpaceExhausted`. ANG-5c's 2³² invocation bound stays in force;
+angstrom-96 and zero-auth are unaffected. Changed: added ANG-5d (§8.2,
+Appendix A), updated ANG-19 (§8.6), §8.7.3, §13.1 (`ErrAtomSpaceExhausted`),
+and added `angstrom/angstrom64-class-atom-cap` to Appendix B. No wire byte or
+published vector changes.
+
+**16.53.3 — neutralising IV-0 terminology (2026-11-28).** Editorial wording
+update (no normative change): replaced predecessor-pointing IV-0 phrasing in
+§4.4, §7.3.1, §7.3.3, §8.6.1, and §16.7 with neutral technical language
+(*"nonce-reuse / zero-IV weakness in prior stream formats"*).
 
 ---
 
@@ -6789,6 +6850,7 @@ in `MANIFEST.json`, to at least one vector or to a `behavioural` entry (CONF-37)
 | ANG-5 | Narrow ⇒ mask 0–2; wide ⇒ mask 3 | 8.2 |
 | ANG-5b | `KEY_MODE = 1` MUST NOT be combined with `TAG_PROFILE = 1` | 8.2 |
 | ANG-5c | Under `KEY_MODE = 1` + angstrom-64, bound decryption invocations per class key at 2³² | 8.2 |
+| ANG-5d | Under `KEY_MODE = 1` + angstrom-64, one class key covers ≤ 65,536 atoms (narrow `counter < 2¹⁶`; wide `1 ≤ IV ≤ 65536`); `ErrAtomSpaceExhausted` at seal and open | 8.2 |
 | ANG-6 | Encoding, cipher, tag, mask and key mode come from the header (= OF-8) | 1.3 |
 | ANG-7 | A sigil inconsistent with the declared encoding is a rejection, not a re-parse | 8.3.5 |
 | ANG-8 | The sigil is exactly two bytes in every shape | 8.3.5 |
@@ -7107,6 +7169,8 @@ the implementation under test and the other is addressed by bit position.
 | `angstrom/reject-cipher-ctr` | reject/parse | `CIPHER = 1` → `ErrUnsupportedCipher` at seal and open | Shipping the CTR path because its counter-block rule is specified — confusing a reserved-and-pinned registry entry for a permitted mode |
 | `angstrom/sigil-defaults` | seal ×4 | Binary defaults to no sigil, string to sigil present; both flags exercised in the opposite direction | A port applying the string default to binary containers (2 B per atom on the mode whose reason to exist is bytes), or the reverse |
 | `angstrom/angstrom32-length-cap` | reject ×2 | angstrom-32 refuses a 33-byte ciphertext at seal and open; accepts 32 | Treating the cap as advice — a 4 KB atom drops the forgery bound from ~2⁻³¹ to ~2⁻²⁵ with no wire-visible difference, and the object still round-trips |
+| `angstrom/angstrom64-length-cap` | reject ×2 | angstrom-64 refuses a 32,769-byte ciphertext at seal and open (`ErrAtomTooLarge`); accepts 32,768 | Falling out of SP 800-38D Appendix C Table 2's 2¹⁵-byte row (where 2³² invocations apply) into the 2¹⁷-byte row (2²⁹) while enforcing a 2³² budget (ANG-26) |
+| `angstrom/angstrom64-class-atom-cap` | reject ×4 | Under `KEY_MODE = 1` + angstrom-64: wide accepts `IV = 65536` and refuses at seal / rejects at open `IV = 65537` (`ErrAtomSpaceExhausted`); narrow `ALLOC_MASK = 2` accepts `counter = 65535` and refuses at seal / rejects at open `counter = 65536` (`ErrAtomSpaceExhausted`). Angstrom-96 and `KEY_MODE = 0` accept both | Exhausting ANG-5c's 2³² per-class invocation budget in 1–8 ordinary read passes over an uncapped class key (ANG-5d) |
 | `angstrom/atom-over-64kib` | reject ×2 | 65,537 bytes rejected in every profile | An unbounded keystream per fixed IV |
 | `angstrom/prefix-by-magnitude` | seal ×12 | Narrow-string prefix at identifiers 1, 63, 64, 4095, 4096, 262143, 262144, 16777215, 16777216, 1073741823, 1073741824, 4294967295 → 4,4,5,5,6,6,7,7,8,8,9,9 B | A suite sweeping payload size instead of identifier magnitude: prefix width is a function of the *identifier*, so a payload sweep at a low index passes permanently |
 | `angstrom/dense-sequential-allocation` | seal | Under `ALLOC_MASK = 0`, `identifier = (class_index << 8) \| counter` (ANG-14): class 0 emits **1, 2**, class 1 emits **256, 257**, class 2 emits **512, 513**, class 3 emits **768, 769** — **dense**, classes and counters from 0 with the composed value 0 skipped. `must_not_equal` carries `257, 513, 769` with `why: "class and counter both allocated from 1, which makes identifiers 1–63 and the 4-byte narrow-string prefix unreachable"`, and `2³¹, 2³⁰, 3·2³⁰` with `why: "van der Corput allocation"` | A port carrying the draft's van der Corput allocation, which adds 5 B of prefix to every atom outside the first class for headroom ANG-16 forbids using; **and a port that starts both components at 1, under which CIP-A's pinned one-character identifier, §8.4.1's first row and every 4-byte-prefix figure in §8.9.3 are unreachable**. Pins the first *two* identifiers of each class so the counter's start value is asserted, not inferred |
