@@ -1,99 +1,163 @@
 # Binary TDF v13 (`L1M`)
 
-The normative specification, ratified decisions, and conformance vector suite for
-**Binary TDF v13** — a compact, self-describing container format for
-policy-bound encrypted objects.
+**Compact, policy-bound encryption for files, streams, and individual fields inside existing formats — from one wire specification.**
 
-v13 is a **clean-slate merger of nanoTDF and DSP's Binary TDF (`L2L`)**. It is
-deliberately wire-incompatible with both: the magic, the salt, the binding
-construction and the policy encoding all changed, because the defects the merger
-exists to fix live in exactly those places. There is no installed base to
-migrate; there are two predecessor formats to replace.
+Binary TDF v13 binds an attribute-based access policy directly to encrypted data using one shared header, one key schedule, and one parser. Protect a standalone file with **15 bytes** of framing, a million-frame stream at **18 bytes** per frame, or a 10-byte database cell inside Parquet or JSON with **8 bytes** of authenticated overhead — and reclassify an entire archive by rewriting a single header without re-encrypting a byte of payload.
 
-**This repository is the contract.** It is published so that anyone can implement
-v13 — completely, and without access to any implementation. If you cannot build a
-conforming implementation from these documents alone, that is a defect in these
-documents, and it is worth reporting as one.
+> **This repository is the contract.** Anyone should be able to build a conforming implementation in any language from these documents and test vectors alone — without reading anyone else's source code.
 
-## What is here
+---
 
-| path | what it is |
+## Why Binary TDF v13?
+
+Traditional object encryption forces a painful choice: wrap every small field in a full 150+ byte envelope (blowing up storage 10×), or fall back to format-preserving encryption (FPE) with **zero integrity**.
+
+v13 gives you **three payload modes over one header structure**, plus a shared **bundle** for reusing policies and key locators across millions of objects:
+
+| Need | Mode | Header sent | Overhead per unit | Stands alone? |
+|---|---|---|---:|---|
+| One file or blob column entry | **Standard** (`S1`, `S2`) | Every object | **15 B** (`S1`) / 24 B (`S2`) | Yes |
+| Telemetry stream or many messages under one policy | **Nano** (`N1`–`N4`) | Once per stream | **18 B** (`N1`) – 32 B (`N4`) | Frame needs stream header |
+| Individual cells or fields inside Parquet, JSON, XML, CoT, or PDF | **Angstrom** (`0x30`) | Once per container | **8 B** (`angstrom-32`) – 16 B (`angstrom-96`) | Atom needs container header |
+| Shared policies, KAS locators, signer keys, or collection headers | **Bundle** (`0x40`) | Standalone | No payload (`210 B` example) | Yes |
+
+<p align="center">
+  <img src="design/figures/fig7-three-modes.svg" alt="The three Binary TDF v13 modes side by side: Standard S1 (+15 B), Nano N1 (+18 B), and Angstrom (+8 B)" width="760">
+</p>
+
+**When each mode wins on bytes** *(reference header: 93 B for Standard/Nano, 112 B for Angstrom with 16 B container ID)*:
+- **1 value:** Standard `S1` is smallest (`108 B` total overhead).
+- **2+ values under one policy:** Nano `N1` beats separate Standard objects immediately (`64.5 B` amortized at 2 frames → `18.1 B` at 1,000 frames), with **one** key-service round trip for the entire stream.
+- **2+ values inside a host format:** Narrow-binary Angstrom beats `N1` starting at **2 atoms** (`angstrom-32`, 8 B/atom), **4 atoms** (`angstrom-64`, 12 B/atom), or **10 atoms** (`angstrom-96`, 16 B/atom).
+
+---
+
+## Meet Angstrom: Authenticated Encryption in 8 Bytes of Overhead
+
+When your data already lives inside Parquet, Protobuf, JSON, or XML, the host format already knows where every field starts and how long it is. An **angstrom atom** carries only what the host cannot supply: a 4-byte identifier and a short authentication tag.
+
+<p align="center">
+  <img src="design/figures/fig1-one-atom.svg" alt="One narrow-binary angstrom-32 atom on a 10-byte value: 4 B identifier, 10 B ciphertext, 4 B tag (18 B total)" width="760">
+</p>
+
+**The trick is that one 4-byte identifier does three jobs at once:**
+1. **Key group selector** — its high bits identify which key class the atom belongs to.
+2. **Item counter** — its low bits count sequentially within that class (never wrapping; value `0` reserved).
+3. **Encryption nonce** — those exact wire bytes, right-padded with zeros, form the 12-byte AES-GCM nonce. **Zero nonce bytes are ever sent on the wire.**
+
+Because policy, key agreement, and profile settings live **once** in the container's header (for example, in a Parquet file's footer metadata or a JSON sidecar), protected columns stay compact alongside untouched plain columns:
+
+<p align="center">
+  <img src="design/figures/fig6-parquet-container.svg" alt="Conceptual Parquet file with one v13 container header in footer metadata and angstrom-32 atom cells in a protected column" width="760">
+</p>
+
+### Choosing a Tag Length (and How v13 Compares)
+
+Every angstrom container fixes one tag length across all its atoms — never per atom — matching tag strength to payload size and operating rules:
+
+<p align="center">
+  <img src="design/figures/fig2-tag-profiles.svg" alt="Comparison of zero-auth (14 B), angstrom-32 (18 B), angstrom-64 (22 B), angstrom-96 (26 B), and nano N1 (28 B) on a 10-byte value" width="760">
+</p>
+
+*Note: `zero-auth (14 B)` is shown above for byte-budget comparison only — `TAG_PROFILE = 0` is registered on the wire but withheld from v1 (`ANG-35`).*
+
+| Mechanism (on a **10-byte** value, excluding container header) | Total size | Forgery bound | Notes |
+|---|---:|---|---|
+| Format-preserving encryption (FPE) | 10 B | **None** | Zero integrity |
+| **Angstrom `angstrom-32`** (narrow binary) | **18 B** (`1.8×`) | `~2⁻³¹` / attempt | Max `32 B` atom; per-atom keys only; fits inside `2×` for values `≥ 8 B` |
+| **Angstrom `angstrom-64`** (narrow binary) | **22 B** (`2.2×`) | `~2⁻⁵³` / attempt | Max `32,768 B` atom (`ANG-26`); class keys capped at `65,536` atoms/key (`ANG-5d`) |
+| **Angstrom `angstrom-96`** (narrow binary) | **26 B** (`2.6×`) | `~2⁻⁸⁴` / attempt | Max `65,536 B` atom; no failure-counting requirement |
+| AWS DBESDK per-field / v13 Nano `N1` frame | 28 B (`2.8×`) | `2⁻¹²⁸` / `2⁻⁹⁶` | Full standalone field or self-delimiting frame |
+| Parquet Modular Encryption (single GCM module) | 42 B (`4.2×`) | `2⁻¹²⁸` | Designed for ~1 MB pages, not 10-byte cells |
+
+*Need text formats (JSON, XML, CoT)?* String shapes encode the identifier as minimal-length base64-int plus unpadded base64 ciphertext+tag (e.g., `t:B:<19 chars>` = `23 B` for a 10-byte `angstrom-32` value; `14 B+` stays inside `2×`). *Need > 4 billion atoms?* Wide shapes use an 8-byte `KID ‖ IV` identifier (`+4 B`). See [narrow/wide splits](design/figures/fig3-narrow-wide-ids.svg), [identifier-to-nonce](design/figures/fig4-id-to-nonce.svg), and [text-form layout](design/figures/fig5-text-form.svg).
+
+---
+
+## One Header, Every Mode
+
+Every v13 object begins with the exact same 5-byte fixed preamble (`"L1M"` + binding config + profile ID) so a parser knows the format, HPKE suite, and profile — and rejects unknown codepoints before touching key material — before reading a single variable-length field.
+
+<p align="center">
+  <img src="design/figures/fig8-header-layout.svg" alt="The 159-byte CIP-1 Binary TDF v13 header layout showing optional dashed sections, 0-109 byte policy binding bracket, and 0-158 byte writer signature bracket" width="760">
+</p>
+
+- **Pinned header sizes** (27 B HTTPS KAS URL, 8 B key ID, 49 B CIP-1 CBOR policy, Suite 0): **159 B** inline + sealed policy, **143 B** inline + plaintext policy, **93 B** with both locator & policy referenced from a bundle (`112 B` / `178 B` for Angstrom with a 16 B container ID).
+- **Honest bundle accounting:** A 93 B reference header depends on a pre-distributed bundle (`210 B+`); the true amortized cost is `93 B + (bundle bytes / objects sharing it)`.
+- **Reclassification without re-encryption:** Because policy is bound via a keyed MAC over the header rather than mixed into payload key derivation, changing a cleartext policy rewrites only the header — payloads and frames stay byte-identical.
+- **No silent downgrades:** `http://` is unrepresentable in the KAS locator (`https`, `reference`, or `none` only); unknown suites, profiles, and profile words fail closed by name; keyless inspection always reports `Authenticated: false` unless an optional object-unique ECDSA writer signature (`+67 B` indexed / `+98 B` inline) verifies.
+
+---
+
+## Cryptography at a Glance
+
+| Job | Mechanism | Spec |
+|---|---|---|
+| Key agreement | HPKE base mode, export-only; **Suite 0** = `DHKEM(P-256, HKDF-SHA256)` *(mandatory)* | §3.2 |
+| Ephemeral public key | 33-byte compressed SEC1 P-256 point (`0x02` / `0x03`) | §3.4 |
+| Payload / frame / atom AEAD | AES-256-GCM (96- or 128-bit tags in Standard/Nano; 32/64/96-bit in Angstrom) | §7, §8.7 |
+| Key separation | Seven labeled 32-byte HPKE exporter subkeys (`payload`, `policy`, `metadata`, `key-access`, `binding`, `atom root`, `bare` [blocked]) | §3.6 |
+| Policy encoding & binding | Deterministic CBOR (RFC 8949 §4.2.1); 16-byte `HMAC-SHA256` over `HeaderPrefixAndSections` | §5, §6 |
+| Nonces | Deterministic everywhere: constant `1` (Standard), frame counter (Nano), wire identifier (Angstrom) | §3.7, §7.3, §8.7 |
+| Writer authentication (optional) | Raw 64-byte low-S `ECDSA-P256-SHA256` over bytes `0 .. offset(signer_class) − 1` (header only) | §10.1 |
+
+**What v13 deliberately does *not* protect (§3.1, §8.6.3, §10.1):**
+- **Traffic analysis & sequential metadata:** Angstrom's sequential identifiers reveal class membership, counts, and write order to observers holding the container.
+- **Payload content attribution via writer signature:** The optional writer signature authenticates the *header and policy* (`OF-28b`), not ciphertext bytes; full-object attribution belongs to the transport or outer container.
+- **Full key commitment:** The key schedule does not claim full key-commitment beyond the policy binding MAC.
+
+---
+
+## Repository Map & Authority Order
+
+| Path | What it is |
 |---|---|
-| [`SPEC-v13.md`](SPEC-v13.md) | the normative wire specification |
-| [`DECISIONS.md`](DECISIONS.md) | the ratified decisions that **bind** the spec |
-| [`vectors/`](vectors/) | the conformance suite — data, in no language |
-| [`design/`](design/) | design rationale and runnable spikes; non-normative |
+| [`SPEC-v13.md`](SPEC-v13.md) | The normative wire specification (§1–§10 implementable today) |
+| [`DECISIONS.md`](DECISIONS.md) | Ratified decisions that **bind** the specification |
+| [`vectors/`](vectors/) | Language-independent conformance suite (`FORMAT.md`, `MANIFEST.json`, `v/`) |
+| [`design/`](design/) | Non-normative design rationale, concept inventory, SVG figures, and spikes |
 
-**`DECISIONS.md` wins.** Where a decision and the specification prose disagree,
-the decision is authoritative and the prose is stale.
+**Authority order:** **`DECISIONS.md` wins** over stale prose in `SPEC-v13.md`. **The conformance vectors win over both** — any byte disagreement between prose and a vector is a specification defect (`SPEC-v13` §12.1).
 
-**The vectors win over both.** Where the suite and the prose disagree about
-bytes, the vector is correct and the prose is a defect (SPEC-v13 §12.1).
+---
 
-## Status — stated plainly
+## Status — Stated Plainly
 
-**DRAFT-NORMATIVE. Pre-freeze, post-review.** §1–§10 are implementable today.
+**DRAFT-NORMATIVE. Pre-freeze, post-review.** `SPEC-v13.md` §1–§10 are implementable today.
 
-Two things you must know before building anything:
+Three things you must know before shipping anything:
 
-1. **§11, the bare/FPE profile, is BLOCKED and MUST NOT SHIP.** It is pending an
-   open standards question (SP 800-38G Rev 1 status). Implement §1–§10; do not
-   implement §11.
-2. **The vector suite is incomplete, and says so in its own manifest.** The
-   specification requires **186** vectors; **4** exist; the remaining **182** are
-   *declared holes*, enumerated in `vectors/MANIFEST.json` rather than quietly
-   absent. A harness that passes today's suite has verified a fraction of the
-   format. Closing those holes is active work.
+1. **§11 (bare / FPE profile) is BLOCKED and MUST NOT SHIP** pending SP 800-38G Rev 1 status.
+2. **Angstrom `zero-auth` (`TAG_PROFILE = 0`) is registered but withheld from v1** (`ANG-35`). Short-tag `angstrom-64` enforces a `32,768 B` ciphertext cap (`ANG-26`) and `65,536` atoms per class key under `KEY_MODE = 1` (`ANG-5d`). For bulk writers with unknown class cardinality `> 65,536` atoms, the ratified SDK default is `KEY_MODE = 1` with automatic `NewClass()` rotation at `65,536` atoms (or `TAG_PROFILE = 3` / `angstrom-96` when 12 B tags are acceptable and single-class addressing is desired).
+3. **The vector suite is incomplete, and says so machine-readably.** The specification requires **186** vectors; **4** exist today and **182** are *declared holes* in [`vectors/MANIFEST.json`](vectors/MANIFEST.json). Passing today's suite verifies a fraction of the format — closing those holes is active work.
 
-That second point is the honest limitation of this release. It is documented in
-the manifest, machine-readably, precisely so that no implementer mistakes
-"the suite passes" for "the implementation conforms."
+---
 
 ## Implementing v13
 
 Read in this order:
+1. **`SPEC-v13.md` §1–§10** — framing, header, key schedule, policy, binding. Stable requirement IDs are indexed in Appendix A (`OF-n`, `KS-n`, `PB-n`, `SN-n`, `ANG-n`, `CONF-n`).
+2. **`DECISIONS.md`** — whenever something in the prose looks surprising; the decision explains why.
+3. **`vectors/FORMAT.md`** — language-independent suite format. A Go, Rust, TypeScript, Java, C#, Swift, or Python harness must be able to run the suite without reading any implementation (`CONF-10`).
 
-1. **`SPEC-v13.md` §1–§10** — framing, header, key schedule, policy, binding.
-   Requirement ids are stable and indexed in its Appendix A: `OF-n` (framing and
-   header), `KS-n` (key schedule), `PB-n` (policy and binding), `SN-n`
-   (standard/nano), `ANG-n` (angstrom), `CONF-n` (conformance).
-2. **`DECISIONS.md`** — for anything that reads as surprising in the prose. The
-   surprising thing is usually deliberate and the decision says why.
-3. **`vectors/FORMAT.md`** — the suite's file format, specified completely and in
-   no programming language. A Java, Rust, C#, Swift or Python harness can run the
-   whole suite without reading a line of anyone's implementation. If it ever
-   cannot, that is a bug in `FORMAT.md` (SPEC-v13 CONF-10).
+**Suites:** Suite **0 (P-256)** is mandatory. Suite **1 (P-384)** is reserved (not emitted, rejected by name) until its conformance vectors publish. Suite **2 (ML-KEM hybrid)** is reserved and **not adopted** (MUST NOT be represented as FIPS-enforced).
 
-Suite **0 (P-256)** is mandatory to implement. Suite 1 (P-384) is reserved in
-this revision — not emitted, and rejected by name — and is intended to become
-mandatory to implement once its conformance vectors are published. Suite 2
-(ML-KEM hybrid) is reserved and **not adopted**; an implementation MUST NOT
-represent it as FIPS-enforced.
+---
 
-## Reporting a defect
+## Reporting a Defect
 
-Defects in the specification are welcome and expected — this document has been
-through a five-lens red-team, and the review found 46. Open an issue. The most
-useful reports, in order:
+Open an issue. The highest-value reports, in order:
+1. **A byte disagreement** between prose and a vector.
+2. **Anything in `vectors/FORMAT.md` that forced you to read an implementation** (`CONF-10` violation).
+3. **Ambiguity** that two good-faith implementers could resolve differently.
 
-1. **A byte disagreement** between the prose and a vector — one of them is wrong.
-2. **Anything in `FORMAT.md` that forced you to look at an implementation.**
-   That is a CONF-10 violation and the whole point of publishing this.
-3. **Ambiguity that two good-faith implementers could resolve differently.**
-   Predecessor formats carried several of these for years.
+---
 
-## Governance and provenance
+## Governance & Provenance
 
-The format was designed and first implemented as a standalone body of work; its
-design rationale is published under [`design/`](design/).
+Binary TDF v13 is a **clean-slate merger of nanoTDF and DSP's Binary TDF (`L2L`)**, deliberately wire-incompatible with both so their header, binding, and policy-encoding defects are removed structurally rather than patched around.
 
-**Maintenance and design authority for v13 now sit with the TDFLite project**,
-which implements it, maintains this specification, and owns the conformance
-suite. That arrangement is deliberate, and so is this repository: a format
-maintained inside one distribution and readable only there would not be a merger
-of nanoTDF and Binary TDF — it would be an absorption. **The published,
-independently implementable contract is what keeps it a merger.** Ownership was
-accepted on that condition.
+**Maintenance and design authority sit with the TDFLite project**, which implements v13, maintains this specification, and owns the conformance suite. Publishing this contract independently is deliberate: a format readable only inside one distribution would be an absorption, not a merger. Ownership was accepted on the condition that v13 remains openly and independently implementable.
 
 ## License
 
