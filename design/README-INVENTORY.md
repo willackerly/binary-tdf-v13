@@ -5,16 +5,12 @@ reader needs, gathered before we restructure the `binary-tdf-v13` README. It is
 not the README and has no narrative order yet. Non-normative; where it and
 `SPEC-v13.md` disagree, the spec is right and this file is stale.
 
-**What is wanted next.** (1) The section 7.6 decision applied to the spec. (2) The figures in
-section 13, built as SVG. (3) A README restructure that uses this material.
+**What is wanted next.** (1) ~~The section 7.6 decision applied to the spec~~ — **done** (`ANG-5d`, 2026-11-28). (2) ~~The figures in section 13, built as SVG~~ — **done** (all 8 SVGs + `generate.py` under `design/figures/`). (3) Review [`design/README-REDESIGN-PROPOSAL.md`](README-REDESIGN-PROPOSAL.md) with Will, then apply the agreed `README.md` restructure.
 Section 14 lists the work.
 
-**Source.** `SPEC-v13.md` at `9798b9e` (2026-11-26). Section numbers and
-requirement ids point at that revision. Figures marked *(derived here)* are my
-arithmetic from the spec's formulas and are not printed in the spec.
+**Source.** `SPEC-v13.md` (synced 2026-11-28 from TDFLite `91ddd167`, including `ANG-26`, `ANG-5d`, and `BTDF-9`). Every table previously marked *(derived here)* was independently verified against `SPEC-v13.md` on 2026-11-28; notes and ANG-5d updates are inline below.
 
-**Settled 2026-11-27.** Section 7.6: angstrom-64 under class keys is capped at
-65,536 atoms per key. The spec change is pending with the TDFLite seat.
+**Settled & applied (2026-11-27 / 2026-11-28).** Section 7.6 (`ANG-5d`): angstrom-64 under class keys (`KEY_MODE = 1`) is capped at 65,536 atoms per class key in `SPEC-v13.md`, TDFLite (`91ddd167`), and `tdfv13` (`ec1453c`).
 
 ---
 
@@ -119,6 +115,76 @@ Additive: metadata `+3 + M`; key-access `+3 + K`; writer signature `+67`
 
 Caveat the spec insists on: the 93 B and 112 B shapes depend on a bundle, so
 the honest cost is that figure plus bundle bytes divided by objects sharing it.
+
+### 4.1 KAS locator schemes and key-id classes (§2.6, OF-17–OF-20a, OF-35)
+
+Wire layout: `locator_config (1 B: [7-4 key-id class][3-0 scheme])` ‖ `body_len (1 B, 0..255)` ‖ `body` ‖ `key_id (0/2/8/32 B)`.
+
+| scheme (low nibble) | name | body & rules |
+|---:|---|---|
+| `0x0` | `https` | `host[:port][/path]` with `https://` stripped; lowercase host, no leading `/`, no `://` (OF-18). **`http` is unrepresentable by design** — transport downgrade cannot be encoded |
+| `0x1` | `reference` | opaque 1–255 B id resolved offline from a signed bundle's key `1` into a full `ResolvedLocator` triple (`config`, `body`, `kid`); referencing header MUST set key-id class `0x0`, and reference chains are forbidden (OF-20, OF-20a) |
+| `0x2` | `none` | key-access section is authoritative; `HAS_KEY_ACCESS` MUST be set, `body_len = 0`, key-id class `0x0`, and the key-access section MUST NOT be sealed (`0x81` rejected at parse, OF-19, OF-19b) |
+| `0x3`–`0xF` | — | **reserved; MUST reject** (`ErrUnsupportedLocatorScheme`) |
+
+| key-id class (high nibble) | width | rule |
+|---:|---:|---|
+| `0x0` | 0 B (absent) | required for schemes `reference` and `none` |
+| `0x1` | 2 B | exact, unpadded, untrimmed (OF-17) |
+| `0x2` | 8 B | exact, unpadded, untrimmed (OF-17) |
+| `0x3` | 32 B | exact, unpadded, untrimmed (OF-17) |
+| `0x4`–`0xF` | — | **reserved; MUST reject** (`ErrUnsupportedKeyIDClass`) |
+
+Single-authority rule (**OF-35**): a v13 object has exactly one key authority; policies spanning multiple authorities fail at creation (`ErrMultipleKeyAuthorities`).
+
+### 4.2 Policy sizes and marginal cost (§6.6)
+
+Deterministic CBOR (RFC 8949 §4.2.1), lowercase strings, mandatory `rule` field (`1 = ALL_OF`, `2 = ANY_OF`, `3 = HIERARCHY` with mandatory rank-ordered key `4`). Measured `[M]` (`fxamacker/cbor` v2.9.2):
+
+| pinned policy | bytes | notes |
+|---|---:|---|
+| CIP-1 (`defense.local` / `classification` / `secret` / `ALL_OF`) | **49 B** | canonical shipping shape (47 B if rule omitted — illegal in v13) |
+| CIP-1 as `HIERARCHY` with 4-value ranked list | **94 B** | `+45 B` for rank-ordered key `4` |
+| 3 attributes under `demo.opentdf.io` (`classification`/`secret`/`ALL_OF`, `handling`/`nofn`/`ANY_OF`, `origin`/`usa`/`ANY_OF`) | **88 B** | no `HIERARCHY` attribute (each adds ≥ 47 B, PB-18) |
+
+Input-independent structural marginal cost (§6.6):
+
+| adding | marginal cost |
+|---|---|
+| one more value under an existing attribute | `1 + len(value)` |
+| one more attribute (name, one value, rule) | `8 + len(name) + len(value)` |
+| one more namespace (with one attribute, one value) | `5 + len(namespace) + attribute_bytes` |
+| `HIERARCHY` ranked list of `n` values (key `4`) | `2 + Σ(1 + len(vᵢ))` |
+
+*(Add 1 byte whenever a CBOR array crosses 23 elements, and again at 255.)*
+
+### 4.3 Resolution bundle & multi-policy containers (§9.3, OF-36–OF-37c)
+
+A bundle (`profile 0x40`, payload-less, `ErrTrailingData` on surplus bytes) carries a deterministic-CBOR `BundleDictionary` in its **metadata** section (capped at 65,535 B; shard by scope if larger):
+
+| dictionary key | mapping | trust / verification rule |
+|---:|---|---|
+| `1` | `bstr` locator ref id → `ResolvedLocator` (`{1: config, 2: body, ?3: kid}`) | **MUST carry a writer signature** verified against an out-of-band reader anchor (OF-37b); resolved scheme MUST be `https` or `none` (no chaining, OF-20a) |
+| `2` | 32-byte SHA-256 content address → deterministic-CBOR section bytes | **self-verifying** on load (`ErrPolicyReferenceMismatch`); no signature required (OF-37c) |
+| `3` | `uint` signer index → 33-byte compressed P-256 public key | **MUST carry a writer signature** verified against an out-of-band anchor (OF-37b); readers MUST NOT bootstrap trust from another bundle's key `3` |
+| `4` | `bstr` collection/container id → complete v13 header bytes | **self-verifying** via each stored header's own 16 B binding (SN-26); no signature required (OF-37c) |
+
+**How angstrom handles multiple policies (closing §15 gap 1):** One angstrom container header (`0x30`) carries **one** policy section and **one** `K_atomroot` (§8.1). Classes within a single header partition key derivation and counter space (`K_class = HKDF-Expand(K_atomroot, "nanotdf:v13:class" ‖ I2OSP(class_index, 4))`, §3.7.3), **not** distinct cryptographic policies. When a document or file contains fields governed by **different** policies, each distinct policy gets its own angstrom container header (stored in bundle dictionary key `4` or container metadata), so the KAS enforces policy separation by releasing only the headers the reader is entitled to open.
+
+### 4.4 Writer signature and keyless inspection (§10, OF-28–OF-30, OF-38)
+
+- **Writer signature (§10.1):** Optional (binding config bit 5), placed **last** in the header. Format: `signer_class (1 B)` ‖ `identity (2 B bundle key-3 index for class 0x00 → 67 B total; or 33 B inline compressed P-256 key for class 0x01 → 98 B total; 0x02–0xFF reserved)` ‖ `ECDSA-P256-SHA256 raw r ‖ s (64 B, low-S normalized: s ≤ (n−1)/2; ASN.1 DER forbidden, OF-28)`.
+- **Coverage & limits:** Signs `bytes[0 .. offset(signer_class) − 1]`, which includes the 16-byte policy binding and 33-byte encapsulated key — making signatures **object-unique** (not transplantable across objects sharing a policy). Covers the **header only**, never the payload, frames, or atoms (OF-28b); verifiers MUST NOT report it as content attestation.
+- **When required:** Mandatory on untrusted ingest paths (OF-29) and on bundles carrying dictionary key `1` or `3` (OF-37b); optional for trusted producers (OF-38).
+- **Keyless `Inspect` (§10.2, OF-30 / PB-32):** Parses and validates encoding/determinism without key material or network I/O, always returning an explicit `Authenticated` flag:
+
+| policy disposition | `Inspect` returns |
+|---|---|
+| `0x11` plaintext | full FQN list; `Authenticated: false` unless a writer signature verified |
+| `0x21` sealed | `PolicyEncrypted: true`, `Policy: nil` (never infers from ciphertext) |
+| `0x31` reference | resolved policy if bundle held **and** SHA-256 content address verifies (`Authenticated: false` unless writer signature verified); `ErrPolicyReferenceMismatch` on digest mismatch; `ErrUnresolvedReference` if no bundle |
+
+*(Empty policies — zero namespaces, attributes, or values — are always malformed, never "public", PB-21.)*
 
 ---
 
@@ -229,7 +295,7 @@ rejected before key material is touched.
 | tag bytes | 0 | 4 | 8 | 12 |
 | atom size | 4 B – 65,536 B | 4 B – 32 B | 4 B – 32,768 B | 4 B – 65,536 B |
 | forgery chance per attempt, at the size ceiling | no integrity | ~2⁻³¹ | ~2⁻⁵³ | ~2⁻⁸⁴ |
-| class keys allowed | yes | **no** (ANG-5b) | yes, with a 2³² decryption budget per class key (ANG-5c) | yes |
+| class keys allowed | yes | **no** (ANG-5b) | yes, capped at **65,536 atoms/class key** (ANG-5d) + 2³² decryption budget/key (ANG-5c) | yes |
 | failed-verification budget per context | n/a | 2²² | 2³² | none |
 | writer needs | proof that a signed container supplies integrity (ANG-28) | a named component that counts failures and rotates (ANG-27) | same as angstrom-32 | nothing extra |
 | reader needs | verify the container signature first (ANG-28c); explicit opt-in | count failures | count failures | nothing extra |
@@ -251,7 +317,7 @@ Overhead per atom, binary shapes (constant, independent of value size; §8.9):
 
 String shapes are not constant, because base64 adds about a third. Narrow
 string with sigil and a small identifier, overhead by value size
-*(derived here from §8.3.3; the P = 10 row matches §8.9.3)*:
+*(verified 2026-11-28 against §8.3.3 `4 + ceil(4*(P+T)/3) − P`; the P = 10 row matches §8.9.3)*:
 
 | value size | zero-auth | angstrom-32 | angstrom-64 | angstrom-96 |
 |---:|---:|---:|---:|---:|
@@ -278,21 +344,25 @@ more gets real integrity inside a 2× budget; a text column needs 14.
 
 ### 7.5 How much one header can cover
 
-Atoms per context and per class (§8.2, §8.3):
+Atoms per context and per class (§8.2, §8.3, §8.6):
 
 | encoding | split | classes | atoms per class | atoms per context |
 |---|---|---:|---:|---:|
-| narrow | 8-bit counter | 2²⁴ | 256 | 2³² − 1 |
-| narrow | 16-bit counter | 65,536 | 65,536 | 2³² − 1 |
-| narrow | 24-bit counter | 256 | 2²⁴ | 2³² − 1 |
-| wide | fixed | 2³² − 1 | 2³² − 1 | ~2⁶⁴ |
+| narrow | 8-bit counter | 2²⁴ (16.8 M) | 256† | 2³² − 1 |
+| narrow | 16-bit counter | 65,536 | 65,536† | 2³² − 1 |
+| narrow | 24-bit counter | 256 | 2²⁴† *(capped at 65,536 under `KEY_MODE=1` + angstrom-64, ANG-5d)* | 2³² − 1 *(16,777,215 under ANG-5d)* |
+| wide | fixed | 2³² − 1 | 2³² − 1 *(capped at 65,536 under `KEY_MODE=1` + angstrom-64, ANG-5d)* | (2³² − 1)² ≈ 2⁶⁴ *(≈ 2⁴⁸ under ANG-5d)* |
 
-Maximum plaintext per context *(derived here: atoms × size ceiling)*:
+*†In narrow encoding, class `0` skips counter `0` (identifier `0` is reserved by ANG-15), so class `0` holds `2ᵃ − 1` atoms while classes `1 .. 2^(32−a)−1` hold `2ᵃ` atoms each.*
+
+Maximum plaintext per context *(verified 2026-11-28 against `(2³² − 1) × ANG-26 ceiling`)*:
 
 | | zero-auth | angstrom-32 | angstrom-64 | angstrom-96 |
 |---|---:|---:|---:|---:|
-| narrow | 256 TiB | 128 GiB | 128 TiB | 256 TiB |
+| narrow | ~256 TiB | ~128 GiB | ~128 TiB* | ~256 TiB |
 | wide | effectively unbounded | effectively unbounded | effectively unbounded | effectively unbounded |
+
+*\*Under `KEY_MODE = 1` with `ALLOC_MASK = 2` (24-bit counter), ANG-5d caps narrow angstrom-64 at `16,777,215 × 32,768 B ≈ 512 GiB`; `ALLOC_MASK ∈ {0, 1}` and `KEY_MODE = 0` reach the full `~128 TiB`.*
 
 Identifier space is allocate-once: the split is fixed for the life of the
 context, counters never wrap, and exhausting a class is an error (ANG-16,
@@ -308,11 +378,9 @@ So the storage ceiling is rarely the constraint. The constraints that bite are:
 3. **Short-tag budgets are per context or per key, and under class keys reading
    counts against them.** See 7.6.
 
-### 7.6 Angstrom-64 with class keys — decided 2026-11-27: cap the class
+### 7.6 Angstrom-64 with class keys — settled & applied (`ANG-5d`, 2026-11-28)
 
-**Decision (Will, 2026-11-27): option A below.** Under class keys with
-angstrom-64, one key covers at most 65,536 atoms. Not yet in the spec; the
-TDFLite seat has the change. The rest of this section is the reasoning.
+**Decision (Will, 2026-11-27) & implementation (2026-11-28): option A below is now normative `ANG-5d`.** Under `KEY_MODE = 1` with `TAG_PROFILE = 2` (angstrom-64), one class key covers at most **65,536 (2¹⁶) atoms** (narrow `0 ≤ counter ≤ 65535`; wide `1 ≤ IV ≤ 65536`). Shipped in `SPEC-v13.md`, TDFLite (`91ddd167`), and `tdfv13` (`ec1453c`), returning `ErrAtomSpaceExhausted` at seal and at open before key derivation.
 
 How to describe the result in the README: a class key is a lightweight key
 derivation in front of the cipher. The header's root secret is never used to
@@ -321,72 +389,52 @@ at most 65,536 atoms. Per-atom keys are the same idea with the whole identifier
 as input and one atom per key. So class keys with the cap are the middle
 setting: one derivation per 65,536 atoms, fast to seal and open, and every
 per-key limit stays out of reach. No new key mode is needed for this; it is
-what `KEY_MODE = 1` becomes once the cap exists.
+what `KEY_MODE = 1` becomes with `ANG-5d`.
 
-Under class keys with angstrom-64, the spec bounds decryptions per class key
-at 2³² (ANG-5c). NIST's limit counts every decryption under the key, including
-ordinary reads. So the number of full read passes over a class is 2³² divided
-by the class size *(derived here)*:
+**Enforced per-class-key bounds for `KEY_MODE = 1` + angstrom-64 (post-`ANG-5d`, verified 2026-11-28):**
 
-| atoms in the class | full read passes before rotation |
+| layout | keys per header | max atoms per key (ANG-5d) | max data per key (`× 32,768 B`) | full read passes before 2³² rotation |
+|---|---:|---:|---:|---:|
+| narrow, 8-bit counter (`ALLOC_MASK = 0`) | 2²⁴ (16.8 M) | 256 | 8 MiB | 16,777,216 |
+| narrow, 16-bit counter (`ALLOC_MASK = 1`) | 65,536 | 65,536 | 2 GiB | 65,536 |
+| narrow, 24-bit counter (`ALLOC_MASK = 2`) | 256 | **65,536** *(capped from 2²⁴)* | **2 GiB** *(was 512 GiB)* | **65,536** *(was 256)* |
+| wide (`ALLOC_MASK = 3`) | 2³² − 1 (4.29 B) | **65,536** *(capped from 2³² − 1)* | **2 GiB** *(was 128 TiB)* | **65,536** *(was 1)* |
+
+**Why `ANG-5d` was needed (historical derivation, verified 2026-11-28):** Under class keys with angstrom-64, `ANG-5c` bounds decryptions per class key at 2³² (SP 800-38D Appendix C Table 2, 2¹⁵-byte row). NIST's limit counts every decryption under the key, including ordinary reads. Without a cap, full read passes per class key = `⌊2³² / class_size⌋`:
+
+| uncapped atoms in the class | full read passes before rotation |
 |---:|---:|
 | 256 (narrow, 8-bit counter) | 16,777,216 |
-| 65,536 (narrow, 16-bit counter) | 65,536 |
+| 65,536 (narrow, 16-bit counter / **ANG-5d cap**) | **65,536** |
 | 2²⁰ (about one parquet row group) | 4,096 |
-| 2²⁴ (narrow, 24-bit counter) | 256 |
-| 2²⁹ (the 500 M-atom column) | 8 |
-| 2³² (a full wide class) | 1 |
+| 2²⁴ (narrow, 24-bit counter, uncapped) | 256 |
+| 500 M (≈ 2²⁹, the parquet column example; `2³²/500M = 8.59`) | 8 |
+| 2³² − 1 (a full wide class, uncapped) | 1 |
 
 Eight reads of a column is not a usable lifetime for an analytics file, and
 the count has to hold across every reader of every copy, which no single
-reader can enforce for an offline file.
+reader can enforce for an offline file. With `ANG-5d`'s 65,536-atom cap, a 500 M-atom column uses **7,630 class keys** (`⌈500,000,000 / 65,536⌉`), one cheap HKDF-Expand each, zero extra wire bytes, and **65,536 full read passes** per class key.
 
-Writing is never the constraint. Independent of reads, the items one shared
-key can cover are fixed by the layout *(max data derived here: items × 32,768
-B)*:
+*(For reference, uncapped layout ceilings — still applicable to angstrom-96 and zero-auth, which carry no SP 800-38D Appendix C invocation budget — are: narrow 8-bit = 16.8 M keys × 256 atoms; narrow 16-bit = 65,536 × 65,536; narrow 24-bit = 256 × 16.8 M [2²⁴ = 16,777,216]; wide = 4.29 B × 4.29 B.)*
 
-| layout | keys per header | items per key | max data per key |
-|---|---:|---:|---:|
-| narrow, 8-bit counter | 16.7 million | 256 | 8 MiB |
-| narrow, 16-bit counter | 65,536 | 65,536 | 2 GiB |
-| narrow, 24-bit counter | 256 | 16.7 million | 512 GiB |
-| wide | 4.3 billion | 4.3 billion | 128 TiB |
-
-Nonces are unique by construction and these volumes are far below AES-GCM's
-per-key limits. With per-atom keys (the default) each key covers one atom, so
+With per-atom keys (`KEY_MODE = 0`, the default) each key covers one atom, so
 the 2³² decryption budget is per atom and is irrelevant in practice; the cost
 there is one key derivation per atom, which the spec says is not viable in a
 browser at hundreds of millions of atoms (§8.7.3). That is the reason shared
-keys exist, and large classes are exactly where angstrom-64 runs out of reads.
+keys exist.
 
 What angstrom-64 buys over angstrom-96 is 4 bytes per atom (about 2 GB on a
 500 M-atom column). What it costs: a 32,768 B size cap, a writer-side
 requirement to name a failure-counting component, reader bookkeeping, and
-under shared keys the read budget above.
-
-Three ways to resolve it:
-
-- **A. Cap atoms per class key for this combination** (for example 65,536).
-  A reader can enforce it structurally by rejecting a counter above the cap,
-  the same way it enforces size ceilings. 500 M atoms becomes about 7,600
-  class keys, one cheap derivation each. No wire change. Read budget becomes
-  65,536 passes.
-- **B. Forbid the combination**, as the spec already does for angstrom-32.
-  Short tags then always mean per-atom keys, the decryption counter goes
-  away, and registered profile words drop from 112 to 96. Authenticated
-  columnar data at scale uses angstrom-96 at +4 B per atom.
-- **C. Leave it and document the table above** as writer guidance.
-
-Recommendation: A. It keeps the 12-byte columnar case, makes the budget hard
-to reach in practice, and is the same kind of zero-wire-cost tightening as the
-angstrom-64 size cap. B is the fallback if a simpler rule is preferred.
+under shared keys the 65,536-atom class-key cap above (`ANG-5d`).
 
 ### 7.7 Are the four tag profiles the right four?
 
 - **angstrom-32**: leave alone. 32 B cap, per-atom keys only, 8 B overhead in
   narrow binary. It is the only authenticated profile that fits a 10-byte value
   in 2×.
-- **angstrom-64**: size cap settled at 32,768 B. Open only on 7.6.
+- **angstrom-64**: settled on both bounds — 32,768 B ciphertext cap (`ANG-26`)
+  and 65,536 atoms per class key under `KEY_MODE = 1` (`ANG-5d`).
 - **angstrom-96**: no change needed, but the README should be honest that its
   byte advantage over nano is small. Narrow binary is 16 B per atom against 18
   B for an `N1` frame; wide binary is 20 B, more than an `N1` frame. Its
@@ -399,23 +447,23 @@ angstrom-64 size cap. B is the fallback if a simpler rule is preferred.
 
 ## 8. Total overhead, and which mode wins when
 
-Overhead per 10-byte value including the amortised header, both locator and
-policy by reference (93 B header for standard and nano, 112 B for angstrom)
-*(derived here)*:
+Overhead per value including the amortised header, both locator and policy by
+reference (93 B header for standard and nano, 112 B for angstrom with 16-byte
+`container_id`; for binary shapes these figures are **independent of value
+size** within each profile's ceiling) *(verified 2026-11-28 against §7.7, §8.9.1, §9.4.3)*:
 
-| values under one header | `S1` object each | `N1` frame | angstrom-32 narrow binary | angstrom-96 narrow binary |
-|---:|---:|---:|---:|---:|
-| 1 | 108 B | 111 B | 120 B | 128 B |
-| 2 | 108 B | 64.5 B | 64 B | 72 B |
-| 10 | 108 B | 27.3 B | 19.2 B | 27.2 B |
-| 100 | 108 B | 18.9 B | 9.1 B | 17.1 B |
-| 1,000 | 108 B | 18.1 B | 8.1 B | 16.1 B |
+| values under one header | `S1` object each | `N1` frame | angstrom-32 narrow binary | angstrom-64 narrow binary | angstrom-96 narrow binary |
+|---:|---:|---:|---:|---:|---:|
+| 1 | 108 B | 111 B | 120 B | 124 B | 128 B |
+| 2 | 108 B | 64.5 B | 64 B | 68 B | 72 B |
+| 10 | 108 B | 27.3 B | 19.2 B | 23.2 B | 27.2 B |
+| 100 | 108 B | 18.9 B | 9.1 B | 13.1 B | 17.1 B |
+| 1,000 | 108 B | 18.1 B | 8.1 B | 12.1 B | 16.1 B |
 
-Break-even points *(derived here)*:
+Break-even points *(verified 2026-11-28; angstrom header delta over nano is `3 + c = 19 B` for ANG-29b's 16-byte `container_id`, identical for inline and reference headers; general threshold vs `N1` is `N > (3 + c) / (18 − f)`)*:
 
-- A nano collection beats separate standard objects from 2 frames (§7.7).
-- Angstrom at 8 B per atom beats `N1` from 2 atoms; at 12 B from 4; at 16 B
-  from 10; at 18 B or more, never on bytes.
+- A nano collection beats separate standard objects from **2 frames** (§7.7).
+- Angstrom at `8 B/atom` beats `N1` from **2 atoms** (`19/10 = 1.9`); at `12 B/atom` from **4** (`19/6 = 3.17`); at `16 B/atom` from **10** (`19/2 = 9.5`); at `18 B/atom` or more, **never on bytes**.
 - For a single value, standard mode is smallest.
 
 A first cut at a chooser:
@@ -479,8 +527,8 @@ and write order.
 - Conformance is claimed by role and class: `core-r`/`core-w` mandatory, then
   `nano-*`, `angstrom-*`, `angstrom-zeroauth-*`, `bundle-*` (§12.2).
 - Zero-auth angstrom is registered but withheld from v1.
-- 2026-11-26 correction: angstrom-64 atoms capped at 32,768 B. The vector row
-  for that cap is still owed.
+- 2026-11-26 correction (`ANG-26`): angstrom-64 atoms capped at 32,768 B.
+- 2026-11-27 / 2026-11-28 correction (`ANG-5d`): under `KEY_MODE = 1`, angstrom-64 class keys capped at 65,536 atoms per key. Vector rows for both caps are declared in Appendix B (`angstrom/angstrom64-length-cap`, `angstrom/angstrom64-class-atom-cap`) and pending generation.
 
 ---
 
@@ -502,92 +550,48 @@ These exclude the once-per-container header.
 
 ---
 
-## 13. Figures to build
+## 13. Figures (built 2026-11-28)
 
 The goal is a reader looking at one picture and saying "that is what an
-angstrom looks like." None of these exist yet.
+angstrom looks like." All eight figures are generated from one spec-pinned table
+in [`design/figures/generate.py`](figures/generate.py) and live under
+`design/figures/` (uniform 760 px width, consistent semantic colour palette,
+GitHub light + dark theme safe via rounded card + `prefers-color-scheme`,
+validated XML, no invented ciphertext bytes):
 
-**Conventions for all figures**
+| # | file | what it shows | spec source |
+|---:|---|---|---|
+| **1** | [`design/figures/fig1-one-atom.svg`](figures/fig1-one-atom.svg) | One narrow-binary angstrom-32 atom on a 10 B value (`4 + 10 + 4 = 18 B`, group 3 \| item 7) | §8.3.1, §8.6, §8.9.1 |
+| **2** | [`design/figures/fig2-tag-profiles.svg`](figures/fig2-tag-profiles.svg) | Four angstrom tag lengths (14, 18, 22, 26 B) + nano `N1` (28 B) at shared scale with `2×` budget line | §8.9.1, §8.9.6, §2.4.1 |
+| **3** | [`design/figures/fig3-narrow-wide-ids.svg`](figures/fig3-narrow-wide-ids.svg) | Narrow 24+8 / 16+16 / 8+24 splits vs. wide 32+32 (`KID \| IV`), annotated with `ANG-5d` cap | §8.2, §8.6 |
+| **4** | [`design/figures/fig4-id-to-nonce.svg`](figures/fig4-id-to-nonce.svg) | Wire identifier (4 B narrow / 8 B wide) zero-extending to the 12-byte never-sent AES-GCM nonce | §8.7 (ANG-15, ANG-20, ANG-21) |
+| **5** | [`design/figures/fig5-text-form.svg`](figures/fig5-text-form.svg) | Narrow string angstrom-32 (`t:B:<19 unpadded b64 chars>` = 23 B) as character boxes | §8.3.3, §8.4.1, §8.9.3 |
+| **6** | [`design/figures/fig6-parquet-container.svg`](figures/fig6-parquet-container.svg) | Conceptual Parquet file with one footer header (`112–178 B`) + protected/unprotected columns | §1.3, §8.1 |
+| **7** | [`design/figures/fig7-three-modes.svg`](figures/fig7-three-modes.svg) | Standard `S1` (+15 B), Nano `N1` (+18 B), and Angstrom (+8 B) side by side at shared unit scale | §1.3, §7.7, §8.9, §9.4 |
+| **8** | [`design/figures/fig8-header-layout.svg`](figures/fig8-header-layout.svg) | 159-byte CIP-1 header with optional dashed sections, 0–109 B binding bracket, and 0–158 B signature bracket | §2.1, §5.2, §9.4.1, §10.1 |
 
-- SVG files under `design/figures/`, referenced from the README with `<img>`.
-- A row of boxes, one per wire field, width proportional to byte count
-  (suggest 1 byte = 12 px for atom-scale figures). Fields too long to draw to
-  scale get a visible break mark and their true width in the label.
-- Each box is labelled with its name and width ("identifier · 4 B"). Byte
-  offsets run underneath; annotations ("group 3 | item 7") sit above.
-- One colour per field kind, used identically in every figure: identifier,
-  ciphertext, tag, length, counter, header, optional marker. Never rely on
-  colour alone; every box has a text label.
-- Legible on GitHub's light and dark themes (a `prefers-color-scheme` block
-  inside the SVG, or mid-tone fills with dark text on a light box background).
-- Every number must come from the spec section cited. Use byte values from a
-  published vector where one exists; otherwise show widths only and do not
-  invent ciphertext bytes.
-- Prefer generating the SVGs from a small script with the widths in one table,
-  so a spec change is a one-line edit.
-
-**Figure 1 — one atom.** Narrow binary, angstrom-32, 10-byte value:
-`identifier 4 B | ciphertext 10 B | tag 4 B` = 18 B. Above the identifier, the
-group/item split from the worked example in 7.1a. Caption: 8 bytes of overhead,
-and nothing else is sent. Source §8.3.1, §8.9.1.
-
-**Figure 2 — the four tag lengths.** The same 10-byte value four times, stacked
-and aligned at one scale: 14, 18, 22, 26 B (tag 0, 4, 8, 12). A fifth bar for a
-nano `N1` frame (`length 3 | counter 3 | ciphertext 10 | tag 12` = 28 B) as the
-comparison. Source §8.9.1, §2.4.1.
-
-**Figure 3 — narrow and wide identifiers.** Three narrow bars showing the
-24 + 8, 16 + 16 and 8 + 24 splits with "groups × items" beside each, then one
-wide bar `group 4 B | item 4 B`. Source §8.2, §8.6.
-
-**Figure 4 — identifier to nonce.** The 4-byte identifier dropping into the
-left of a 12-byte nonce, the remaining 8 bytes shown as zeros, with "never
-sent" on the nonce. Wide variant: 8 bytes in, 4 zero bytes. Source ANG-20.
-
-**Figure 5 — the text form.** `t:` `B` `:` `<base64 of ciphertext+tag>` drawn
-as character boxes for a 10-byte value at angstrom-32 (4-character prefix + 19
-characters = 23 B), showing the optional marker, the one-character identifier
-and the separator. Source §8.3.3, §8.9.3.
-
-**Figure 6 — angstrom in a parquet file (conceptual, not to scale).** A file
-outline with: the v13 header (112–178 B, once) inside the footer's key-value
-metadata; one protected column drawn as a stack of cells holding atoms 1, 2, …
-n, each cell shown as the Figure 1 strip in miniature; a neighbouring
-unprotected column in plain cells. An arrow from the header to the column:
-"policy, key agreement and settings, stated once". The spec says the header is
-stored "in a sidecar, a metadata key, or a dedicated field" (§1.3) and does not
-mandate the parquet footer, so the caption must say "for example".
-
-**Figure 7 — the three modes side by side.** Standard: header then one
-payload. Nano: header once, then frames. Angstrom: header in a container,
-atoms scattered through it. Redraw of the ASCII in §1.3, at a shared scale for
-the per-unit parts (15 B, 18 B, 8 B of overhead).
-
-**Figure 8 — the header.** One long bar with the fields of section 4 for the
-159-byte example, optional fields dashed, and a bracket over the range the
-16-byte binding covers (bytes 0–109). Source §9.4.1.
-
-Order of value: 1, 6, 2, 7 first; the rest are supporting.
+Order of value for the README: **1, 6, 2, 7** first (see [`design/README-REDESIGN-PROPOSAL.md`](README-REDESIGN-PROPOSAL.md)); **3, 4, 5, 8** support deep-dive sections or the visual gallery.
 
 ---
 
 ## 14. Work list
 
-| # | item | owner | blocked on |
+| # | item | owner | status |
 |---|---|---|---|
-| 1 | Decide 7.6 | Will | done 2026-11-27: cap at 65,536 atoms per class key |
-| 2 | Apply that decision to `SPEC-v13.md`, `tdfv13` and TDFLite | TDFLite seat | 1 |
-| 3 | Build figures 1, 6, 2, 7, then the rest | TDFLite seat | – |
-| 4 | Verify every *(derived here)* table against the spec, or pin it | TDFLite seat | – |
-| 5 | Close the gaps in section 15 | TDFLite seat | – |
-| 6 | Propose a README outline using this material | coordinator, with Will | 1, 3 |
+| 1 | Decide 7.6 | Will | **done** 2026-11-27: cap at 65,536 atoms per class key |
+| 2 | Apply that decision to `SPEC-v13.md`, `tdfv13` and TDFLite | TDFLite seat | **done** 2026-11-28 (`ANG-5d` in TDFLite `91ddd167`, `tdfv13` `ec1453c`, republished here) |
+| 3 | Build figures 1, 6, 2, 7, then the rest | TDFLite seat | **done** 2026-11-28 (all 8 SVGs + `design/figures/generate.py`) |
+| 4 | Verify every *(derived here)* table against the spec, or pin it | TDFLite seat | **done** 2026-11-28 (all verified; `ANG-5d` updates & `16.8 M` rounding applied inline) |
+| 5 | Close the gaps in section 15 | TDFLite seat | **done** 2026-11-28 (added §4.1–§4.4) |
+| 6 | Propose a README outline using this material | TDFLite seat + Will | **proposal ready** at [`design/README-REDESIGN-PROPOSAL.md`](README-REDESIGN-PROPOSAL.md) — awaiting Will's sign-off before editing `README.md` |
 
 ---
 
-## 15. Not yet checked for this inventory
+## 15. Gaps closed (2026-11-28)
 
-- How angstrom classes map to distinct policies (the bundle's container
-  dictionary, §9.3). I did not re-read it.
-- Policy size table beyond the 49-byte example (§6.6).
-- KAS locator schemes and key-id classes (§2.6).
-- Writer signature and keyless inspection details (§10).
+All four previously unchecked items have been verified against `SPEC-v13.md` and incorporated above:
+
+- **How angstrom handles multiple policies & the bundle dictionary (§9.3)** → **closed in §4.3** (one container header = one policy + one `K_atomroot`; classes partition keys/counters, while distinct policies use distinct container headers stored in bundle dictionary key `4`).
+- **Policy size table beyond the 49-byte example (§6.6)** → **closed in §4.2** (49 B / 94 B / 88 B pinned sizes + 4-row input-independent marginal cost table).
+- **KAS locator schemes and key-id classes (§2.6)** → **closed in §4.1** (`https` / `reference` / `none`, `http` unrepresentable, exact 0/2/8/32 B key-id widths, OF-19b / OF-20a / OF-35).
+- **Writer signature and keyless inspection details (§10)** → **closed in §4.4** (67 B indexed / 98 B inline, raw 64 B low-S ECDSA, header-only OF-28b, OF-29/OF-37b mandatory cases, `Inspect` disposition table).

@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 276" width="760" height="276" role="img" aria-label="Figure 1 — One Angstrom Atom (narrow binary, angstrom-32, 10-byte value)">
+  <title>Figure 1 — One Angstrom Atom (narrow binary, angstrom-32, 10-byte value)</title>
+
+  <style>
+    :root {
+      --bg: #ffffff;
+      --border: #d0d7de;
+      --title: #0f172a;
+      --subtitle: #475569;
+      --muted: #64748b;
+      --line: #94a3b8;
+      --accent-line: #0f172a;
+      --container-bg: #f8fafc;
+      --container-stroke: #cbd5e1;
+
+      --id-fill: #dbeafe;      --id-stroke: #2563eb;      --id-text: #1e3a8a;
+      --ct-fill: #f1f5f9;      --ct-stroke: #64748b;      --ct-text: #0f172a;
+      --tag-fill: #dcfce7;     --tag-stroke: #16a34a;     --tag-text: #14532d;
+      --len-fill: #fef3c7;     --len-stroke: #d97706;     --len-text: #78350f;
+      --ctr-fill: #f3e8ff;     --ctr-stroke: #9333ea;     --ctr-text: #581c87;
+      --hdr-fill: #e0e7ff;     --hdr-stroke: #4f46e5;     --hdr-text: #312e81;
+      --opt-fill: #ffe4e6;     --opt-stroke: #e11d48;     --opt-text: #881337;
+      --zero-fill: #f8fafc;    --zero-stroke: #94a3b8;    --zero-text: #475569;
+      --budget: #dc2626;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0d1117;
+        --border: #30363d;
+        --title: #f0f6fc;
+        --subtitle: #9ca3af;
+        --muted: #8b949e;
+        --line: #6e7681;
+        --accent-line: #c9d1d9;
+        --container-bg: #161b22;
+        --container-stroke: #30363d;
+
+        --id-fill: #172554;    --id-stroke: #60a5fa;      --id-text: #dbeafe;
+        --ct-fill: #1e293b;    --ct-stroke: #94a3b8;      --ct-text: #f1f5f9;
+        --tag-fill: #052e16;   --tag-stroke: #4ade80;     --tag-text: #dcfce7;
+        --len-fill: #451a03;   --len-stroke: #fbbf24;     --len-text: #fef3c7;
+        --ctr-fill: #3b0764;   --ctr-stroke: #c084fc;     --ctr-text: #f3e8ff;
+        --hdr-fill: #1e1b4b;   --hdr-stroke: #818cf8;     --hdr-text: #e0e7ff;
+        --opt-fill: #4c0519;   --opt-stroke: #fb7185;     --opt-text: #ffe4e6;
+        --zero-fill: #0d1117;  --zero-stroke: #6e7681;    --zero-text: #8b949e;
+        --budget: #f87171;
+      }
+    }
+    text {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    }
+    .mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    .card { fill: var(--bg); stroke: var(--border); stroke-width: 1.25; }
+    .title { font-size: 15.5px; font-weight: 700; fill: var(--title); }
+    .subtitle { font-size: 11.5px; fill: var(--subtitle); }
+    .caption { font-size: 10.5px; fill: var(--muted); }
+    .label { font-size: 11px; font-weight: 600; }
+    .sub { font-size: 9.5px; font-weight: 500; }
+    .offset { font-size: 9.5px; fill: var(--muted); }
+    .annot { font-size: 10.5px; fill: var(--title); font-weight: 500; }
+    .annot-muted { font-size: 10.5px; fill: var(--subtitle); }
+    .row-title { font-size: 11.5px; font-weight: 600; fill: var(--title); }
+    .row-meta { font-size: 10.5px; fill: var(--subtitle); }
+    .bracket { fill: none; stroke: var(--line); stroke-width: 1.2; }
+    .bracket-strong { fill: none; stroke: var(--accent-line); stroke-width: 1.4; }
+    .container-box { fill: var(--container-bg); stroke: var(--container-stroke); stroke-width: 1.3; }
+
+    .b-id   { fill: var(--id-fill);   stroke: var(--id-stroke);   stroke-width: 1.5; }
+    .t-id   { fill: var(--id-text); }
+    .b-ct   { fill: var(--ct-fill);   stroke: var(--ct-stroke);   stroke-width: 1.5; }
+    .t-ct   { fill: var(--ct-text); }
+    .b-tag  { fill: var(--tag-fill);  stroke: var(--tag-stroke);  stroke-width: 1.5; }
+    .t-tag  { fill: var(--tag-text); }
+    .b-len  { fill: var(--len-fill);  stroke: var(--len-stroke);  stroke-width: 1.5; }
+    .t-len  { fill: var(--len-text); }
+    .b-ctr  { fill: var(--ctr-fill);  stroke: var(--ctr-stroke);  stroke-width: 1.5; }
+    .t-ctr  { fill: var(--ctr-text); }
+    .b-hdr  { fill: var(--hdr-fill);  stroke: var(--hdr-stroke);  stroke-width: 1.5; }
+    .t-hdr  { fill: var(--hdr-text); }
+    .b-opt  { fill: var(--opt-fill);  stroke: var(--opt-stroke);  stroke-width: 1.5; }
+    .t-opt  { fill: var(--opt-text); }
+    .b-opt-dash { fill: var(--opt-fill); stroke: var(--opt-stroke); stroke-width: 1.4; stroke-dasharray: 5 3; }
+    .b-zero { fill: var(--zero-fill); stroke: var(--zero-stroke); stroke-width: 1.4; stroke-dasharray: 5 3; }
+    .t-zero { fill: var(--zero-text); }
+  </style>
+  <rect class="card" x="1" y="1" width="758" height="274" rx="12"/>
+  <text class="title" x="24" y="34">Figure 1 — One Angstrom Atom (narrow binary, angstrom-32, 10-byte value)</text>
+  <text class="subtitle" x="24" y="53">18 bytes total = 10 B ciphertext + 8 B overhead (4 B identifier + 4 B tag). No header, no length field, no nonce on wire.</text>
+  <path class="bracket" d="M58.0,102.0 L58.0,94.0 L106.0,94.0 L106.0,102.0"/>
+  <text class="annot" x="82.0" y="88.0" text-anchor="middle">group 3</text>
+  <path class="bracket" d="M110.0,102.0 L110.0,94.0 L158.0,94.0 L158.0,102.0"/>
+  <text class="annot" x="134.0" y="88.0" text-anchor="middle">item 7</text>
+  <text class="sub mono t-id" x="82.0" y="116.0" text-anchor="middle">00 03</text>
+  <text class="sub mono t-id" x="134.0" y="116.0" text-anchor="middle">00 07</text>
+  <rect class="b-id" x="56.0" y="122.0" width="104.0" height="46.0" rx="4"/>
+  <text class="label t-id" x="108.0" y="142.0" text-anchor="middle">identifier</text>
+  <text class="sub t-id" x="108.0" y="156.0" text-anchor="middle">4 B</text>
+  <rect class="b-ct" x="160.0" y="122.0" width="260.0" height="46.0" rx="4"/>
+  <text class="label t-ct" x="290.0" y="142.0" text-anchor="middle">ciphertext</text>
+  <text class="sub t-ct" x="290.0" y="156.0" text-anchor="middle">10 B (C = P, no padding)</text>
+  <rect class="b-tag" x="420.0" y="122.0" width="104.0" height="46.0" rx="4"/>
+  <text class="label t-tag" x="472.0" y="142.0" text-anchor="middle">tag</text>
+  <text class="sub t-tag" x="472.0" y="156.0" text-anchor="middle">4 B (32-bit)</text>
+  <text class="row-title" x="544.0" y="141.0">= 18 B total</text>
+  <text class="row-meta" x="544.0" y="157.0">+8 B overhead (1.8×)</text>
+  <text class="offset" x="44.0" y="184.0" text-anchor="end">offset</text>
+  <text class="offset mono" x="56.0" y="184.0" text-anchor="middle">0</text>
+  <text class="offset mono" x="160.0" y="184.0" text-anchor="middle">4</text>
+  <text class="offset mono" x="420.0" y="184.0" text-anchor="middle">14</text>
+  <text class="offset mono" x="524.0" y="184.0" text-anchor="middle">18</text>
+  <text class="annot-muted" x="24" y="212">The 4-byte identifier does three jobs: selects key group, counts within group, and zero-extends to the 12-byte GCM nonce.</text>
+  <rect class="b-id" x="24.0" y="227.0" width="11" height="11" rx="2.5"/>
+  <text class="caption" x="39.0" y="236.5">identifier</text>
+  <rect class="b-ct" x="108.0" y="227.0" width="11" height="11" rx="2.5"/>
+  <text class="caption" x="123.0" y="236.5">ciphertext</text>
+  <rect class="b-tag" x="192.0" y="227.0" width="11" height="11" rx="2.5"/>
+  <text class="caption" x="207.0" y="236.5">GCM tag</text>
+  <text class="caption" x="24" y="258">Scale: 1 byte = 26 px. Worked split: narrow 16+16 (ALLOC_MASK=1). Source: SPEC-v13.md §8.3.1, §8.6, §8.9.1.</text>
+</svg>

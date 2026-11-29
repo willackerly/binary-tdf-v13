@@ -1,0 +1,142 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 408" width="760" height="408" role="img" aria-label="Figure 4 — From Wire Identifier to 12-Byte AES-GCM Nonce">
+  <title>Figure 4 — From Wire Identifier to 12-Byte AES-GCM Nonce</title>
+
+  <style>
+    :root {
+      --bg: #ffffff;
+      --border: #d0d7de;
+      --title: #0f172a;
+      --subtitle: #475569;
+      --muted: #64748b;
+      --line: #94a3b8;
+      --accent-line: #0f172a;
+      --container-bg: #f8fafc;
+      --container-stroke: #cbd5e1;
+
+      --id-fill: #dbeafe;      --id-stroke: #2563eb;      --id-text: #1e3a8a;
+      --ct-fill: #f1f5f9;      --ct-stroke: #64748b;      --ct-text: #0f172a;
+      --tag-fill: #dcfce7;     --tag-stroke: #16a34a;     --tag-text: #14532d;
+      --len-fill: #fef3c7;     --len-stroke: #d97706;     --len-text: #78350f;
+      --ctr-fill: #f3e8ff;     --ctr-stroke: #9333ea;     --ctr-text: #581c87;
+      --hdr-fill: #e0e7ff;     --hdr-stroke: #4f46e5;     --hdr-text: #312e81;
+      --opt-fill: #ffe4e6;     --opt-stroke: #e11d48;     --opt-text: #881337;
+      --zero-fill: #f8fafc;    --zero-stroke: #94a3b8;    --zero-text: #475569;
+      --budget: #dc2626;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0d1117;
+        --border: #30363d;
+        --title: #f0f6fc;
+        --subtitle: #9ca3af;
+        --muted: #8b949e;
+        --line: #6e7681;
+        --accent-line: #c9d1d9;
+        --container-bg: #161b22;
+        --container-stroke: #30363d;
+
+        --id-fill: #172554;    --id-stroke: #60a5fa;      --id-text: #dbeafe;
+        --ct-fill: #1e293b;    --ct-stroke: #94a3b8;      --ct-text: #f1f5f9;
+        --tag-fill: #052e16;   --tag-stroke: #4ade80;     --tag-text: #dcfce7;
+        --len-fill: #451a03;   --len-stroke: #fbbf24;     --len-text: #fef3c7;
+        --ctr-fill: #3b0764;   --ctr-stroke: #c084fc;     --ctr-text: #f3e8ff;
+        --hdr-fill: #1e1b4b;   --hdr-stroke: #818cf8;     --hdr-text: #e0e7ff;
+        --opt-fill: #4c0519;   --opt-stroke: #fb7185;     --opt-text: #ffe4e6;
+        --zero-fill: #0d1117;  --zero-stroke: #6e7681;    --zero-text: #8b949e;
+        --budget: #f87171;
+      }
+    }
+    text {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    }
+    .mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    .card { fill: var(--bg); stroke: var(--border); stroke-width: 1.25; }
+    .title { font-size: 15.5px; font-weight: 700; fill: var(--title); }
+    .subtitle { font-size: 11.5px; fill: var(--subtitle); }
+    .caption { font-size: 10.5px; fill: var(--muted); }
+    .label { font-size: 11px; font-weight: 600; }
+    .sub { font-size: 9.5px; font-weight: 500; }
+    .offset { font-size: 9.5px; fill: var(--muted); }
+    .annot { font-size: 10.5px; fill: var(--title); font-weight: 500; }
+    .annot-muted { font-size: 10.5px; fill: var(--subtitle); }
+    .row-title { font-size: 11.5px; font-weight: 600; fill: var(--title); }
+    .row-meta { font-size: 10.5px; fill: var(--subtitle); }
+    .bracket { fill: none; stroke: var(--line); stroke-width: 1.2; }
+    .bracket-strong { fill: none; stroke: var(--accent-line); stroke-width: 1.4; }
+    .container-box { fill: var(--container-bg); stroke: var(--container-stroke); stroke-width: 1.3; }
+
+    .b-id   { fill: var(--id-fill);   stroke: var(--id-stroke);   stroke-width: 1.5; }
+    .t-id   { fill: var(--id-text); }
+    .b-ct   { fill: var(--ct-fill);   stroke: var(--ct-stroke);   stroke-width: 1.5; }
+    .t-ct   { fill: var(--ct-text); }
+    .b-tag  { fill: var(--tag-fill);  stroke: var(--tag-stroke);  stroke-width: 1.5; }
+    .t-tag  { fill: var(--tag-text); }
+    .b-len  { fill: var(--len-fill);  stroke: var(--len-stroke);  stroke-width: 1.5; }
+    .t-len  { fill: var(--len-text); }
+    .b-ctr  { fill: var(--ctr-fill);  stroke: var(--ctr-stroke);  stroke-width: 1.5; }
+    .t-ctr  { fill: var(--ctr-text); }
+    .b-hdr  { fill: var(--hdr-fill);  stroke: var(--hdr-stroke);  stroke-width: 1.5; }
+    .t-hdr  { fill: var(--hdr-text); }
+    .b-opt  { fill: var(--opt-fill);  stroke: var(--opt-stroke);  stroke-width: 1.5; }
+    .t-opt  { fill: var(--opt-text); }
+    .b-opt-dash { fill: var(--opt-fill); stroke: var(--opt-stroke); stroke-width: 1.4; stroke-dasharray: 5 3; }
+    .b-zero { fill: var(--zero-fill); stroke: var(--zero-stroke); stroke-width: 1.4; stroke-dasharray: 5 3; }
+    .t-zero { fill: var(--zero-text); }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--id-stroke)"/>
+    </marker>
+  </defs>
+  <rect class="card" x="1" y="1" width="758" height="406" rx="12"/>
+  <text class="title" x="24" y="34">Figure 4 — From Wire Identifier to 12-Byte AES-GCM Nonce (ANG-20)</text>
+  <text class="subtitle" x="24" y="53">The wire identifier zero-extends on the right to form the 96-bit nonce. Zero nonce bytes are ever transmitted.</text>
+  <text class="row-title" x="24" y="96">Narrow · on wire</text>
+  <text class="row-meta" x="24" y="110">4 bytes sent</text>
+  <rect class="b-id" x="140.0" y="78.0" width="168.0" height="36.0" rx="4"/>
+  <text class="label t-id" x="224.0" y="93.0" text-anchor="middle">identifier · 4 B</text>
+  <text class="sub t-id" x="224.0" y="107.0" text-anchor="middle">00 03 00 07</text>
+  <line x1="224.0" y1="116" x2="224.0" y2="144" stroke="var(--id-stroke)" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <text class="sub t-id" x="234.0" y="135">copies directly into left 4 bytes</text>
+  <text class="row-title" x="24" y="168">AES-GCM nonce</text>
+  <text class="row-meta" x="24" y="182">12 B · never sent</text>
+  <rect class="b-id" x="140.0" y="150.0" width="168.0" height="36.0" rx="4"/>
+  <text class="label t-id mono" x="224.0" y="165.0" text-anchor="middle">00 03 00 07</text>
+  <text class="sub t-id" x="224.0" y="179.0" text-anchor="middle">4 B (from wire)</text>
+  <rect class="b-zero" x="308.0" y="150.0" width="336.0" height="36.0" rx="4"/>
+  <text class="label t-zero mono" x="476.0" y="165.0" text-anchor="middle">00 00 00 00 00 00 00 00</text>
+  <text class="sub t-zero" x="476.0" y="179.0" text-anchor="middle">8 B zero-pad (never sent)</text>
+  <text class="offset mono" x="140.0" y="200" text-anchor="middle">0</text>
+  <text class="offset mono" x="308.0" y="200" text-anchor="middle">4</text>
+  <text class="offset mono" x="644.0" y="200" text-anchor="middle">12 B</text>
+  <line x1="24" y1="214" x2="736" y2="214" stroke="var(--border)" stroke-width="1" stroke-dasharray="3 3"/>
+  <text class="row-title" x="24" y="246">Wide · on wire</text>
+  <text class="row-meta" x="24" y="260">8 bytes sent</text>
+  <rect class="b-id" x="140.0" y="228.0" width="168.0" height="36.0" rx="4"/>
+  <text class="label t-id" x="224.0" y="243.0" text-anchor="middle">KID · 4 B</text>
+  <text class="sub t-id" x="224.0" y="257.0" text-anchor="middle">class index</text>
+  <rect class="b-ctr" x="308.0" y="228.0" width="168.0" height="36.0" rx="4"/>
+  <text class="label t-ctr" x="392.0" y="243.0" text-anchor="middle">IV · 4 B</text>
+  <text class="sub t-ctr" x="392.0" y="257.0" text-anchor="middle">item counter</text>
+  <line x1="308.0" y1="266" x2="308.0" y2="294" stroke="var(--id-stroke)" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <text class="sub t-id" x="318.0" y="285">copies directly into left 8 bytes</text>
+  <text class="row-title" x="24" y="318">AES-GCM nonce</text>
+  <text class="row-meta" x="24" y="332">12 B · never sent</text>
+  <rect class="b-id" x="140.0" y="300.0" width="168.0" height="36.0" rx="4"/>
+  <text class="label t-id" x="224.0" y="315.0" text-anchor="middle">KID · 4 B</text>
+  <text class="sub t-id" x="224.0" y="329.0" text-anchor="middle">from wire</text>
+  <rect class="b-ctr" x="308.0" y="300.0" width="168.0" height="36.0" rx="4"/>
+  <text class="label t-ctr" x="392.0" y="315.0" text-anchor="middle">IV · 4 B</text>
+  <text class="sub t-ctr" x="392.0" y="329.0" text-anchor="middle">from wire</text>
+  <rect class="b-zero" x="476.0" y="300.0" width="168.0" height="36.0" rx="4"/>
+  <text class="label t-zero mono" x="560.0" y="315.0" text-anchor="middle">00 00 00 00</text>
+  <text class="sub t-zero" x="560.0" y="329.0" text-anchor="middle">4 B zeros</text>
+  <text class="offset mono" x="140.0" y="350" text-anchor="middle">0</text>
+  <text class="offset mono" x="308.0" y="350" text-anchor="middle">4</text>
+  <text class="offset mono" x="476.0" y="350" text-anchor="middle">8</text>
+  <text class="offset mono" x="644.0" y="350" text-anchor="middle">12 B</text>
+  <text class="caption" x="24" y="376">Value 0 is reserved (ANG-15) so the all-zero nonce cannot occur; 128-bit counter block = nonce(96) ‖ block_index(32) (ANG-21).</text>
+  <text class="caption" x="24" y="392">Applies in every angstrom profile, including per-atom keys. Source: SPEC-v13.md §8.7.</text>
+</svg>
