@@ -65,6 +65,24 @@
       "why": "no recipe yet: the v13 core that produces these bytes is under construction"
     },
     {
+      "id": "angstrom/angstrom64-class-atom-cap",
+      "blocks": [
+        "angstrom-r",
+        "angstrom-w"
+      ],
+      "blocked_on": "IMPL-CORE-NOT-YET-BUILT",
+      "why": "no recipe yet: the v13 core that produces these bytes is under construction"
+    },
+    {
+      "id": "angstrom/angstrom64-length-cap",
+      "blocks": [
+        "angstrom-r",
+        "angstrom-w"
+      ],
+      "blocked_on": "IMPL-CORE-NOT-YET-BUILT",
+      "why": "no recipe yet: the v13 core that produces these bytes is under construction"
+    },
+    {
       "id": "angstrom/atom-over-64kib",
       "blocks": [
         "angstrom-r",

@@ -6618,7 +6618,8 @@ once the body is delimited), and the budgets themselves. No published vector is
 affected. Appendix B pins the angstrom-32 cap (`angstrom/angstrom32-length-cap`)
 and the general ceiling (`angstrom/atom-over-64kib`), both still correct as
 written, and now adds `angstrom/angstrom64-length-cap` (32,768 accepted; 32,769
-refused at seal and rejected at open).
+refused at seal and rejected at open with `ErrAtomTooLarge`), tracked in
+Appendix B, `INDEX.json`, and `MANIFEST.json`.
 
 **16.53.2 — angstrom-64 class-key atom cap (2026-11-27).** ANG-5c bounds
 decryption invocations per class key at 2³² under `KEY_MODE = 1` with
@@ -6635,8 +6636,8 @@ Exceeding the cap is refused at seal and rejected at open before key derivation
 with `ErrAtomSpaceExhausted`. ANG-5c's 2³² invocation bound stays in force;
 angstrom-96 and zero-auth are unaffected. Changed: added ANG-5d (§8.2,
 Appendix A), updated ANG-19 (§8.6), §8.7.3, §13.1 (`ErrAtomSpaceExhausted`),
-and added `angstrom/angstrom64-class-atom-cap` to Appendix B. No wire byte or
-published vector changes.
+and added `angstrom/angstrom64-class-atom-cap` to Appendix B, `INDEX.json`,
+and `MANIFEST.json`. No wire byte or emitted vector changes.
 
 **16.53.3 — neutralising IV-0 terminology (2026-11-28).** Editorial wording
 update (no normative change): replaced predecessor-pointing IV-0 phrasing in

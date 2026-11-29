@@ -555,7 +555,7 @@ One entry per vector the specification requires, whether or not it exists yet.
 ```json
 {
   "schema": "btdf-vector-index/1",
-  "count": 186,
+  "count": 188,
   "covers_fallback_count": 106,
   "vectors": [
     { "id": "cbor-det-24-neg1", "group": "C", "group_title": "deterministic CBOR",

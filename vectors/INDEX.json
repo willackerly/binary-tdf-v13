@@ -3,7 +3,7 @@
   "suite_version": 1,
   "format": "BTDFv13",
   "source": "design/SPEC-v13.md Appendix B (groups A-L), §9.4.3 (overhead row ids), §12.8 CONF-45",
-  "count": 186,
+  "count": 188,
   "counts_by_group": {
     "A": 16,
     "B": 15,
@@ -12,7 +12,7 @@
     "E": 15,
     "F": 8,
     "G": 20,
-    "H": 33,
+    "H": 35,
     "I": 14,
     "J": 18,
     "L": 28
@@ -22,7 +22,7 @@
     "derive": 29,
     "encode": 5,
     "open": 10,
-    "reject": 94,
+    "reject": 96,
     "seal": 43
   },
   "vectors": [
@@ -61,6 +61,43 @@
       ],
       "proves": "angstrom-32 refuses a 33-byte ciphertext at seal and open; accepts 32",
       "catches": "Treating the cap as advice — a 4 KB atom drops the forgery bound from ~2⁻³¹ to ~2⁻²⁵ with no wire-visible difference, and the object still round-trips"
+    },
+    {
+      "id": "angstrom/angstrom64-class-atom-cap",
+      "group": "H",
+      "group_title": "angstrom",
+      "kind": "reject",
+      "also_kinds": [],
+      "cases": 4,
+      "stage": null,
+      "classes": [
+        "angstrom-r",
+        "angstrom-w"
+      ],
+      "covers": [
+        "ANG-5c",
+        "ANG-5d"
+      ],
+      "proves": "Under `KEY_MODE = 1` + angstrom-64: wide accepts `IV = 65536` and refuses at seal / rejects at open `IV = 65537` (`ErrAtomSpaceExhausted`); narrow `ALLOC_MASK = 2` accepts `counter = 65535` and refuses at seal / rejects at open `counter = 65536` (`ErrAtomSpaceExhausted`). Angstrom-96 and `KEY_MODE = 0` accept both",
+      "catches": "Exhausting ANG-5c's 2³² per-class invocation budget in 1–8 ordinary read passes over an uncapped class key (ANG-5d)"
+    },
+    {
+      "id": "angstrom/angstrom64-length-cap",
+      "group": "H",
+      "group_title": "angstrom",
+      "kind": "reject",
+      "also_kinds": [],
+      "cases": 2,
+      "stage": null,
+      "classes": [
+        "angstrom-r",
+        "angstrom-w"
+      ],
+      "covers": [
+        "ANG-26"
+      ],
+      "proves": "angstrom-64 refuses a 32,769-byte ciphertext at seal and open (`ErrAtomTooLarge`); accepts 32,768",
+      "catches": "Falling out of SP 800-38D Appendix C Table 2's 2¹⁵-byte row (where 2³² invocations apply) into the 2¹⁷-byte row (2²⁹) while enforcing a 2³² budget (ANG-26)"
     },
     {
       "id": "angstrom/atom-over-64kib",

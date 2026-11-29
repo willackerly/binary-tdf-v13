@@ -14,9 +14,9 @@ of Go or TypeScript, and if it ever cannot, that is a bug in `FORMAT.md`.
 
 | | |
 |---|---|
-| vectors the specification requires | **186** |
+| vectors the specification requires | **188** |
 | vector files that exist | **4** |
-| declared holes (`MANIFEST.missing`) | **182** |
+| declared holes (`MANIFEST.missing`) | **184** |
 | behavioural entries (`MANIFEST.behavioural`) | 32 |
 | error tokens raised by no vector (CONF-45) | 72 of 72 |
 | suite hash | see `MANIFEST.json` |
@@ -34,7 +34,7 @@ The holes break down as:
 
 | `blocked_on` | count | meaning |
 |---|---|---|
-| `IMPL-CORE-NOT-YET-BUILT` | 150 | the sealing/opening core does not exist yet. **Not permitted at publication.** |
+| `IMPL-CORE-NOT-YET-BUILT` | 152 | the sealing/opening core does not exist yet. **Not permitted at publication.** |
 | `U3` | 28 | §11's bare profile, gated on SP 800-38G Rev 1 |
 | `OPEN-9` | 4 | angstrom string vectors, while the base64 alphabet is undecided |
 
@@ -122,7 +122,7 @@ in `cmd/genvectors13/main.go`:
 backend := &vectors13.RefEncodeBackend{}   // becomes the v13 core's backend
 ```
 
-and 150 holes become vectors. Nothing else in the harness changes.
+and 152 holes become vectors. Nothing else in the harness changes.
 
 `RefEncodeBackend` stays useful after that. CONF-38 forbids citing an
 implementation's own export as evidence about that implementation; two
@@ -179,7 +179,7 @@ not).
 
 ## Known gaps in this suite, declared rather than discovered
 
-1. **150 holes blocked on the core.** Enumerated individually in
+1. **152 holes blocked on the core.** Enumerated individually in
    `MANIFEST.missing`; the publication gate fails while any remains.
 2. **106 index entries carry `appendix-b:<id>` in `covers`** instead of a
    requirement id, because Appendix B's prose for those rows names none.

@@ -320,7 +320,7 @@
     },
     {
       "token": "ErrAtomSpaceExhausted",
-      "raised_when": "class counter range exhausted (ANG-19)"
+      "raised_when": "class counter range exhausted, or counter exceeds ANG-5d's 65,536-atom cap under KEY_MODE = 1 + angstrom-64 (ANG-19, ANG-5d)"
     },
     {
       "token": "ErrAtomTooSmall",
